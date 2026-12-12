@@ -1,0 +1,166 @@
+.cv {
+  width: min(88%, 792px);
+  margin: auto;
+  letter-spacing: -0.015em;
+}
+.cv h1 {
+  font-size: clamp(52px, 6vw, 74px);
+  margin: 64px 0 14px -0.04em;
+}
+.cv h2 {
+  font-size: 28px;
+  margin-bottom: 24px;
+}
+.cv h3 {
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.cv section {
+  border-top: 1px solid var(--line);
+  margin-top: 32px;
+  padding-top: 32px;
+}
+.cv a:not(.button) {
+  color: var(--blue);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 8px;
+}
+.cv .home {
+  font-size: 16px;
+  font-weight: 500;
+}
+.cv a:not(.button):hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.cv p {
+  color: var(--body);
+  grid-column: 1/-1;
+  text-wrap: pretty;
+}
+.cv .contact {
+  display: flex;
+  column-gap: 22px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 500;
+  margin-top: 10px;
+}
+.cv .role {
+  font-size: clamp(17px, 2.5vw, 21px);
+}
+.cv article {
+  display: grid;
+  grid-template-columns: 1fr max-content;
+  column-gap: 20px;
+  row-gap: 6px;
+}
+.cv article + article {
+  margin-top: 24px;
+}
+.cv article > span,
+.cv article > a {
+  font-size: 15px;
+  align-self: start;
+  padding-top: 2px;
+}
+.cv article > span {
+  color: var(--quiet);
+}
+.cv article > a {
+  margin-block: -9px;
+  font-weight: 500;
+}
+.cv article > a::after {
+  content: "↗";
+}
+.cv .foot {
+  margin-top: 48px;
+}
+@media (max-width: 630px) {
+  .cv h1 {
+    margin-top: 38px;
+  }
+  .cv .contact {
+    column-gap: 18px;
+  }
+  .cv .contact a:first-child {
+    flex: 0 0 100%;
+  }
+  .cv article {
+    column-gap: 12px;
+  }
+  .cv article > span {
+    grid-column: 1/-1;
+  }
+  .cv p {
+    font-size: 16px;
+  }
+  .cv h3 {
+    font-size: 18px;
+  }
+  .cv .foot {
+    align-items: start;
+    flex-direction: column-reverse;
+  }
+}
+@page {
+  size: letter;
+  margin: 0.55in;
+}
+@media print {
+  .cv {
+    font-size: 10.3pt;
+    width: auto;
+    letter-spacing: 0;
+    --ink: #000;
+    --page: white;
+    --body: #222;
+    --line: #ddd;
+    --quiet: #444;
+    --blue: #064ca9;
+  }
+  .cv .mast,
+  .cv .foot {
+    display: none;
+  }
+  .cv h1 {
+    font-size: 26pt;
+    margin: 0;
+  }
+  .cv .role {
+    font-size: 12pt;
+  }
+  .cv h2 {
+    font-size: 15pt;
+    margin-bottom: 8px;
+  }
+  .cv h3 {
+    font-size: 11pt;
+  }
+  .cv .contact {
+    margin-top: 3px;
+  }
+  .cv section {
+    margin-top: 14px;
+    padding-top: 12px;
+  }
+  .cv article {
+    row-gap: 1px;
+    break-inside: avoid;
+  }
+  .cv article + article {
+    margin-top: 10px;
+  }
+  .cv article > span,
+  .cv a:not(.button) {
+    font-size: 10pt;
+    min-height: 0;
+    margin: 0;
+  }
+}
