@@ -797,7 +797,8 @@ summary:focus-visible {
 .about .links {
   margin-top: 16px;
 }
-.focus span {
+.focus span,
+.featured p span {
   white-space: nowrap;
 }
 .citation .session {
@@ -1107,7 +1108,7 @@ summary:focus-visible {
     border-radius: 11px;
   }
   .projects .robot img {
-    object-position: 24% center;
+    object-position: 21% center;
   }
   .projects .stills {
     width: 114%;
@@ -1233,24 +1234,28 @@ summary:focus-visible {
     display: block;
     margin-bottom: 0;
   }
+  .featured p {
+    text-wrap: balance;
+  }
   .projects .project-title h3 {
     font-size: 17px;
   }
-  .projects .project {
-    grid-template-columns: 30% 1fr;
-    gap: 4%;
-  }
-  .projects .art {
-    aspect-ratio: 1;
-  }
-  .projects .robot img {
-    object-position: 16% center;
-  }
-  .projects .stills {
-    width: 125%;
-  }
   .place .icon {
     display: none;
+  }
+}
+
+@media (max-width: 310px) {
+  .signature {
+    width: 30px;
+  }
+  .mast nav {
+    font-size: 13px;
+    gap: 7px;
+  }
+  .mast .theme {
+    width: 32px;
+    margin-left: -5px;
   }
 }
 
