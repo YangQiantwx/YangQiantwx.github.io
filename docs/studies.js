@@ -64,6 +64,7 @@ function setupPlayer(host) {
   let epoch = 0;
   let raf = 0;
   let pendingFrame;
+  let buffering = false;
   let currentFrame = 0;
   let selectedTask = 0;
 
@@ -80,7 +81,8 @@ function setupPlayer(host) {
     // Seek inside a frame instead of its boundary, including at the final frame.
     const t = frame ? (frame + 0.25) / fps : 0;
     pendingFrame = videos.every((v) => v.readyState >= 1) ? undefined : frame;
-    for (const video of videos) if (video.readyState >= 1) video.currentTime = t;
+    for (const video of videos)
+      if (video.readyState >= 1 && Math.abs(video.currentTime - t) > 0.0001) video.currentTime = t;
   }
   function tick() {
     if (!wanted || !visible) return;
@@ -89,16 +91,35 @@ function setupPlayer(host) {
     if (frame !== currentFrame) showFrame(frame);
     if (other && other.readyState >= 2 && !first.seeking && !other.seeking) {
       const delta = Math.abs(other.currentTime - t);
-      if (Math.min(delta, Math.abs(3 - delta)) > 0.045) other.currentTime = t;
+      if (Math.min(delta, Math.abs(3 - delta)) > 1 / fps) {
+        // Recover together after a stall or a delayed loop on one decoder.
+        for (const video of videos) video.pause();
+        move(frame);
+        refresh();
+        return;
+      }
     }
     raf = requestAnimationFrame(tick);
+  }
+  function pairReady() {
+    return videos.every(
+      (video) => !video.seeking && video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA,
+    );
   }
   function refresh() {
     const ticket = ++epoch;
     cancelAnimationFrame(raf);
     toggle.classList.toggle("paused", !wanted);
     toggle.setAttribute("aria-label", `${wanted ? "Pause" : "Play"} ${label}`);
-    if (!wanted || !visible) {
+    // A small classic clip may arrive well before the natural one. Start both
+    // decoders on the same turn, including after a rapid change of task.
+    buffering = Boolean(other && wanted && visible && !pairReady());
+    if (other) {
+      host.setAttribute("aria-busy", String(buffering));
+      if (buffering) time.textContent = "Loading…";
+      else showFrame(currentFrame);
+    }
+    if (!wanted || !visible || buffering) {
       for (const video of videos) video.pause();
       return;
     }
@@ -122,7 +143,16 @@ function setupPlayer(host) {
   for (const video of videos) {
     video.muted = true;
     video.controls = false;
-    video.preload = "auto";
+    if (other) {
+      const resume = () => {
+        if (buffering && pairReady()) refresh();
+      };
+      video.addEventListener("canplay", resume);
+      video.addEventListener("seeked", resume);
+      video.addEventListener("waiting", () => {
+        if (visible && wanted && !buffering && !pairReady()) refresh();
+      });
+    }
     video.addEventListener("loadedmetadata", () => {
       if (pendingFrame !== undefined) move(pendingFrame);
     });
@@ -202,6 +232,7 @@ function setupPlayer(host) {
   });
   watchVisibility(host, (inside) => {
     visible = inside;
+    if (inside) for (const video of videos) video.preload = "auto";
     refresh();
   });
   refresh();
