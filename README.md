@@ -15,6 +15,7 @@ python -c 'import uvicorn; from starlette.staticfiles import StaticFiles; uvicor
 Open [localhost:8080](http://127.0.0.1:8080/). Serving the site at the web root keeps project URLs and legacy links working. No build step is required for deployment.
 
 - Edit the home page in `docs/index.html` and each research page in its own directory. `site.css` holds the shared typography and home layout. `studies.css` and `studies.js` control the project pages.
+- For styles, the K1 video and poster, and the downloadable CV, update the corresponding HTML `?v=` value after a change. Use the first eight hexadecimal digits of the file’s SHA-256 so a returning browser loads the matching asset.
 - The interactive pages pause motion off screen and respect reduced motion. The older hashes `#vision`, `#robot`, `#action` and `#cvpr2025` lead to their standalone pages.
 - On macOS, edit `docs/resume.html` and run `python scripts/cv.py` with Beautiful Soup 4, ReportLab and Avenir Next to update the one-page PDF.
 
@@ -27,6 +28,19 @@ Open [localhost:8080](http://127.0.0.1:8080/). Serving the site at the web root 
 **[Hashtag2Action](https://yangqiantwx.github.io/hashtag2action/)** displays selected, already published stills from Figure 5 of the [ICCV Workshops paper](https://openaccess.thecvf.com/content/ICCV2025W/SVU/html/Qian_Hashtag2Action_Data_Engineering_and_Self-Supervised_Pre-Training_for_Action_Recognition_in_ICCVW_2025_paper.html). The sequence player steps through six stills per action at an illustrative pace. The two accuracy views come from Tables 2 and 3.
 
 **[OpenCV Bin Picking](https://yangqiantwx.github.io/bin-picking/)** covers the [CVPR 2025 PIRA Workshop](https://pira-workshop.github.io/) and [CIRP Lab reference implementation](https://hgchen.com/cirp-lab/service/). The view switcher and pipeline examples use figures from the [baseline guide](https://github.com/CIRP-Lab/bpc_baseline/blob/main/blog/documentation.md). The rotating bracket is a separate illustration.
+
+## Project covers
+
+The VLM cover pairs two views of Greg Zaal’s [Misty Pines](https://polyhaven.com/a/misty_pines) (CC0), a [background in the benchmark](https://vision-tasks.pages.dev/attributions.html). CSS turns the center crop into alignment on hover or keyboard focus when motion is enabled. This is an illustration. The task player uses the original published clips. The Hashtag2Action cover reuses the published figure stills.
+
+The K1 portrait and the tray of brackets are separate camera setups in the animation scripts. To recreate them with Blender and the WebP command-line tools, place the linked K1 mesh in the working directory and run
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P scripts/robot.py -- booster-k1.glb render --cover
+blender -b --factory-startup --python-exit-code 1 -P scripts/bracket.py -- render --cover
+cwebp -m 6 -q 89 render/portrait.png -o docs/assets/covers/k1.webp
+cwebp -m 6 -q 89 render/tray.png -o docs/assets/covers/tray.webp
+```
 
 ## Motion assets
 

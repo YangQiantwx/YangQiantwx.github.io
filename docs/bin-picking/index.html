@@ -24,13 +24,19 @@
     <link rel="canonical" href="https://yangqiantwx.github.io/bin-picking/" />
     <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
     <script src="/theme.js"></script>
-    <link rel="stylesheet" href="/site.css" />
-    <link rel="stylesheet" href="/studies.css" />
+    <link rel="stylesheet" href="/site.css?v=46b4ef64" />
+    <link rel="stylesheet" href="/studies.css?v=d0a0ffe2" />
     <script src="/studies.js" defer></script>
   </head>
   <body id="top" class="study bin-picking">
     <a class="skip" href="#main">Skip to content</a
-    ><svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    ><svg
+      aria-hidden="true"
+      width="0"
+      height="0"
+      class="symbols"
+      xmlns="http://www.w3.org/2000/svg"
+    >
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12" /></symbol>
 
       <symbol id="sun" viewBox="0 0 24 24">
@@ -58,8 +64,8 @@
       <nav aria-label="Main">
         <a href="/#research">Research</a>
         <a href="/#papers">Papers</a>
-        <a class="about-nav" href="/#about">About</a>
-        <a href="/resume.html" aria-label="Curriculum vitae"
+        <a href="/#about">About</a>
+        <a href="/resume.html" aria-label="CV (curriculum vitae)"
           >CV <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg
         ></a>
         <button class="theme circle" type="button" aria-label="Switch to dark mode" hidden>
@@ -77,7 +83,10 @@
           <div class="intro">
             <p class="eyebrow">CVPR 2025 · PIRA Workshop</p>
             <h1>OpenCV <br />Bin Picking</h1>
-            <p class="dek">A robot needs to know where a part is and which way it’s turned.</p>
+            <p class="dek">
+              Our baseline uses multiple camera views to estimate the position and orientation of
+              industrial parts in a bin.
+            </p>
             <a class="hero-link" href="#views"
               >Compare camera views <span aria-hidden="true">↓</span></a
             >
@@ -119,12 +128,12 @@
         <div class="split lead">
           <div>
             <p class="eyebrow">Pose estimation</p>
-            <h2>One bin, three views</h2>
+            <h2>Checking the pose estimate</h2>
           </div>
           <div class="prose">
             <p>
-              Look for the dark overlays. Each one is a 3D model drawn where our baseline placed a
-              part. A good estimate should line up with the part in every camera.
+              Each dark overlay shows a 3D model at its estimated pose. Switch cameras to see how
+              well it lines up with the part from each angle.
             </p>
           </div>
         </div>
@@ -217,8 +226,8 @@
               <figcaption>
                 <h3>Combine the views</h3>
                 <p>
-                  We match detections across cameras to triangulate position. A second model estimates
-                  rotation from image crops.
+                  We match detections across cameras to triangulate position. A second model
+                  estimates rotation from image crops.
                 </p>
               </figcaption>
             </figure>

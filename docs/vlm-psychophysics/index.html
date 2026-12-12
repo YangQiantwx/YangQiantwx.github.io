@@ -24,13 +24,19 @@
     <link rel="canonical" href="https://yangqiantwx.github.io/vlm-psychophysics/" />
     <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
     <script src="/theme.js"></script>
-    <link rel="stylesheet" href="/site.css" />
-    <link rel="stylesheet" href="/studies.css" />
+    <link rel="stylesheet" href="/site.css?v=46b4ef64" />
+    <link rel="stylesheet" href="/studies.css?v=d0a0ffe2" />
     <script src="/studies.js" defer></script>
   </head>
   <body id="top" class="study vlm-psychophysics">
     <a class="skip" href="#main">Skip to content</a
-    ><svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    ><svg
+      aria-hidden="true"
+      width="0"
+      height="0"
+      class="symbols"
+      xmlns="http://www.w3.org/2000/svg"
+    >
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12" /></symbol>
 
       <symbol id="sun" viewBox="0 0 24 24">
@@ -58,8 +64,8 @@
       <nav aria-label="Main">
         <a href="/#research">Research</a>
         <a href="/#papers">Papers</a>
-        <a class="about-nav" href="/#about">About</a>
-        <a href="/resume.html" aria-label="Curriculum vitae"
+        <a href="/#about">About</a>
+        <a href="/resume.html" aria-label="CV (curriculum vitae)"
           >CV <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg
         ></a>
         <button class="theme circle" type="button" aria-label="Switch to dark mode" hidden>
@@ -75,12 +81,7 @@
       <div class="night-lab">
         <div class="wrap">
           <header class="intro">
-            <div class="lens" aria-hidden="true"></div>
-            <p class="eyebrow">Visual perception</p>
             <h1>VLM Psychophysics</h1>
-            <p class="dek">
-              Can a model spot a change as easily in a real scene as on a plain background?
-            </p>
           </header>
           <section class="video-lab" aria-label="Compare video examples" data-player="examples">
             <div class="segments tasks" role="group" aria-label="Visual task" hidden>
@@ -90,6 +91,21 @@
               ><button type="button" aria-pressed="false">Motion</button
               ><button type="button" aria-pressed="false">Match</button>
             </div>
+            <div class="prompt">
+              <h2 id="question" aria-live="polite">Which way do the stripes move?</h2>
+              <button
+                type="button"
+                class="reveal"
+                aria-expanded="false"
+                aria-controls="solution"
+                hidden
+              >
+                Show answer
+              </button>
+            </div>
+            <p id="solution" hidden>
+              Left in both scenes. The window stays still as the stripes move.
+            </p>
             <div class="screens">
               <figure class="scene">
                 <figcaption>
@@ -162,21 +178,6 @@
                 aria-label="Video frame"
               /><span class="time">0.00 / 3 s</span>
             </div>
-            <div class="prompt">
-              <h2 id="question" aria-live="polite">Which way do the stripes move?</h2>
-              <button
-                type="button"
-                class="reveal"
-                aria-expanded="false"
-                aria-controls="solution"
-                hidden
-              >
-                Show answer
-              </button>
-            </div>
-            <p id="solution" hidden>
-              Left in both scenes. The window stays still as the stripes move.
-            </p>
             <p class="movie-error" role="status"></p>
             <noscript
               ><p>
@@ -192,12 +193,12 @@
           <p class="eyebrow">Orientation</p>
           <h2 id="tilt-title">How much tilt is enough?</h2>
           <p class="prose">
-            I tested the same 29 angles with plain bars and with objects in photographs. Each pair
-            appeared for half a second.
+            I tested 29 angles using pairs of bars on a plain background and pairs of objects in
+            photographs. Each pair appeared for half a second.
           </p>
           <p class="prose">
-            At 2°, Qwen picked the more vertical bar in all 96 classic clips. In natural scenes, it
-            got 57 of 96 right.
+            At 2°, Qwen identified the vertical bar in all 96 classic clips and the upright object
+            in 57 of 96 natural clips.
           </p>
         </div>
         <div class="lab-split">
@@ -239,8 +240,9 @@
         <h2>25,440 videos</h2>
         <div class="prose">
           <p>
-            I built five tasks around changes we can control, from the brightness of an object to the
-            tilt of a line. Each task pairs simple patterns with objects or patterns in photographs.
+            Each of the five tasks pairs a simple display with a natural scene. I varied the
+            strength of the visual signal to measure how much the models needed to make a reliable
+            judgment.
           </p>
           <p>
             Five vision-language models each saw all 25,440 videos. Four of the paper’s authors each
@@ -251,9 +253,11 @@
           </p>
           <div class="links">
             <a class="button" href="https://vision-tasks.pages.dev/experiments/?task=T3#curves-t3"
-              >Model curves <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg></a
+              >Model curves
+              <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg></a
             ><a class="text-link" href="https://vision-tasks.pages.dev/library/"
-              >Video library <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg></a
+              >Video library
+              <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg></a
             ><a class="text-link" href="https://github.com/YangQiantwx/vlm-psychophysics"
               >Code <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg></a
             ><a class="text-link" href="https://huggingface.co/datasets/DrQY/vlm-psychophysics"

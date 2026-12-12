@@ -1,8 +1,8 @@
 /* The lead, evidence and supporting links share a baseline across projects. */
 .study {
-  --space: clamp(68px, 7.8vw, 115px);
+  --space: clamp(68px, 7.2vw, 100px);
   --gap: clamp(28px, 4.5vw, 78px);
-  --radius: clamp(14px, 1.6vw, 24px);
+  --radius: clamp(12px, 1.3vw, 18px);
   --muted-surface: #eaedf2;
   --second: #98500e;
 }
@@ -11,26 +11,20 @@
   --second: #ffb270;
 }
 .study .wrap {
-  max-width: 1192px;
-}
-.study .mast {
-  padding-block: 16px;
-}
-.study .signature {
-  width: 60px;
+  max-width: 1000px;
 }
 .study h1 {
-  font-size: clamp(60px, 6vw, 88px);
-  letter-spacing: -0.05em;
+  font-size: clamp(48px, 4.8vw, 64px);
+  letter-spacing: -0.038em;
   line-height: 1.04;
-  margin: 0.17em 0 0.26em -0.042em;
+  margin: 0.24em 0 0.31em -0.037em;
 }
 .study h2 {
-  font-size: clamp(38px, 3.65vw, 56px);
+  font-size: clamp(32px, 3.1vw, 42px);
   text-wrap: balance;
 }
 .study .eyebrow {
-  font-size: clamp(17px, 1.34vw, 20px);
+  font-size: clamp(15px, 1.23vw, 17px);
   font-weight: 550;
   letter-spacing: -0.015em;
 }
@@ -41,16 +35,16 @@
   max-width: 37ch;
   text-wrap: pretty;
   color: var(--body);
-  font-size: clamp(23px, 2.02vw, 31px);
-  letter-spacing: -0.021em;
-  line-height: 1.39;
+  font-size: clamp(18px, 1.62vw, 22px);
+  letter-spacing: -0.012em;
+  line-height: 1.48;
 }
 .study .intro {
   position: relative;
   z-index: 1;
 }
 .study .caption {
-  font-size: clamp(16px, 1.23vw, 18px);
+  font-size: clamp(15px, 1.2vw, 17px);
   line-height: 1.56;
   color: var(--quiet);
   text-wrap: pretty;
@@ -108,7 +102,7 @@
 }
 .next a {
   gap: 12px;
-  font-size: clamp(23px, 1.84vw, 28px);
+  font-size: clamp(21px, 1.72vw, 24px);
   letter-spacing: -0.026em;
 }
 .next a > span,
@@ -261,34 +255,17 @@ td {
   --muted-surface: #252c47;
   color: var(--ink);
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 100% -5%, #202459, transparent 52%),
-    linear-gradient(140deg, #080c24, #121730);
-  padding: clamp(48px, 4.3vw, 66px) 0 clamp(40px, 4.3vw, 65px);
+  background: #11182b;
+  padding: clamp(32px, 3.2vw, 46px) 0 clamp(28px, 3vw, 42px);
   isolation: isolate;
   color-scheme: dark;
 }
 .night-lab .intro {
-  margin-bottom: 38px;
-}
-.night-lab .eyebrow {
-  color: #a9befc;
+  margin-bottom: 24px;
 }
 .night-lab h1 {
-  font-size: clamp(58px, 5.6vw, 84px);
-}
-.night-lab .dek {
-  max-width: 46ch;
-  font-size: clamp(22px, 1.8vw, 28px);
-}
-.night-lab .lens {
-  width: min(40vw, 560px);
-  top: 50%;
-  right: -6%;
-  transform: translateY(-49%) rotate(-14deg);
-  opacity: 0.7;
-  mask-image: radial-gradient(closest-side, black 38%, transparent 98%);
-  z-index: -1;
+  font-size: clamp(42px, 3.9vw, 53px);
+  margin-block: 0 14px;
 }
 .video-lab {
   position: relative;
@@ -303,7 +280,7 @@ td {
 .tasks button {
   padding: 8px 1px;
   position: relative;
-  font-size: clamp(17px, 1.35vw, 20px);
+  font-size: clamp(16px, 1.3vw, 18px);
   color: #b6bfdc;
   border-radius: 0;
 }
@@ -325,8 +302,7 @@ td {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: clamp(16px, 2vw, 32px);
-  margin-top: 15px;
-  border-top: 1px solid #dfe8ff33;
+  margin-top: 6px;
 }
 .scene {
   min-width: 0;
@@ -335,13 +311,13 @@ td {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 52px;
+  min-height: 44px;
   gap: 10px;
   line-height: 1.4;
   font-size: 16px;
   font-weight: 500;
   color: var(--quiet);
-  padding-block: 14px;
+  padding-block: 10px;
 }
 .ref {
   display: flex;
@@ -382,36 +358,51 @@ td {
   color: var(--quiet);
 }
 .prompt {
-  margin-top: 23px;
+  border-top: 1px solid #dfe8ff33;
+  padding-top: 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 18px;
 }
 .prompt h2 {
-  font-size: clamp(23px, 2.04vw, 31px);
+  font-size: clamp(21px, 1.84vw, 26px);
   line-height: 1.25;
   letter-spacing: -0.02em;
   text-wrap: pretty;
 }
 .reveal {
-  font-size: 17px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--blue);
   min-height: 44px;
-  border: 1px solid #7c8aad;
-  border-radius: 40px;
-  padding: 8px 20px;
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  padding-inline: 2px;
   white-space: nowrap;
   letter-spacing: -0.01em;
 }
+.reveal::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.reveal[aria-expanded="true"]::after {
+  transform: translateY(2px) rotate(225deg);
+}
 .reveal:hover {
-  background: #ffffff18;
+  color: white;
 }
 #solution,
 .movie-error:not(:empty) {
-  margin-top: 10px;
+  margin: 1px 0 14px;
   max-width: 62ch;
   color: var(--body);
-  font-size: 20px;
+  font-size: 18px;
   text-wrap: pretty;
 }
 /* Angles are selected from measured values. Log spacing applies only to the plot. */
@@ -478,7 +469,7 @@ td {
   line-height: 1.1;
 }
 .scores strong {
-  font-size: clamp(30px, 2.7vw, 42px);
+  font-size: clamp(28px, 2.55vw, 36px);
   font-weight: 550;
   letter-spacing: -0.035em;
 }
@@ -567,7 +558,7 @@ td {
   grid-template-columns: 1fr 1fr;
   align-items: center;
   position: relative;
-  min-height: clamp(500px, 42vw, 640px);
+  min-height: clamp(428px, 37.75vw, 490px);
 }
 .project-hero .intro {
   padding: 60px 0;
@@ -596,7 +587,7 @@ td {
   --quiet: #344f87;
   --page: white;
   --focus: #205fd1;
-  background: #e1eafe;
+  background: #e3eeff;
 }
 .robot-cues .project-hero header {
   grid-template-columns: 43% 57%;
@@ -609,6 +600,15 @@ td {
   left: -5%;
   object-fit: contain;
   object-position: left bottom;
+}
+/* Soften the studio backdrop where browsers round decoded video colors differently. */
+@supports (mask-composite: intersect) {
+  .robot-cues .turntable video:not([controls]) {
+    mask-image:
+      linear-gradient(to right, transparent, black 7%, black 96%, transparent),
+      linear-gradient(to bottom, transparent, black 6%);
+    mask-composite: intersect;
+  }
 }
 .robot-cues .hero-link {
   color: #154f9e;
@@ -624,7 +624,7 @@ td {
   background: #092830;
 }
 .bin-picking .project-hero h1 {
-  font-size: clamp(68px, 6.6vw, 98px);
+  font-size: clamp(50px, 5vw, 67px);
 }
 .bin-picking .hero-link {
   color: var(--quiet);
@@ -689,22 +689,16 @@ td {
   grid-template-columns: 56% 44%;
 }
 .hashtag2action h1 {
-  font-size: clamp(54px, 5.6vw, 83px);
+  font-size: clamp(48px, 4.65vw, 62px);
 }
 .hashtag2action .dek {
-  max-width: 31ch;
+  max-width: 39ch;
 }
 .action-wall {
-  position: relative;
-  align-self: stretch;
+  width: 100%;
 }
-.action-wall .strip {
-  width: 124%;
-  left: 66%;
-  transform: translate(-50%, -51%) rotate(-10deg);
-}
-.action-wall .strip i {
-  box-shadow: 0 9px 36px #6c441a22;
+.action-wall .stills i {
+  border-radius: 7%;
 }
 /* Cues from the hand task. */
 .cue-pair,
@@ -1005,7 +999,7 @@ th:first-child {
   padding-left: 0;
 }
 th {
-  font-size: clamp(18px, 1.7vw, 24px);
+  font-size: clamp(17px, 1.55vw, 21px);
   font-weight: 500;
   line-height: 1.35;
 }
@@ -1016,7 +1010,7 @@ thead th {
 }
 td {
   width: 21%;
-  font-size: clamp(26px, 2.32vw, 36px);
+  font-size: clamp(24px, 2.1vw, 30px);
   font-weight: 500;
 }
 td:last-child {
@@ -1116,27 +1110,23 @@ td:last-child {
     --space: 74px;
   }
   .project-hero header {
-    min-height: 460px;
+    min-height: 400px;
   }
   .project-hero .intro {
     padding-block: 48px;
   }
   .bin-picking .project-hero h1 {
-    font-size: clamp(60px, 7.2vw, 82px);
+    font-size: clamp(49px, 5.6vw, 61px);
   }
   .robot-cues .turntable video {
     max-width: 112%;
     left: -5%;
   }
-  .action-wall .strip {
-    left: 69%;
-    width: 119%;
-  }
   .hashtag2action .intro .dek {
     max-width: min(92%, 31ch);
   }
   .study .dek {
-    font-size: 22px;
+    font-size: 20px;
   }
   .measure-row {
     gap: 10px;
@@ -1159,41 +1149,28 @@ td:last-child {
     min-height: 52px;
     margin-bottom: 14px;
   }
-  .night-lab .lens {
-    right: -9%;
-  }
-  .night-lab .dek {
-    max-width: 44ch;
-  }
 }
 @media (max-width: 900px) {
   .study {
     --gap: 28px;
   }
   .study .intro h1 {
-    font-size: clamp(51px, 6.5vw, 64px);
+    font-size: clamp(44px, 5.65vw, 52px);
   }
   .hashtag2action .intro h1 {
-    font-size: 5.95vw;
+    font-size: 5.4vw;
   }
   .study h2 {
-    font-size: 36px;
+    font-size: 33px;
   }
   .study .dek {
-    font-size: 21px;
+    font-size: 18px;
   }
   .study .hero-link {
     font-size: 17px;
   }
   .night-lab .intro {
     margin-bottom: 24px;
-  }
-  .night-lab .lens {
-    opacity: 0.5;
-    right: -10%;
-  }
-  .night-lab .dek {
-    max-width: 37ch;
   }
   .study .split {
     grid-template-columns: 1fr 1.35fr;
@@ -1263,21 +1240,18 @@ td:last-child {
   .study .mast {
     padding-block: 12px;
   }
-  .study .signature {
-    width: 50px;
-  }
   .study .intro h1 {
-    font-size: clamp(44px, 9.7vw, 62px);
+    font-size: clamp(39px, 8.3vw, 50px);
     line-height: 1.06;
   }
   .study .eyebrow {
     font-size: 16px;
   }
   .study h2 {
-    font-size: clamp(33px, 7.55vw, 42px);
+    font-size: clamp(28px, 6.3vw, 36px);
   }
   .study .intro .dek {
-    font-size: clamp(20px, 4.6vw, 23px);
+    font-size: clamp(17px, 4.5vw, 20px);
     line-height: 1.41;
   }
   .study .split,
@@ -1292,7 +1266,7 @@ td:last-child {
   }
   .chapter .prose,
   .resources .prose {
-    font-size: 19px;
+    font-size: 17px;
   }
   .project-hero header,
   .robot-cues .project-hero header,
@@ -1343,10 +1317,10 @@ td:last-child {
     display: none;
   }
   .bin-picking .intro h1 {
-    font-size: clamp(39px, 8.3vw, 59px);
+    font-size: clamp(33px, 7vw, 48px);
   }
   .hashtag2action .intro h1 {
-    font-size: clamp(38px, 10.3vw, 62px);
+    font-size: clamp(36px, 9vw, 50px);
   }
   .hashtag2action .intro {
     padding-bottom: 20px;
@@ -1355,26 +1329,14 @@ td:last-child {
     max-width: 35ch;
   }
   .action-wall {
-    height: clamp(255px, 63vw, 380px);
-    margin: 10px calc((100% - 100vw) / 2) 0;
-    overflow: hidden;
-  }
-  .action-wall .strip {
-    width: min(104%, 750px);
-    left: 50%;
-    top: 61%;
-    transform: translate(-50%, -53%) rotate(-8deg);
+    width: min(100%, 420px);
+    margin: 0 auto 32px;
   }
   .night-lab {
-    padding: 38px 0 40px;
-  }
-  .night-lab .lens {
-    width: 55vw;
-    right: -21%;
-    opacity: 0.34;
+    padding: 32px 0 38px;
   }
   .night-lab .intro h1 {
-    font-size: clamp(40px, 8.1vw, 56px);
+    font-size: clamp(34px, 7.75vw, 48px);
     letter-spacing: -0.043em;
   }
   .night-lab .segments {
@@ -1386,7 +1348,7 @@ td:last-child {
     font-size: 16px;
   }
   .screens {
-    margin-top: 10px;
+    margin-top: 0;
     gap: 16px;
   }
   .scene figcaption {
@@ -1401,17 +1363,15 @@ td:last-child {
     margin-top: 18px;
   }
   .prompt {
-    margin-top: 18px;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
+    padding-top: 14px;
+    flex-wrap: wrap;
+    gap: 0 12px;
   }
   .prompt h2 {
-    font-size: 23px;
+    font-size: 20px;
   }
   .reveal {
-    font-size: 16px;
-    padding: 9px 18px;
+    font-size: 15px;
   }
   #solution {
     font-size: 18px;
@@ -1609,16 +1569,11 @@ td:last-child {
   .night-lab .segments {
     gap: 0;
   }
-  .night-lab .lens {
-    opacity: 0.23;
-    width: 85vw;
-    right: -47%;
-  }
   .night-lab .intro h1 {
-    font-size: clamp(36px, 10vw, 55px);
+    font-size: clamp(32px, 8.65vw, 45px);
   }
   .night-lab .intro {
-    margin-bottom: 20px;
+    margin-bottom: 14px;
   }
   .tasks button {
     font-size: clamp(14px, 3.85vw, 17px);
@@ -1628,11 +1583,18 @@ td:last-child {
     grid-template-columns: 1fr;
     gap: 2px;
   }
-  .scene video {
-    max-height: clamp(160px, 29svh, 330px);
-    width: 100%;
-    object-fit: contain;
-    background: #050818;
+  .prompt {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 14px;
+    margin-bottom: 3px;
+  }
+  .prompt h2 {
+    text-wrap: balance;
+  }
+  .scene figcaption {
+    padding-block: 8px;
+    min-height: 40px;
   }
   .ref-crop {
     width: 62px;
@@ -1678,16 +1640,23 @@ td:last-child {
 }
 @media (max-width: 375px) {
   .study .intro h1 {
-    font-size: 40px;
+    font-size: 37px;
+  }
+  .prompt {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .reveal {
+    justify-self: start;
   }
   .night-lab .intro h1 {
-    font-size: 35px;
+    font-size: 9vw;
   }
   .hashtag2action .intro h1 {
     font-size: 10.2vw;
   }
   .bin-picking .intro h1 {
-    font-size: 35px;
+    font-size: 9vw;
   }
   .segments button,
   .view-demo .segments button {

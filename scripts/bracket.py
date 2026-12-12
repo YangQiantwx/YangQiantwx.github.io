@@ -1,6 +1,6 @@
 """Render an illustrative machined angle bracket, independent of the challenge data.
 
-blender -b --factory-startup -P scripts/bracket.py -- frames [--draft]
+blender -b --factory-startup -P scripts/bracket.py -- frames [--cover] [--draft]
 """
 
 import argparse
@@ -13,6 +13,7 @@ from mathutils import Vector
 
 parser = argparse.ArgumentParser()
 parser.add_argument("folder", type=Path)
+parser.add_argument("--cover", action="store_true")
 parser.add_argument("--draft", action="store_true")
 parser.add_argument("--cpu", action="store_true")
 args = parser.parse_args(sys.argv[sys.argv.index("--") + 1 :])
@@ -194,8 +195,78 @@ camera.data.lens = 96
 scene.camera = camera
 scene.render.fps = 30
 scene.frame_end = 180
-for frame in ([1, 24, 70, 118] if args.draft else range(1, 181)):
-    scene.frame_set(frame)
-    part.rotation_euler = (0.06, -0.13, (frame - 1) * 2 * pi / 180)
-    scene.render.filepath = str(args.folder.resolve() / f"part-{frame:03d}.png")
+
+
+# One selected part stands out among identical shapes in different poses.
+# 8:5 Cycles beauty pass, shallow focus, with a matte tray for contact shadows.
+COVER_SIZE = (1200, 750)
+COVER_SAMPLES = 64
+
+
+def tray():
+    scene.frame_set(1)
+    scene.render.resolution_x, scene.render.resolution_y = COVER_SIZE
+    scene.render.film_transparent = False
+    scene.cycles.samples = 8 if args.draft else COVER_SAMPLES
+    scene.view_settings.exposure = 0.0
+    for lamp in list(scene.objects):
+        if lamp.type == "LIGHT":
+            bpy.data.objects.remove(lamp, do_unlink=True)
+    world.node_tree.nodes["Background"].inputs[0].default_value = (0.77, 0.86, 1, 1)
+    world.node_tree.nodes["Background"].inputs[1].default_value = 0.33
+    bpy.ops.mesh.primitive_plane_add(size=20, location=(0, 0, -0.48))
+    floor = bpy.context.object
+    floor.name = "Bead-blasted tray"
+    base = bpy.data.materials.new("Pale steel")
+    base.use_nodes = True
+    base.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (
+        0.49,
+        0.57,
+        0.60,
+        1,
+    )
+    floor.data.materials.append(base)
+    for x, y, angle in [
+        (-2.02, 0.36, 21),
+        (-1.14, -1.56, 133),
+        (1.07, 1.83, -112),
+        (1.98, -0.42, -45),
+        (-0.97, 1.99, 83),
+        (0.83, -1.97, 204),
+    ]:
+        other = part.copy()
+        scene.collection.objects.link(other)
+        other.location = (x, y, 0)
+        other.rotation_euler.z = math.radians(angle)
+    part.data = part.data.copy()
+    selected = material.copy()
+    selected.name = "Blue anodized aluminium"
+    surface = selected.node_tree.nodes["Principled BSDF"]
+    surface.inputs["Base Color"].default_value = (0.02, 0.154, 0.55, 1)
+    surface.inputs["Metallic"].default_value = 0.76
+    surface.inputs["Roughness"].default_value = 0.31
+    part.data.materials[0] = selected
+    part.rotation_euler.z = math.radians(-27)
+    camera.location = (0, -4.6, 7.05)
+    camera.rotation_euler = (
+        (Vector((0, 0, -0.04)) - camera.location).to_track_quat("-Z", "Y").to_euler()
+    )
+    camera.data.lens = 70
+    camera.data.dof.use_dof = True
+    camera.data.dof.focus_distance = camera.location.length
+    camera.data.dof.aperture_fstop = 0.38
+    strip((-4.5, 0.1, 5.5), (3.5, 3.8), 2200, (1, 0.97, 0.92))
+    strip((2.5, -4, 3.4), (2.1, 1.72), 360, (0.9, 0.94, 1))
+    strip((2, 2.5, 2.1), (0.84, 3.2), 460, (0.79, 0.89, 1))
+    scene.render.filepath = str(args.folder.resolve() / "tray.png")
     bpy.ops.render.render(write_still=True)
+
+
+if args.cover:
+    tray()
+else:
+    for frame in ([1, 24, 70, 118] if args.draft else range(1, 181)):
+        scene.frame_set(frame)
+        part.rotation_euler = (0.06, -0.13, (frame - 1) * 2 * pi / 180)
+        scene.render.filepath = str(args.folder.resolve() / f"part-{frame:03d}.png")
+        bpy.ops.render.render(write_still=True)

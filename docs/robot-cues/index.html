@@ -24,13 +24,19 @@
     <link rel="canonical" href="https://yangqiantwx.github.io/robot-cues/" />
     <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
     <script src="/theme.js"></script>
-    <link rel="stylesheet" href="/site.css" />
-    <link rel="stylesheet" href="/studies.css" />
+    <link rel="stylesheet" href="/site.css?v=46b4ef64" />
+    <link rel="stylesheet" href="/studies.css?v=d0a0ffe2" />
     <script src="/studies.js" defer></script>
   </head>
   <body id="top" class="study robot-cues">
     <a class="skip" href="#main">Skip to content</a
-    ><svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    ><svg
+      aria-hidden="true"
+      width="0"
+      height="0"
+      class="symbols"
+      xmlns="http://www.w3.org/2000/svg"
+    >
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12" /></symbol>
 
       <symbol id="sun" viewBox="0 0 24 24">
@@ -58,8 +64,8 @@
       <nav aria-label="Main">
         <a href="/#research">Research</a>
         <a href="/#papers">Papers</a>
-        <a class="about-nav" href="/#about">About</a>
-        <a href="/resume.html" aria-label="Curriculum vitae"
+        <a href="/#about">About</a>
+        <a href="/resume.html" aria-label="CV (curriculum vitae)"
           >CV <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg
         ></a>
         <button class="theme circle" type="button" aria-label="Switch to dark mode" hidden>
@@ -77,8 +83,13 @@
           <div class="intro">
             <p class="eyebrow">Human–robot interaction</p>
             <h1>Robot Cues</h1>
-            <p class="dek">If a robot lowers its arm, would you read that as a cue?</p>
-            <a class="hero-link" href="#hand">Try the hand task <span aria-hidden="true">↓</span></a>
+            <p class="dek">
+              In a randomized study with 31 older adults, we compared a humanoid robot’s gestures
+              with visual cues on an iPad.
+            </p>
+            <a class="hero-link" href="#hand"
+              >Try the hand task <span aria-hidden="true">↓</span></a
+            >
           </div>
           <figure class="turntable" data-player="robot" aria-label="Animated K1 illustration">
             <video
@@ -89,8 +100,8 @@
               loop
               controls
               preload="none"
-              src="/assets/k1.mp4"
-              poster="/assets/k1.webp"
+              src="/assets/k1.mp4?v=d30c4477"
+              poster="/assets/k1.webp?v=dc1f8631"
               aria-label="A rendering of the Booster K1 moving its right arm up and down. Its other arm stays level."
             ></video>
             <figcaption>
@@ -108,7 +119,7 @@
         <div class="split lead">
           <div>
             <p class="eyebrow">The hand task</p>
-            <h2>One rule, two cues</h2>
+            <h2>Responding to a cue</h2>
           </div>
           <div class="prose">
             <p>
@@ -206,13 +217,13 @@
             responses.
           </p>
           <p class="prose reflection">
-            In the hand task, a wrong gesture and no gesture at all can look the same in these totals.
-            When I went back through the task logs, I started wondering whether the robot made it
-            clear when it was someone’s turn.
+            The hand task counts whether the requested gesture appeared. A wrong gesture and no
+            response both count as a miss, so these totals alone cannot distinguish the two.
           </p>
           <div class="links">
             <a class="button" href="https://robot-cues.pages.dev/"
-              >See the study <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg></a
+              >See the study
+              <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg></a
             ><a class="text-link" href="https://robot-cues.pages.dev/outcomes.csv"
               >Outcome table <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg
             ></a>

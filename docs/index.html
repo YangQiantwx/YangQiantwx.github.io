@@ -7,14 +7,14 @@
     <title>Yang Qian — Computer Vision &amp; Human–Robot Interaction</title>
     <meta
       name="description"
-      content="I’m Yang Qian, a computer science PhD student at the University of Hawaiʻi at Mānoa. Explore my research in visual perception, video understanding and robotics."
+      content="Yang Qian, computer science PhD student at the University of Hawaiʻi at Mānoa. Research in video understanding, vision-language models, and human–robot interaction."
     />
     <meta property="og:title" content="Yang Qian — Computer Vision &amp; Human–Robot Interaction" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://yangqiantwx.github.io/" />
     <meta
       property="og:description"
-      content="I’m Yang Qian, a computer science PhD student at the University of Hawaiʻi at Mānoa. Explore my research in visual perception, video understanding and robotics."
+      content="Yang Qian, computer science PhD student at the University of Hawaiʻi at Mānoa. Research in video understanding, vision-language models, and human–robot interaction."
     />
     <meta property="og:image" content="https://yangqiantwx.github.io/assets/cover.png" />
     <meta
@@ -24,16 +24,23 @@
     <link rel="canonical" href="https://yangqiantwx.github.io/" />
     <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
     <script src="/theme.js"></script>
-    <link rel="stylesheet" href="/site.css" />
+    <link rel="stylesheet" href="/site.css?v=46b4ef64" />
 
     <script src="/site.js" defer></script>
     <script src="/stride.js" type="module"></script>
   </head>
   <body id="top" class="home-page">
     <a class="skip" href="#main">Skip to content</a
-    ><svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    ><svg
+      aria-hidden="true"
+      width="0"
+      height="0"
+      class="symbols"
+      xmlns="http://www.w3.org/2000/svg"
+    >
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12" /></symbol>
 
+      <symbol id="forward" viewBox="0 0 24 24"><path d="M3.5 12H20m-7-7 7 7-7 7" /></symbol>
       <symbol id="sun" viewBox="0 0 24 24">
         <circle cx="12" cy="12" r="4.3" />
         <path
@@ -74,8 +81,8 @@
       <nav aria-label="Main">
         <a href="#research">Research</a>
         <a href="#papers">Papers</a>
-        <a class="about-nav" href="#about">About</a>
-        <a href="/resume.html" aria-label="Curriculum vitae"
+        <a href="#about">About</a>
+        <a href="/resume.html" aria-label="CV (curriculum vitae)"
           >CV <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg
         ></a>
         <button class="theme circle" type="button" aria-label="Switch to dark mode" hidden>
@@ -90,26 +97,23 @@
     <main id="main" class="wrap">
       <section class="hero" aria-labelledby="name">
         <div class="bio">
-          <div class="place">
-            <svg class="icon" aria-hidden="true"><use href="#sun" /></svg>
-            <span>Honolulu, Hawaiʻi</span> <time hidden></time>
-          </div>
           <h1 id="name">Yang Qian</h1>
-          <p>
-            I study how people and machines see motion. I’m a computer science PhD student at the
-            University of Hawaiʻi at Mānoa.
+          <p class="affiliation">PhD student <span>·</span> University of Hawaiʻi at Mānoa</p>
+          <p class="focus">
+            My research focuses on <span>video understanding,</span>
+            <span>vision-language models</span>, and <span>human–robot interaction.</span>
           </p>
           <div class="connect">
-            <a class="button" href="mailto:qianyang@hawaii.edu"
-              ><svg class="icon" aria-hidden="true"><use href="#mail" /></svg>Email me</a
-            >
-            <a href="https://github.com/YangQiantwx"
-              ><svg class="icon" aria-hidden="true"><use href="#github" /></svg>GitHub</a
+            <a href="mailto:qianyang@hawaii.edu"
+              ><svg class="icon" aria-hidden="true"><use href="#mail" /></svg>Email</a
             >
             <a
               href="https://scholar.google.com/citations?user=-LCbueIAAAAJ"
               aria-label="Google Scholar"
               ><svg class="icon" aria-hidden="true"><use href="#scholar" /></svg>Scholar</a
+            >
+            <a href="https://github.com/YangQiantwx"
+              ><svg class="icon" aria-hidden="true"><use href="#github" /></svg>GitHub</a
             >
           </div>
         </div>
@@ -145,75 +149,73 @@
 
       <section id="research" class="home-panel" aria-labelledby="work-title">
         <h2 id="work-title">Selected research</h2>
+
+        <article class="featured">
+          <a class="project" href="/vlm-psychophysics/">
+            <div class="art optics" aria-hidden="true">
+              <span class="aperture"></span>
+            </div>
+            <div class="project-title">
+              <h3>VLM Psychophysics</h3>
+              <p>
+                I built a benchmark of 25,440 videos to measure how precisely vision-language models
+                judge motion, brightness, and orientation.
+              </p>
+              <span class="explore"
+                >Compare the videos
+                <svg class="icon forward" aria-hidden="true"><use href="#forward" /></svg
+              ></span>
+            </div>
+          </a>
+        </article>
         <div class="projects">
           <article>
-            <a class="project" href="/vlm-psychophysics/"
-              ><div aria-hidden="true">
-                <div class="art gratings"><div class="lens"></div></div>
+            <a class="project" href="/robot-cues/">
+              <div class="art robot" aria-hidden="true">
+                <img src="/assets/covers/k1.webp" loading="lazy" alt="" width="1200" height="750" />
               </div>
               <div class="project-title">
-                <p class="eyebrow">Visual perception</p>
-                <h3>VLM Psychophysics</h3>
-                <svg class="icon forward" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M3.5 12H20m-7-7 7 7-7 7" />
-                </svg>
+                <h3>
+                  Robot Cues
+                  <svg class="icon forward" aria-hidden="true"><use href="#forward" /></svg>
+                </h3>
+                <p>Comparing a robot’s gestures with iPad cues in a study of 31 older adults.</p>
               </div>
-              <p>How small a change can a video model see?</p></a
-            >
+            </a>
           </article>
           <article>
-            <a class="project" href="/robot-cues/"
-              ><div aria-hidden="true">
-                <div class="art robot">
-                  <img src="/assets/k1.webp" alt="" width="1440" height="1040" />
-                </div>
+            <a class="project" href="/hashtag2action/">
+              <div class="art h2a" aria-hidden="true">
+                <div class="stills"><i></i><i></i><i></i></div>
               </div>
               <div class="project-title">
-                <p class="eyebrow">Human–robot interaction</p>
-                <h3>Robot Cues</h3>
-                <svg class="icon forward" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M3.5 12H20m-7-7 7 7-7 7" />
-                </svg>
+                <h3>
+                  Hashtag2Action
+                  <svg class="icon forward" aria-hidden="true"><use href="#forward" /></svg>
+                </h3>
+                <p>Self-supervised video pretraining on 283,582 short clips from TikTok.</p>
               </div>
-              <p>Can a robot’s gesture replace a dot on an iPad?</p></a
-            >
+            </a>
           </article>
           <article>
-            <a class="project" href="/hashtag2action/"
-              ><div aria-hidden="true">
-                <div class="art h2a">
-                  <div class="strip">
-                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-                  </div>
-                </div>
+            <a class="project" href="/bin-picking/">
+              <div class="art part" aria-hidden="true">
+                <img
+                  src="/assets/covers/tray.webp"
+                  loading="lazy"
+                  width="1200"
+                  height="750"
+                  alt=""
+                />
               </div>
               <div class="project-title">
-                <p class="eyebrow">ICCV Workshops 2025</p>
-                <h3>Hashtag2Action</h3>
-                <svg class="icon forward" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M3.5 12H20m-7-7 7 7-7 7" />
-                </svg>
+                <h3>
+                  OpenCV Bin Picking
+                  <svg class="icon forward" aria-hidden="true"><use href="#forward" /></svg>
+                </h3>
+                <p>A multi-view pose estimation baseline for the CVPR 2025 PIRA Workshop.</p>
               </div>
-              <p>What can a video model learn from 283,582 short clips?</p></a
-            >
-          </article>
-          <article>
-            <a class="project" href="/bin-picking/"
-              ><div aria-hidden="true">
-                <div class="art part">
-                  <div class="gridlines"></div>
-                  <img src="/assets/bpc/bracket.webp" width="1120" height="1120" alt="" />
-                </div>
-              </div>
-              <div class="project-title">
-                <p class="eyebrow">CVPR 2025 · PIRA Workshop</p>
-                <h3>OpenCV Bin Picking</h3>
-                <svg class="icon forward" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M3.5 12H20m-7-7 7 7-7 7" />
-                </svg>
-              </div>
-              <p>How can a robot locate a part in a bin and tell which way it’s facing?</p></a
-            >
+            </a>
           </article>
         </div>
       </section>
@@ -225,48 +227,105 @@
           ></a>
         </div>
         <article class="citation">
-          <div class="venue">ICCV Workshops<span>2025</span></div>
+          <div class="venue">
+            ICCV Workshops <span>2025</span>
+            <a class="session" href="https://short-form-video-understanding.github.io/#schedule"
+              >SVU oral presentation
+              <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+          </div>
           <div>
             <h3>
               <a
                 href="https://openaccess.thecvf.com/content/ICCV2025W/SVU/html/Qian_Hashtag2Action_Data_Engineering_and_Self-Supervised_Pre-Training_for_Action_Recognition_in_ICCVW_2025_paper.html"
-                >Hashtag2Action: Data Engineering and Self-Supervised Pre-Training for Action
-                Recognition in Short-Form Videos
+                >Hashtag2Action: Data Engineering and Self-Supervised <span>Pre-Training</span> for
+                Action Recognition in Short-Form Videos
                 <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg
               ></a>
             </h3>
-            <p><strong>Yang Qian</strong>, Ali Kargarandehkordi, Yinan Sun, et al.</p>
+            <p><strong>Yang Qian</strong>, Ali Kargarandehkordi, Yinan Sun, et&nbsp;al.</p>
             <details>
-              <summary>In brief</summary>
+              <summary>Summary</summary>
               <p>
-                We used hashtags to find short videos and trained VideoMAE V2 to reconstruct missing
-                parts of each clip. <a href="/hashtag2action/">Explore the examples</a>
+                We used hashtags to collect videos of 386 actions, then pretrained VideoMAE V2 to
+                reconstruct hidden regions in each clip.
+                <a href="/hashtag2action/">Explore the examples</a>
               </p>
             </details>
           </div>
         </article>
         <article class="citation">
-          <div class="venue">ASME IMECE<span>2024</span></div>
+          <div class="venue">ASME IMECE <span>2024</span></div>
           <div>
             <h3>
               <a href="https://doi.org/10.1115/IMECE2024-145637"
                 >A Linear Programming and Deep Reinforcement Learning Framework to Choose Dwell
-                Positions and Dwell Time in High-Dose-Rate Prostate Brachytherapy Using Curvilinear
-                Catheters <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg
+                Positions and Dwell Time in <span>High-Dose-Rate</span> Prostate Brachytherapy Using
+                Curvilinear Catheters
+                <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg
               ></a>
             </h3>
             <p><strong>Yang Qian</strong>, Peter Washington, Tarun K. Podder and Bardia Konh</p>
             <details>
-              <summary>In brief</summary>
+              <summary>Summary</summary>
               <p>
-                We combined linear programming and reinforcement learning to choose where a radiation
-                source pauses along a curved catheter and how long it stays at each stop.
+                We combined linear programming with reinforcement learning to plan where a radiation
+                source should pause along a curved catheter and for how long.
                 <a
-                  href="https://researchconnect.upstate.edu/en/publications/a-linear-programming-and-deep-reinforcement-learning-framework-to/"
-                  >University record</a
+                  href="https://researchconnect.suny.edu/en/publications/a-linear-programming-and-deep-reinforcement-learning-framework-to/"
+                  >SUNY Research Connect</a
                 >
               </p>
             </details>
+          </div>
+        </article>
+
+        <h3 class="subhead">Collaborations</h3>
+        <article class="citation collaboration">
+          <div class="venue">npj Biosensing <span>2026</span></div>
+          <div>
+            <h4>
+              <a href="https://doi.org/10.1038/s44328-026-00117-7"
+                >Limited utility of consumer wearable APIs for predicting substance use and craving,
+                despite model personalization
+                <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+            </h4>
+            <p>
+              Ali Kargarandehkordi, Agnik Banerjee, Yinan Sun, Christopher R. Slade,
+              <strong>Yang Qian</strong>, et&nbsp;al.
+            </p>
+          </div>
+        </article>
+        <article class="citation collaboration">
+          <div class="venue">HCI International <span>2026</span></div>
+          <div>
+            <h4>
+              <a href="https://doi.org/10.1007/978-3-032-29548-4_15"
+                >Person-Specific Blood Pressure Spike Modeling Using Wearable Data Across Multiple
+                Temporal Aggregation Scales
+                <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+            </h4>
+            <p>
+              Ali Kargarandehkordi, Agnik Banerjee, Aditi Jaiswal, <strong>Yang Qian</strong>,
+              et&nbsp;al.
+            </p>
+          </div>
+        </article>
+        <article class="citation collaboration">
+          <div class="venue">npj Mental Health Research <span>2026</span></div>
+          <div>
+            <h4>
+              <a href="https://doi.org/10.1038/s44184-026-00210-9"
+                >Personalized modeling of stress and blood pressure reactivity using mobile health
+                data <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+            </h4>
+            <p>
+              Ali Kargarandehkordi, Aditi Jaiswal, Agnik Banerjee, <strong>Yang Qian</strong>,
+              et&nbsp;al.
+            </p>
           </div>
         </article>
       </section>
@@ -274,30 +333,38 @@
         <h2 id="about-title">About me</h2>
         <div class="prose">
           <p>
-            I work with <a href="https://hgchen.com/">Huaijin (George) Chen</a> in the
-            <a href="https://hgchen.com/cirp-lab/">CIRP Lab</a> at UH Mānoa.
+            I’m pursuing a PhD in computer science at UH Mānoa, where I work with
+            <a href="https://hgchen.com/">Huaijin (George)&nbsp;Chen</a> in the
+            <a href="https://hgchen.com/cirp-lab/">CIRP Lab</a>. I was a
+            <a href="https://datascience.hawaii.edu/fellows-progam/"
+              >Hawaiʻi Data Science Institute Fellow</a
+            >
+            in 2023–24.
           </p>
           <p>
-            When I started working on action recognition, I spent a lot of time looking for
-            uninterrupted shots of people doing things like playing the piano. A hashtag could get me
-            to the right video. It couldn’t tell me where the playing started.
+            I use visual psychophysics to compare human judgments with those of vision-language
+            models. In one experiment, I tested whether a model’s motion judgments changed when I
+            presented the same 180 frames as a video or as a sequence of images.
           </p>
           <p>
-            These days I often make the videos myself. That lets me tilt a line by half a degree, keep
-            the rest of the scene still, and ask a model which line is vertical.
+            I expect to graduate in May 2027. I’m looking for research and engineering roles in
+            computer vision and robotics starting in summer 2027.
           </p>
-          <p>
-            I expect to finish my PhD in May 2027. I’m looking for research and engineering roles in
-            computer vision and robotics starting in summer 2027.
-          </p>
-          <a class="text-link" href="/resume.html"
-            >View my CV <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg
-          ></a>
+          <div class="links">
+            <a class="text-link" href="mailto:qianyang@hawaii.edu">qianyang@hawaii.edu</a>
+            <a class="text-link" href="/resume.html"
+              >View CV <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+          </div>
         </div>
       </section>
     </main>
     <footer class="wrap foot">
-      <a href="mailto:qianyang@hawaii.edu">qianyang@hawaii.edu</a>
+      <div class="place">
+        <svg class="icon" aria-hidden="true"><use href="#sun" /></svg>
+        <span>Honolulu, Hawaiʻi</span> <time hidden></time>
+      </div>
+
       <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </footer>
   </body>

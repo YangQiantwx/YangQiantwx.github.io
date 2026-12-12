@@ -24,13 +24,19 @@
     <link rel="canonical" href="https://yangqiantwx.github.io/hashtag2action/" />
     <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
     <script src="/theme.js"></script>
-    <link rel="stylesheet" href="/site.css" />
-    <link rel="stylesheet" href="/studies.css" />
+    <link rel="stylesheet" href="/site.css?v=46b4ef64" />
+    <link rel="stylesheet" href="/studies.css?v=d0a0ffe2" />
     <script src="/studies.js" defer></script>
   </head>
   <body id="top" class="study hashtag2action">
     <a class="skip" href="#main">Skip to content</a
-    ><svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    ><svg
+      aria-hidden="true"
+      width="0"
+      height="0"
+      class="symbols"
+      xmlns="http://www.w3.org/2000/svg"
+    >
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12" /></symbol>
 
       <symbol id="sun" viewBox="0 0 24 24">
@@ -58,8 +64,8 @@
       <nav aria-label="Main">
         <a href="/#research">Research</a>
         <a href="/#papers">Papers</a>
-        <a class="about-nav" href="/#about">About</a>
-        <a href="/resume.html" aria-label="Curriculum vitae"
+        <a href="/#about">About</a>
+        <a href="/resume.html" aria-label="CV (curriculum vitae)"
           >CV <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg
         ></a>
         <button class="theme circle" type="button" aria-label="Switch to dark mode" hidden>
@@ -75,10 +81,11 @@
       <div class="project-hero">
         <header class="wrap">
           <div class="intro">
-            <p class="eyebrow">ICCV Workshops 2025</p>
+            <p class="eyebrow">ICCV 2025 · SVU Workshop</p>
             <h1>Hashtag2Action</h1>
             <p class="dek">
-              A hashtag can help you find a piano. How do you find the moment someone plays it?
+              We used TikTok hashtags to find videos of 386 actions. I pretrained VideoMAE V2 on
+              283,582 clips from those videos.
             </p>
             <div class="links">
               <a
@@ -92,7 +99,7 @@
             </div>
           </div>
           <div class="action-wall" aria-hidden="true">
-            <div class="strip"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="stills"><i></i><i></i><i></i></div>
           </div>
         </header>
       </div>
@@ -100,12 +107,12 @@
         <div class="split lead">
           <div>
             <p class="eyebrow">From our dataset</p>
-            <h2>One shot, six frames</h2>
+            <h2>Sampling a continuous shot</h2>
           </div>
           <div class="prose">
             <p>
-              A single post can cut from a person at the piano to an audience and back. We split each
-              video at scene changes, kept the longest shot, and checked ten frames for people.
+              A single post can cut from a person at the piano to an audience and back. We split
+              each video at scene changes, kept the longest shot, and checked ten frames for people.
             </p>
           </div>
         </div>
@@ -159,11 +166,11 @@
             </div>
             <div class="prose">
               <p>
-                We used hashtags to find videos. To learn from them, I trained a model to reconstruct
-                hidden parts of each clip. That gave it a training signal even when a hashtag was
-                vague.
+                I pretrained VideoMAE V2 by masking parts of each clip and asking the model to
+                reconstruct them. This let us use clips even when the hashtags described the action
+                imprecisely.
               </p>
-              <p>We then fine-tuned two sizes of the model on labeled action datasets.</p>
+              <p>We then fine-tuned two model sizes on Kinetics-400 and Something-Something V2.</p>
             </div>
           </div>
           <div class="tables">
@@ -224,7 +231,11 @@
             Yang Qian, Ali Kargarandehkordi, Yinan Sun, Parnian Azizian, Onur Cezmi Mutlu, Saimourya
             Surabhi, Zain Jabbar, Dennis Paul Wall, Peter Washington and Huaijin Chen.
           </p>
-          <p>ICCV Workshops, 2025</p>
+          <p>
+            I presented this full paper in
+            <a href="https://short-form-video-understanding.github.io/#schedule">Oral Session 1</a>
+            of the Short-Form Video Understanding Workshop at ICCV 2025.
+          </p>
           <div class="links">
             <a
               class="button"

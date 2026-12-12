@@ -1,6 +1,6 @@
 """Create the K1 cue loop from the public Booster mesh in a clean Blender process.
 
-blender -b --factory-startup -P scripts/robot.py -- model.glb frames [--draft]
+blender -b --factory-startup -P scripts/robot.py -- model.glb frames [--cover] [--draft]
 The arm positions are illustrations of the hand task. No session traces are used.
 """
 
@@ -9,15 +9,18 @@ import math
 import sys
 from pathlib import Path
 
+import bmesh
 import bpy
 from mathutils import Vector
 
 WIDTH, HEIGHT, FPS, FRAMES = 1440, 1040, 30, 180
 SAMPLES, VIEW = 16, "AgX"
+COVER_SIZE, COVER_SAMPLES = (1200, 750), 48
 pi = math.pi
 parser = argparse.ArgumentParser()
 parser.add_argument("mesh", type=Path)
 parser.add_argument("folder", type=Path)
+parser.add_argument("--cover", action="store_true")
 parser.add_argument("--draft", action="store_true")
 parser.add_argument("--cpu", action="store_true")
 parser.add_argument("--first", type=int, default=1)
@@ -99,11 +102,26 @@ for o in bpy.context.scene.objects:
         mat = pearl
     o.data.materials.clear()
     o.data.materials.append(mat)
-    o.data.set_sharp_from_angle(angle=math.radians(34))
+    # The GLB splits coincident vertices at shading seams. Weld them before
+    # subdivision, keeping hard edges on the mechanical joints and visor.
     for face in o.data.polygons:
         face.use_smooth = True
-    normal = o.modifiers.new("Housing highlights", "WEIGHTED_NORMAL")
-    normal.keep_sharp = True
+    mesh = bmesh.new()
+    mesh.from_mesh(o.data)
+    bmesh.ops.remove_doubles(mesh, verts=mesh.verts[:], dist=1e-6)
+    mesh.normal_update()
+    mesh.to_mesh(o.data)
+    mesh.free()
+    o.data.update()
+    o.data.set_sharp_from_angle(angle=math.radians(36))
+    smooth = o.modifiers.new("Continuous shell", "SUBSURF")
+    smooth.render_levels = 2
+    weight = o.data.attributes.get("crease_edge") or o.data.attributes.new(
+        "crease_edge", "FLOAT", "EDGE"
+    )
+    for e in o.data.edges:
+        if e.use_edge_sharp:
+            weight.data[e.index].value = 1.0
 
 
 def point(obj, xyz):
@@ -156,5 +174,23 @@ def draw(frame):
     bpy.ops.render.render(write_still=True)
 
 
-for number in ([1, 46, 91] if args.draft else range(args.first, args.last + 1)):
-    draw(number)
+# The cover is a closer, eye-level study of the raised hand and the visor.
+# Use a single 8:5 Cycles beauty pass, with extra samples for the small reflections.
+def portrait():
+    scene.render.resolution_x, scene.render.resolution_y = COVER_SIZE
+    scene.cycles.samples = 6 if args.draft else COVER_SAMPLES
+    scene.frame_set(1)
+    arm.rotation_euler.x = -pi / 4
+    bpy.context.view_layer.update()
+    camera.location = (1.05, -0.72, 0.33)
+    camera.data.lens = 59
+    point(camera, (0, -0.117, 0.28))
+    scene.render.filepath = str(args.folder.resolve() / "portrait.png")
+    bpy.ops.render.render(write_still=True)
+
+
+if args.cover:
+    portrait()
+else:
+    for number in ([1, 46, 91] if args.draft else range(args.first, args.last + 1)):
+        draw(number)
