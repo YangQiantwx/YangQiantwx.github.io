@@ -1,6 +1,6 @@
 # Yang Qian
 
-[Research site](https://yangqiantwx.github.io/) · [Selected CV](https://yangqiantwx.github.io/resume.html)
+[Research site](https://yangqiantwx.github.io/) · [CV](https://yangqiantwx.github.io/resume.html)
 
 GitHub Pages serves `docs/` on `main`. All pages are static. The examples run locally in the browser, and answers stay on the device. The only saved preference is the light or dark appearance.
 
@@ -15,15 +15,15 @@ python -c 'import uvicorn; from starlette.staticfiles import StaticFiles; uvicor
 Open [localhost:8080](http://127.0.0.1:8080/). Serving the site at the web root keeps project URLs and legacy links working. No build step is required for deployment.
 
 - Edit the home page in `docs/index.html` and each research page in its own directory. `site.css` holds the shared typography and home layout. `studies.css` and `studies.js` control the project pages.
-- For styles, the K1 video and poster, and the downloadable CV, update the corresponding HTML `?v=` value after a change. Use the first eight hexadecimal digits of the file’s SHA-256 so a returning browser loads the matching asset.
+- For styles, the shared project script, the K1 video and poster, and the downloadable CV, update the corresponding HTML `?v=` value after a change. Use the first eight hexadecimal digits of the file’s SHA-256 so a returning browser loads the matching asset.
 - The interactive pages pause motion off screen and respect reduced motion. The older hashes `#vision`, `#robot`, `#action` and `#cvpr2025` lead to their standalone pages.
-- On macOS, edit `docs/resume.html` and run `python scripts/cv.py` with Beautiful Soup 4, ReportLab and Avenir Next to update the one-page PDF.
+- Keep publications in the same order on the home page and in `docs/resume.html`. On macOS, run `python scripts/cv.py` with Beautiful Soup 4, ReportLab and Avenir Next. The script checks that publication titles and links agree before writing the two-page CV.
 
 ## Research examples
 
 **[VLM Psychophysics](https://yangqiantwx.github.io/vlm-psychophysics/)** uses the [published preview clips](https://vision-tasks.pages.dev/experiments/study-media/samples.json) for five tasks in two scenes. They run for three seconds at 60 fps. The match task shows the central part of each reference at higher magnification. The orientation exercise is an untimed illustration. The chart uses the [published trial counts](https://vision-tasks.pages.dev/experiments/x-results-cells.csv) for Qwen3.8 Flash Next. For each T3 tilt and domain, sum correct answers and sample sizes across groups before dividing. The threshold is the smallest sampled tilt with at least 75% accuracy there and at every larger tilt.
 
-**[Robot Cues](https://yangqiantwx.github.io/robot-cues/)** uses [published results](https://robot-cues.pages.dev/outcomes.csv) and cue poses from [the study](https://robot-cues.pages.dev/). The bars show eligible trials pooled within each condition. The K1 animation illustrates the two positions using the [Booster K1 mesh](https://robot-cues.pages.dev/assets/booster-k1.glb), derived from [Booster Robotics assets](https://github.com/BoosterRobotics/booster_assets) under the [BSD 3-Clause License](docs/assets/booster-license.txt).
+**[Robot Cues](https://yangqiantwx.github.io/robot-cues/)** uses [published results](https://robot-cues.pages.dev/outcomes.csv) and cue poses from [the study](https://robot-cues.pages.dev/). The bars show eligible trials pooled within each condition. Choose **High cue** or **Low cue** to hold that pose in the K1 animation and start the hand task with the matching cue. Play resumes the loop without changing the practice task. The illustrations use the [Booster K1 mesh](https://robot-cues.pages.dev/assets/booster-k1.glb), derived from [Booster Robotics assets](https://github.com/BoosterRobotics/booster_assets) under the [BSD 3-Clause License](docs/assets/booster-license.txt).
 
 **[Hashtag2Action](https://yangqiantwx.github.io/hashtag2action/)** displays selected, already published stills from Figure 5 of the [ICCV Workshops paper](https://openaccess.thecvf.com/content/ICCV2025W/SVU/html/Qian_Hashtag2Action_Data_Engineering_and_Self-Supervised_Pre-Training_for_Action_Recognition_in_ICCVW_2025_paper.html). The sequence player steps through six stills per action at an illustrative pace. The two accuracy views come from Tables 2 and 3.
 

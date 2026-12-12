@@ -79,6 +79,22 @@
 .cv article > a::after {
   content: "↗";
 }
+.cv .byline {
+  font-size: 16px;
+  color: var(--quiet);
+}
+.cv .byline strong {
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.cv #publications article + article {
+  margin-top: 32px;
+}
+.cv #publications article p:last-child {
+  font-size: 16px;
+  font-weight: 500;
+}
 .cv .foot {
   margin-top: 48px;
 }
@@ -95,8 +111,17 @@
   .cv article {
     column-gap: 12px;
   }
-  .cv article > span {
+  .cv article > span,
+  .cv #publications h3 {
     grid-column: 1/-1;
+  }
+  .cv #publications article a {
+    grid-row: 4;
+    justify-self: start;
+    margin-top: 0;
+  }
+  .cv .byline {
+    font-size: 15px;
   }
   .cv p {
     font-size: 16px;
@@ -154,8 +179,21 @@
     row-gap: 1px;
     break-inside: avoid;
   }
-  .cv article + article {
-    margin-top: 10px;
+  .cv article + article,
+  .cv #publications article + article {
+    margin-top: 16px;
+  }
+  .cv #publications {
+    break-before: page;
+  }
+  .cv #publications section:first-child {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .cv .byline,
+  .cv #publications article p:last-child {
+    font-size: 10pt;
   }
   .cv article > span,
   .cv a:not(.button) {

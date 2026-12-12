@@ -59,6 +59,8 @@ function setupPlayer(host) {
   const time = $(".time", host);
   const controller = $(".controller", host);
   const error = $(".movie-error", host);
+  const poses = $(".poses", host);
+  const poseButtons = poses && list("button", poses);
   let wanted = !reduced.matches;
   let visible = false;
   let epoch = 0;
@@ -70,6 +72,16 @@ function setupPlayer(host) {
 
   function showFrame(frame) {
     currentFrame = frame;
+    if (poseButtons) {
+      // The high/low holds in scripts/robot.py span 12% on either side of
+      // frames 0 and 90. Neither cue is active while the arm moves.
+      const distances = [Math.min(frame, 180 - frame), Math.abs(frame - 90)];
+      poseButtons.forEach((button, index) => {
+        const pressed = String(distances[index] <= 0.12 * 180);
+        if (button.getAttribute("aria-pressed") !== pressed)
+          button.setAttribute("aria-pressed", pressed);
+      });
+    }
     if (!slider) return;
     slider.value = String(frame);
     const value = kind === "part" ? frame * 2 + "°" : (frame / fps).toFixed(2) + " / 3 s";
@@ -125,7 +137,7 @@ function setupPlayer(host) {
     }
     Promise.all(videos.map((video) => video.play()))
       .then(() => {
-        if (ticket === epoch && slider) tick();
+        if (ticket === epoch) tick();
       })
       .catch(() => {
         if (ticket !== epoch) return;
@@ -162,6 +174,7 @@ function setupPlayer(host) {
       if (error) error.textContent = "Video unavailable. See the video library below.";
       else {
         toggle.hidden = true;
+        if (poses) poses.hidden = true;
         if (slider) slider.hidden = time.hidden = true;
       }
     });
@@ -174,6 +187,12 @@ function setupPlayer(host) {
     }
   });
   slider?.addEventListener("input", () => pauseAt(slider.valueAsNumber));
+  if (poses) {
+    poseButtons.forEach((button, index) => {
+      button.addEventListener("click", () => pauseAt(index * 90));
+    });
+    poses.hidden = false;
+  }
   if (kind === "part") {
     slider.hidden = time.hidden = false;
     let drag;
@@ -371,6 +390,17 @@ async function handTask() {
     display = $(".cue-pair"),
     arm = $("img", display);
   const signals = ["rise", "lower", "raise-left", "lower-left"];
+  let flip = false,
+    pose = 0,
+    reset;
+  // Only a deliberate selection in the animation changes the practice cue.
+  // Remember it even if the stills are not done loading yet.
+  list(".poses button", document).forEach((button, index) => {
+    button.addEventListener("click", () => {
+      pose = index;
+      reset?.();
+    });
+  });
   // Keep the tablet and robot in the same state even on a slow connection.
   const poses = signals.map((name) => {
     const photo = new Image();
@@ -383,10 +413,8 @@ async function handTask() {
     return;
   }
 
-  let flip = false,
-    pose = 0;
   task.hidden = false;
-  const reset = quiz(
+  reset = quiz(
     task,
     () => {
       const high = pose % 2 === 0;

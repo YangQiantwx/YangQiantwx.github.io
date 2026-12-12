@@ -478,22 +478,54 @@ section[id] {
 .home-panel {
   padding-block: clamp(68px, 7.5vw, 104px);
 }
-#research {
-  padding-top: 0;
-}
 .home-panel + .home-panel {
   scroll-margin-top: 0;
   border-top: 1px solid var(--line);
 }
-.project {
-  display: block;
+/* Two main studies, then two smaller project links. */
+#research {
+  padding-top: 0;
+  --column-gap: clamp(28px, 3.4vw, 48px);
+}
+.featured,
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--column-gap);
+}
+.featured {
+  margin-top: 34px;
+  row-gap: 42px;
+}
+.featured .project,
+.featured .project-title {
+  display: flex;
+  flex-direction: column;
 }
 .featured .project {
+  height: 100%;
+  gap: clamp(18px, 2vw, 26px);
+}
+.featured .project-title {
+  flex: 1;
+  align-items: flex-start;
+}
+.featured .art {
+  aspect-ratio: 1.85;
+  border-radius: 16px;
+}
+.robot img {
+  object-position: center 15%;
+}
+.projects {
+  margin-top: clamp(48px, 4.6vw, 65px);
+  row-gap: 28px;
+}
+.projects .project {
   display: grid;
-  grid-template-columns: 53% minmax(0, 1fr);
-  gap: clamp(32px, 4vw, 64px);
+  grid-template-columns: 34% minmax(0, 1fr);
+  gap: 5%;
   align-items: center;
-  margin-top: 36px;
 }
 .project:focus-visible {
   outline-offset: 8px;
@@ -503,6 +535,8 @@ section[id] {
   position: relative;
   isolation: isolate;
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  width: 100%;
   place-items: center;
   overflow: hidden;
   aspect-ratio: 8/5;
@@ -514,28 +548,21 @@ section[id] {
   object-fit: cover;
   transition: transform 0.65s var(--ease);
 }
-.projects {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(24px, 2.6vw, 38px);
-  margin-top: clamp(44px, 4vw, 64px);
+.project-title h3 {
+  font-size: clamp(18px, 1.6vw, 21px);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 .project-title p {
   color: var(--quiet);
   letter-spacing: -0.005em;
-  font-size: clamp(16px, 1.2vw, 17px);
+  font-size: 16px;
   text-wrap: pretty;
-  line-height: 1.5;
-  margin-top: 9px;
-}
-.project-title h3 {
-  font-size: clamp(21px, 1.72vw, 24px);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  margin-top: 20px;
+  line-height: 1.48;
+  margin-top: 6px;
 }
 .forward {
   height: 20px;
@@ -551,34 +578,31 @@ section[id] {
   color: var(--quiet);
 }
 .featured h3 {
-  margin: 0;
-  font-size: clamp(27px, 2.3vw, 32px);
+  font-size: clamp(25px, 2.2vw, 30px);
   letter-spacing: -0.03em;
 }
 .featured p {
-  font-size: clamp(17px, 1.4vw, 19px);
-  line-height: 1.57;
+  font-size: clamp(17px, 1.32vw, 18px);
+  line-height: 1.54;
   color: var(--body);
-  margin-top: 14px;
-  max-width: 37ch;
+  margin: 10px 0 8px;
+  max-width: 47ch;
 }
 .explore {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   color: var(--blue);
   font-weight: 500;
   font-size: 16px;
   min-height: 44px;
-  margin: 16px 0 -9px;
+  margin: auto 0 -9px;
 }
 /* The circle holds a second view through the same window. Only this
    illustrative layer rotates. The task videos live on a separate page. */
 .optics {
   --photo: url("assets/covers/pines.webp");
   background: #0b243a;
-  aspect-ratio: 1.85;
-  border-radius: 17px;
 }
 .optics::before,
 .aperture::before {
@@ -700,14 +724,13 @@ section[id] {
   font-size: 15px;
   margin-top: 3px;
 }
-.citation h3,
 .citation h4 {
   font-size: clamp(18px, 1.43vw, 20px);
   line-height: 1.42;
   letter-spacing: -0.012em;
   max-width: 63ch;
 }
-.citation h4 {
+.collaboration h4 {
   font-size: clamp(17px, 1.35vw, 19px);
   font-weight: 500;
 }
@@ -731,15 +754,36 @@ section[id] {
   font-weight: 550;
 }
 .citation strong,
-.citation h3 span {
+.citation h4 span {
   white-space: nowrap;
 }
+.paper-groups {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 20px;
+  margin-top: 36px;
+}
 .subhead {
-  margin-top: 22px;
-  padding-top: 28px;
-  border-top: 1px solid var(--line);
+  scroll-margin-top: 30px;
   font-size: 21px;
   letter-spacing: -0.018em;
+}
+.subhead span {
+  margin-left: 4px;
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--quiet);
+}
+.paper-groups a {
+  gap: 7px;
+  font-size: 15px;
+}
+#coauthored {
+  margin-top: 26px;
+  padding-top: 36px;
+  border-top: 1px solid var(--line);
 }
 .citation summary {
   cursor: pointer;
@@ -863,7 +907,8 @@ summary:focus-visible {
   .project:focus-visible .aperture::before {
     transform: rotate(0);
   }
-  .project:hover .art img {
+  .project:hover .art img,
+  .project:focus-visible .art img {
     transform: scale(1.035);
   }
   .project:hover .stills i:first-child {
@@ -882,22 +927,6 @@ summary:focus-visible {
   }
   .motion-control {
     bottom: -12%;
-  }
-  .projects {
-    gap: 26px;
-  }
-  .featured .project {
-    grid-template-columns: 51% 1fr;
-    gap: 4.5%;
-  }
-  .project-title h3 {
-    font-size: 20px;
-  }
-  .featured h3 {
-    font-size: 27px;
-  }
-  .featured p {
-    font-size: 17px;
   }
   .connect {
     gap: 22px;
@@ -933,30 +962,17 @@ summary:focus-visible {
     padding: 11px 18px;
     font-size: 16px;
   }
-  .featured .project {
-    grid-template-columns: 49% 1fr;
+  .projects .project {
+    grid-template-columns: 30% minmax(0, 1fr);
   }
-  .featured p {
-    line-height: 1.5;
-    margin-top: 10px;
+  .projects p {
+    font-size: 15px;
   }
-  .featured .explore {
-    margin-top: 8px;
+  .projects .art {
+    aspect-ratio: 1.2;
   }
-  .featured h3 {
-    font-size: 25px;
-  }
-  .projects {
-    gap: 20px;
-  }
-  .project-title h3 {
-    gap: 5px;
-  }
-  .projects h3 {
-    font-size: 19px;
-  }
-  .project-title p {
-    font-size: 16px;
+  .projects .stills {
+    width: 115%;
   }
   .citation,
   .about {
@@ -1015,39 +1031,41 @@ summary:focus-visible {
   .home-panel {
     padding-block: 60px;
   }
-  .featured .project,
   .about,
   .citation {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
-  .featured .project {
+  .featured,
+  .projects {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .featured {
     margin-top: 24px;
   }
-  .featured h3 {
-    margin-top: 20px;
+  .featured .art {
+    border-radius: 13px;
   }
   .featured p {
-    max-width: 43ch;
-    font-size: 17px;
+    margin-bottom: 5px;
   }
   .projects {
-    grid-template-columns: 1fr;
-    gap: 29px;
-    margin-top: 35px;
+    margin-top: 46px;
   }
   .projects .project {
-    display: grid;
-    grid-template-columns: 37% minmax(0, 1fr);
-    gap: 5%;
-    align-items: center;
+    grid-template-columns: 34% minmax(0, 1fr);
+  }
+  .projects .art {
+    aspect-ratio: 1.6;
+  }
+  .projects .stills {
+    width: 100%;
   }
   .projects h3 {
-    font-size: 21px;
-    margin: 0;
+    font-size: 20px;
   }
   .projects p {
-    margin-top: 6px;
+    font-size: 16px;
   }
   .citation {
     padding-block: 24px;
@@ -1071,9 +1089,15 @@ summary:focus-visible {
   .citation h4 {
     font-size: 18px;
   }
+  .paper-groups {
+    margin-top: 22px;
+  }
   .subhead {
-    margin-top: 14px;
     font-size: 20px;
+  }
+  #coauthored {
+    margin-top: 14px;
+    padding-top: 30px;
   }
   .about {
     gap: 24px;
@@ -1106,9 +1130,6 @@ summary:focus-visible {
   .projects .art {
     aspect-ratio: 1.25;
     border-radius: 11px;
-  }
-  .projects .robot img {
-    object-position: 21% center;
   }
   .projects .stills {
     width: 114%;
@@ -1234,8 +1255,9 @@ summary:focus-visible {
     display: block;
     margin-bottom: 0;
   }
-  .featured p {
-    text-wrap: balance;
+  .paper-groups {
+    margin-top: 16px;
+    margin-bottom: -12px;
   }
   .projects .project-title h3 {
     font-size: 17px;
