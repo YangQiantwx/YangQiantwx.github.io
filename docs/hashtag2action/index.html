@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Hashtag2Action — Yang Qian</title>
+    <meta
+      name="description"
+      content="Explore sampled frames from Hashtag2Action and see how two video models performed after pre-training on 283,582 clips."
+    />
+    <meta property="og:title" content="Hashtag2Action — Yang Qian" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://yangqiantwx.github.io/hashtag2action/" />
+    <meta
+      property="og:description"
+      content="Explore sampled frames from Hashtag2Action and see how two video models performed after pre-training on 283,582 clips."
+    />
+    <meta property="og:image" content="https://yangqiantwx.github.io/assets/cover.png" />
+    <meta
+      property="og:image:alt"
+      content="Yang Qian. A runner drawn with thousands of blue points."
+    />
+    <link rel="canonical" href="https://yangqiantwx.github.io/hashtag2action/" />
+    <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="/site.css" />
+    <link rel="stylesheet" href="/studies.css" />
+    <script src="/studies.js" defer></script>
+  </head>
+  <body id="top" class="study hashtag2action">
+    <a class="skip" href="#main">Skip to content</a
+    ><svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12" /></symbol>
+
+      <symbol id="sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4.3" />
+        <path
+          d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"
+        />
+      </symbol>
+      <symbol id="moon" viewBox="0 0 24 24">
+        <path d="M20.8 14A9.2 9.2 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z" />
+      </symbol>
+    </svg>
+    <header class="wrap mast">
+      <a href="/" class="signature" aria-label="Yang Qian home">
+        <svg viewBox="0 0 81 50" fill="none" aria-hidden="true">
+          <path
+            d="M2 14C7 5 10 4 10 14S8 30 13 27C21 22 33 4 35 3C32 10 15 45 9 46C1 47 14 26 36 22M53 12C42 13 30 39 41 39C54 39 69 9 55 9C47 9 36 18 34 25M45 29C54 29 55 48 79 32"
+            stroke="currentColor"
+            stroke-width="3.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
+      <nav aria-label="Main">
+        <a href="/#research">Research</a>
+        <a href="/#papers">Papers</a>
+        <a class="about-nav" href="/#about">About</a>
+        <a href="/resume.html" aria-label="Curriculum vitae"
+          >CV <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg
+        ></a>
+        <button class="theme circle" type="button" aria-label="Switch to dark mode" hidden>
+          <svg class="icon" aria-hidden="true">
+            <use href="#moon" class="day" />
+            <use href="#sun" class="night" />
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main">
+      <div class="project-hero">
+        <header class="wrap">
+          <div class="intro">
+            <p class="eyebrow">ICCV Workshops 2025</p>
+            <h1>Hashtag2Action</h1>
+            <p class="dek">
+              A hashtag can help you find a piano. How do you find the moment someone plays it?
+            </p>
+            <div class="links">
+              <a
+                class="button"
+                href="https://openaccess.thecvf.com/content/ICCV2025W/SVU/papers/Qian_Hashtag2Action_Data_Engineering_and_Self-Supervised_Pre-Training_for_Action_Recognition_in_ICCVW_2025_paper.pdf"
+                >Read the paper
+                <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg></a
+              ><a class="text-link" href="https://huggingface.co/DrQY/VideoMAEv2_TikTok"
+                >Model weights <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+            </div>
+          </div>
+          <div class="action-wall" aria-hidden="true">
+            <div class="strip"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </header>
+      </div>
+      <section class="wrap chapter">
+        <div class="split lead">
+          <div>
+            <p class="eyebrow">From our dataset</p>
+            <h2>One shot, six frames</h2>
+          </div>
+          <div class="prose">
+            <p>
+              A single post can cut from a person at the piano to an audience and back. We split each
+              video at scene changes, kept the longest shot, and checked ten frames for people.
+            </p>
+          </div>
+        </div>
+        <figure class="frames" data-row="0">
+          <div class="segments" role="group" aria-label="Action examples" hidden>
+            <button type="button" aria-pressed="true">#piano</button
+            ><button type="button" aria-pressed="false">#boxing</button
+            ><button type="button" aria-pressed="false">#shoerepair</button
+            ><button type="button" aria-pressed="false">#handdance</button>
+          </div>
+          <div class="sequence">
+            <i class="preview" hidden aria-hidden="true"></i>
+            <div
+              class="filmstrip"
+              role="img"
+              aria-label="Six frames of a pianist playing the keyboard."
+            >
+              <i style="--x: 0%"></i><i style="--x: 20%"></i><i style="--x: 40%"></i
+              ><i style="--x: 60%"></i><i style="--x: 80%"></i><i style="--x: 100%"></i>
+            </div>
+          </div>
+          <div class="film-controls" hidden>
+            <button type="button" class="playback circle" aria-label="Pause animation" hidden>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path class="play" d="m7.5 5 11 7-11 7Z" />
+                <path class="pause" d="M8.7 5.8v12.4m6.6-12.4v12.4" />
+              </svg></button
+            ><input type="range" min="1" max="6" value="1" aria-label="Highlighted frame" /><span
+              class="time"
+              >1 / 6</span
+            >
+          </div>
+          <figcaption class="caption">
+            <span class="sequence-text"
+              >The camera follows the pianist’s hands across the keyboard.</span
+            >
+            <a
+              href="https://openaccess.thecvf.com/content/ICCV2025W/SVU/papers/Qian_Hashtag2Action_Data_Engineering_and_Self-Supervised_Pre-Training_for_Action_Recognition_in_ICCVW_2025_paper.pdf#page=8"
+              >Figure 5</a
+            >
+            shows the sampled frames.
+          </figcaption>
+        </figure>
+      </section>
+      <section class="paper-results">
+        <div class="wrap chapter">
+          <div class="split">
+            <div>
+              <p class="eyebrow">VideoMAE V2</p>
+              <h2>283,582 clips<br />386 actions</h2>
+            </div>
+            <div class="prose">
+              <p>
+                We used hashtags to find videos. To learn from them, I trained a model to reconstruct
+                hidden parts of each clip. That gave it a training signal even when a hashtag was
+                vague.
+              </p>
+              <p>We then fine-tuned two sizes of the model on labeled action datasets.</p>
+            </div>
+          </div>
+          <div class="tables">
+            <div class="table-top">
+              <h3>Accuracy after fine-tuning</h3>
+              <div class="segments" role="group" aria-label="Accuracy metric" hidden>
+                <button type="button" aria-pressed="true">Top 1</button
+                ><button type="button" aria-pressed="false">Top 5</button>
+              </div>
+            </div>
+            <table>
+              <caption class="sr-only">
+                VideoMAE V2 accuracy after fine-tuning
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Dataset</th>
+                  <th scope="col">ViT-B</th>
+                  <th scope="col">ViT-G</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Kinetics-400</th>
+                  <td data-other="94.9%">81.1%</td>
+                  <td data-other="96.7%">85.5%</td>
+                </tr>
+                <tr>
+                  <th scope="row">Something-Something V2</th>
+                  <td data-other="91.6%">69.2%</td>
+                  <td data-other="94.7%">74.3%</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="caption">
+              <span class="definition"
+                >Top 1 counts a prediction as correct when the model’s first choice matches the
+                label.</span
+              >
+              <a
+                href="https://openaccess.thecvf.com/content/ICCV2025W/SVU/papers/Qian_Hashtag2Action_Data_Engineering_and_Self-Supervised_Pre-Training_for_Action_Recognition_in_ICCVW_2025_paper.pdf"
+                >Tables 2 and 3</a
+              >
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="wrap split resources">
+        <h2>The paper</h2>
+        <div class="prose">
+          <p>
+            <strong
+              >Hashtag2Action: Data Engineering and Self-Supervised Pre-Training for Action
+              Recognition in Short-Form Videos</strong
+            >
+          </p>
+          <p>
+            Yang Qian, Ali Kargarandehkordi, Yinan Sun, Parnian Azizian, Onur Cezmi Mutlu, Saimourya
+            Surabhi, Zain Jabbar, Dennis Paul Wall, Peter Washington and Huaijin Chen.
+          </p>
+          <p>ICCV Workshops, 2025</p>
+          <div class="links">
+            <a
+              class="button"
+              href="https://openaccess.thecvf.com/content/ICCV2025W/SVU/html/Qian_Hashtag2Action_Data_Engineering_and_Self-Supervised_Pre-Training_for_Action_Recognition_in_ICCVW_2025_paper.html"
+              >CVF proceedings
+              <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg></a
+            ><a
+              class="text-link"
+              href="https://openaccess.thecvf.com/content/ICCV2025W/SVU/papers/Qian_Hashtag2Action_Data_Engineering_and_Self-Supervised_Pre-Training_for_Action_Recognition_in_ICCVW_2025_paper.pdf"
+              >PDF <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg></a
+            ><a class="text-link" href="https://huggingface.co/DrQY/VideoMAEv2_TikTok"
+              >Weights <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <nav class="wrap next" aria-label="More projects">
+      <a class="all-projects" href="/#research"><span aria-hidden="true">←</span> All research</a
+      ><a href="/bin-picking/"
+        ><span>Next project</span> OpenCV Bin Picking
+        <svg class="icon forward" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3.5 12H20m-7-7 7 7-7 7" /></svg
+      ></a>
+    </nav>
+    <footer class="wrap foot">
+      <a href="mailto:qianyang@hawaii.edu">qianyang@hawaii.edu</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </footer>
+  </body>
+</html>

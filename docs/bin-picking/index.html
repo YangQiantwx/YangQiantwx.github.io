@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>OpenCV Bin Picking — Yang Qian</title>
+    <meta
+      name="description"
+      content="CVPR 2025 PIRA Workshop. Explore a multi-view baseline for the OpenCV Perception Challenge for Bin Picking."
+    />
+    <meta property="og:title" content="OpenCV Bin Picking — Yang Qian" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://yangqiantwx.github.io/bin-picking/" />
+    <meta
+      property="og:description"
+      content="CVPR 2025 PIRA Workshop. Explore a multi-view baseline for the OpenCV Perception Challenge for Bin Picking."
+    />
+    <meta property="og:image" content="https://yangqiantwx.github.io/assets/cover.png" />
+    <meta
+      property="og:image:alt"
+      content="Yang Qian. A runner drawn with thousands of blue points."
+    />
+    <link rel="canonical" href="https://yangqiantwx.github.io/bin-picking/" />
+    <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="/site.css" />
+    <link rel="stylesheet" href="/studies.css" />
+    <script src="/studies.js" defer></script>
+  </head>
+  <body id="top" class="study bin-picking">
+    <a class="skip" href="#main">Skip to content</a
+    ><svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12" /></symbol>
+
+      <symbol id="sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4.3" />
+        <path
+          d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"
+        />
+      </symbol>
+      <symbol id="moon" viewBox="0 0 24 24">
+        <path d="M20.8 14A9.2 9.2 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z" />
+      </symbol>
+    </svg>
+    <header class="wrap mast">
+      <a href="/" class="signature" aria-label="Yang Qian home">
+        <svg viewBox="0 0 81 50" fill="none" aria-hidden="true">
+          <path
+            d="M2 14C7 5 10 4 10 14S8 30 13 27C21 22 33 4 35 3C32 10 15 45 9 46C1 47 14 26 36 22M53 12C42 13 30 39 41 39C54 39 69 9 55 9C47 9 36 18 34 25M45 29C54 29 55 48 79 32"
+            stroke="currentColor"
+            stroke-width="3.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
+      <nav aria-label="Main">
+        <a href="/#research">Research</a>
+        <a href="/#papers">Papers</a>
+        <a class="about-nav" href="/#about">About</a>
+        <a href="/resume.html" aria-label="Curriculum vitae"
+          >CV <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg
+        ></a>
+        <button class="theme circle" type="button" aria-label="Switch to dark mode" hidden>
+          <svg class="icon" aria-hidden="true">
+            <use href="#moon" class="day" />
+            <use href="#sun" class="night" />
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main">
+      <div class="project-hero">
+        <header class="wrap">
+          <div class="intro">
+            <p class="eyebrow">CVPR 2025 · PIRA Workshop</p>
+            <h1>OpenCV <br />Bin Picking</h1>
+            <p class="dek">A robot needs to know where a part is and which way it’s turned.</p>
+            <a class="hero-link" href="#views"
+              >Compare camera views <span aria-hidden="true">↓</span></a
+            >
+          </div>
+          <figure class="turntable" data-player="part" aria-label="Illustration of a rotating part">
+            <video
+              width="1120"
+              height="1120"
+              muted
+              playsinline
+              loop
+              controls
+              preload="metadata"
+              src="/assets/bpc/rotation.mp4"
+              poster="/assets/bpc/rotation.webp"
+              aria-label="An illustrative machined bracket rotates through a full turn."
+            ></video>
+            <figcaption>
+              <button type="button" class="playback circle" aria-label="Pause animation" hidden>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path class="play" d="m7.5 5 11 7-11 7Z" />
+                  <path class="pause" d="M8.7 5.8v12.4m6.6-12.4v12.4" />
+                </svg></button
+              ><input
+                type="range"
+                class="seek"
+                hidden
+                min="0"
+                max="179"
+                step="1"
+                value="0"
+                aria-label="Rotate the bracket"
+              /><span hidden class="time">0°</span>
+            </figcaption>
+          </figure>
+        </header>
+      </div>
+      <section class="wrap chapter" id="views">
+        <div class="split lead">
+          <div>
+            <p class="eyebrow">Pose estimation</p>
+            <h2>One bin, three views</h2>
+          </div>
+          <div class="prose">
+            <p>
+              Look for the dark overlays. Each one is a 3D model drawn where our baseline placed a
+              part. A good estimate should line up with the part in every camera.
+            </p>
+          </div>
+        </div>
+        <figure class="view-demo">
+          <div class="camera-tools">
+            <div class="segments" role="group" aria-label="Camera viewpoint" hidden>
+              <button type="button" aria-pressed="true">Camera 1</button
+              ><button type="button" aria-pressed="false">Camera 2</button
+              ><button type="button" aria-pressed="false">Camera 3</button>
+            </div>
+            <button type="button" class="zoom" aria-pressed="false" hidden>
+              <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+                <circle cx="10.25" cy="10.25" r="7.5" />
+                <path d="M16 16l5.5 5.5M7.5 10.25H13" />
+                <path d="M10.25 7.5V13" /></svg
+              ><span>Zoom in</span>
+            </button>
+          </div>
+          <div class="observation">
+            <img
+              src="/assets/bpc/view-1.webp"
+              alt="First view. The two black overlays appear offset from the parts in the bin."
+              width="1158"
+              height="648"
+            />
+          </div>
+          <figcaption>
+            <span aria-live="polite"
+              >The first view shows errors in depth and rotation. A third part near the lower right
+              has no overlay.</span
+            ><a
+              class="text-link"
+              href="https://github.com/CIRP-Lab/bpc_baseline/blob/main/blog/documentation.md"
+              >Baseline guide <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="method">
+        <div class="wrap chapter">
+          <div class="lead">
+            <p class="eyebrow">CIRP Lab baseline</p>
+            <h2>From pixels to a pose</h2>
+            <p class="prose">
+              I built and tested a reference implementation that takes multiple camera views and
+              estimates a part’s 3D position and rotation.
+            </p>
+          </div>
+          <div class="methods">
+            <figure>
+              <img
+                src="/assets/bpc/synthetic.webp"
+                width="1200"
+                height="1200"
+                loading="lazy"
+                alt="A synthetic view of several types of industrial parts."
+              />
+              <figcaption>
+                <h3>Train with renders</h3>
+                <p>
+                  In a synthetic scene, we know each part’s pose. We use those labels to train the
+                  models.
+                </p>
+              </figcaption>
+            </figure>
+            <figure>
+              <img
+                src="/assets/bpc/detection.webp"
+                width="612"
+                height="612"
+                loading="lazy"
+                alt="Red detection boxes around parts in a bin."
+              />
+              <figcaption>
+                <h3>Detect the part</h3>
+                <p>
+                  YOLO finds candidate parts in each camera. A missed detection can leave a part out
+                  of the final overlay.
+                </p>
+              </figcaption>
+            </figure>
+            <figure>
+              <img
+                src="/assets/bpc/real.webp"
+                width="1650"
+                height="928"
+                loading="lazy"
+                alt="A camera looks down at the hardware in a tilted bin."
+              />
+              <figcaption>
+                <h3>Combine the views</h3>
+                <p>
+                  We match detections across cameras to triangulate position. A second model estimates
+                  rotation from image crops.
+                </p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section class="wrap split resources">
+        <h2>CVPR 2025</h2>
+        <div class="prose">
+          <p>
+            I was on the organizing team for the
+            <a href="https://pira-workshop.github.io/"
+              >Perception for Industrial Robotics Automation (PIRA) Workshop</a
+            >. On June 12, we hosted the results and awards session for the OpenCV Perception
+            Challenge for Bin Picking.
+          </p>
+          <p>Our lab provided the baseline and a guide to training and evaluating it.</p>
+          <div class="links">
+            <a class="button" href="https://github.com/CIRP-Lab/bpc_baseline"
+              >Code <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg></a
+            ><a class="text-link" href="https://pira-workshop.github.io/"
+              >Workshop <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg></a
+            ><a class="text-link" href="https://hgchen.com/cirp-lab/service/"
+              >Lab credits <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <nav class="wrap next" aria-label="More projects">
+      <a class="all-projects" href="/#research"><span aria-hidden="true">←</span> All research</a
+      ><a href="/vlm-psychophysics/"
+        ><span>Next project</span> VLM Psychophysics
+        <svg class="icon forward" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3.5 12H20m-7-7 7 7-7 7" /></svg
+      ></a>
+    </nav>
+    <footer class="wrap foot">
+      <a href="mailto:qianyang@hawaii.edu">qianyang@hawaii.edu</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </footer>
+  </body>
+</html>

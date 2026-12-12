@@ -59,12 +59,14 @@ function makeRenderer(canvas, bytes) {
     const shader = gl.createShader(type);
     gl.shaderSource(shader, code);
     gl.compileShader(shader);
-    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS))
+      throw new Error(gl.getShaderInfoLog(shader));
     gl.attachShader(program, shader);
     gl.deleteShader(shader);
   }
   gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS))
+    throw new Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
   gl.enable(gl.BLEND);
   gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -110,7 +112,13 @@ function makeRenderer(canvas, bytes) {
       sample(b, k);
       sample(c, k + 1);
       sample(d, k + 2);
-      gl.uniform4f(layer, tick - k, lag, scale * 0.0115, i === 0 ? 0.99 : 0.64 * Math.exp(-lag * 1.85));
+      gl.uniform4f(
+        layer,
+        tick - k,
+        lag,
+        scale * 0.0115,
+        i === 0 ? 0.99 : 0.64 * Math.exp(-lag * 1.85),
+      );
       gl.drawArrays(gl.POINTS, 0, Math.floor(count * (i === 0 ? 1 : 0.41 - lag * 0.16)));
     }
   };
@@ -182,8 +190,7 @@ async function initStride() {
     toggle.setAttribute("aria-label", playing ? "Pause runner" : "Play runner");
     toggle.classList.toggle("paused", !playing);
     refresh();
-    if (visible && !document.hidden && !document.querySelector("dialog[open]"))
-      raf = requestAnimationFrame(frame);
+    if (visible && !document.hidden) raf = requestAnimationFrame(frame);
   }
   slider.addEventListener(
     "input",
@@ -225,7 +232,6 @@ async function initStride() {
   );
   canvas.addEventListener("webglcontextlost", fallback, { signal });
   document.addEventListener("visibilitychange", schedule, { signal });
-  document.addEventListener("projectchange", schedule, { signal });
   document.addEventListener("themechange", refresh, { signal });
   reduced.addEventListener(
     "change",
