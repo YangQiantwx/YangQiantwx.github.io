@@ -4,30 +4,31 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <title>Yang Qian — Computer Vision &amp; Human–Robot Interaction</title>
+    <title>Yang Qian — Video Understanding, Multimodal Evaluation &amp; Robotics</title>
     <meta
       name="description"
-      content="Yang Qian, computer science PhD student at the University of Hawaiʻi at Mānoa. Research in video understanding, vision-language models, and human–robot interaction."
+      content="Yang Qian studies how people and AI interpret motion. Explore video pretraining, visual perception tests and a field study with a humanoid robot at UH Mānoa."
     />
-    <meta property="og:title" content="Yang Qian — Computer Vision &amp; Human–Robot Interaction" />
+    <meta property="og:title" content="Yang Qian — Video Understanding, Multimodal Evaluation &amp; Robotics" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://yangqiantwx.github.io/" />
     <meta
       property="og:description"
-      content="Yang Qian, computer science PhD student at the University of Hawaiʻi at Mānoa. Research in video understanding, vision-language models, and human–robot interaction."
+      content="Yang Qian studies how people and AI interpret motion. Explore video pretraining, visual perception tests and a field study with a humanoid robot at UH Mānoa."
     />
     <meta property="og:image" content="https://yangqiantwx.github.io/assets/cover.png" />
     <meta
       property="og:image:alt"
       content="Yang Qian. A runner drawn with thousands of blue points."
     />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://yangqiantwx.github.io/" />
     <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
-    <script src="/theme.js"></script>
-    <link rel="stylesheet" href="/site.css?v=8f904693" />
+    <script src="/theme.js?v=78a17dbf"></script>
+    <link rel="stylesheet" href="/site.css?v=6f72f7c1" />
 
-    <script src="/site.js" defer></script>
-    <script src="/stride.js" type="module"></script>
+    <script src="/site.js?v=cd11b9f7" defer></script>
+    <script src="/stride.js?v=03b94464" type="module"></script>
   </head>
   <body id="top" class="home-page">
     <a class="skip" href="#main">Skip to content</a
@@ -100,8 +101,7 @@
           <h1 id="name">Yang Qian</h1>
           <p class="affiliation">PhD student <span>·</span> University of Hawaiʻi at Mānoa</p>
           <p class="focus">
-            My research focuses on <span>video understanding,</span>
-            <span>vision-language models</span>, and <span>human–robot interaction.</span>
+            I study how people and AI interpret motion, from recognizing actions in video to reading a robot’s gestures.
           </p>
           <div class="connect">
             <a href="mailto:qianyang@hawaii.edu"
@@ -120,7 +120,7 @@
         <div class="motion" role="group" aria-label="Motion study">
           <picture>
             <img
-              src="assets/stride.webp"
+              src="assets/stride.webp?v=6ee8c385"
               width="1100"
               height="688"
               alt="A runner made of blue points leaves a trail of earlier poses."
@@ -150,6 +150,21 @@
       <section id="research" class="home-panel" aria-labelledby="work-title">
         <h2 id="work-title">Selected research</h2>
 
+        <article class="spotlight">
+          <a class="project" href="/hashtag2action/">
+            <div class="project-title">
+              <span class="venue-line">ICCV 2025 Workshop · Oral presentation</span>
+              <h3>Hashtag<span>2</span>Action</h3>
+              <p>Can short videos teach AI to recognize actions? I pretrained video models from scratch on 283,582 TikTok clips.</p>
+              <span class="explore">Explore the study
+                <svg class="icon forward" aria-hidden="true"><use href="#forward" /></svg>
+              </span>
+            </div>
+            <div class="reels" aria-hidden="true">
+              <i class="dance"></i><i class="run"></i><i class="piano"></i>
+            </div>
+          </a>
+        </article>
         <div class="featured">
           <article>
             <a class="project" href="/vlm-psychophysics/">
@@ -159,29 +174,27 @@
               <div class="project-title">
                 <h3>VLM Psychophysics</h3>
                 <p>
-                  I built a benchmark of 25,440 videos to measure how precisely
-                  <span>vision-language</span> models judge motion, brightness, and orientation.
+                  Can a model spot the same subtle tilt you can? I built a benchmark of 25,440 videos to compare human and machine vision.
                 </p>
                 <span class="explore"
-                  >Compare the videos
+                  >Try the visual tests
                   <svg class="icon forward" aria-hidden="true"><use href="#forward" /></svg
                 ></span>
               </div>
             </a>
           </article>
           <article>
-            <a class="project" href="/robot-cues/">
+            <a class="project" href="https://robot-cues.pages.dev/">
               <div class="art robot" aria-hidden="true">
-                <img src="/assets/covers/k1.webp" alt="" width="1200" height="750" />
+                <img src="/assets/covers/k1.webp?v=35626a58" alt="" width="1200" height="750" />
               </div>
               <div class="project-title">
                 <h3>Robot Cues</h3>
                 <p>
-                  I built an iPad app for a randomized study with 31 older adults. We compared a
-                  robot’s gestures with on-screen cues.
+                  When is it your turn to respond? In a study with 31 older adults, we compared a robot’s gestures with cues from an iPad app I built.
                 </p>
                 <span class="explore"
-                  >See the robot in action
+                  >Explore the iPad app
                   <svg class="icon forward" aria-hidden="true"><use href="#forward" /></svg
                 ></span>
               </div>
@@ -190,24 +203,10 @@
         </div>
         <div class="projects">
           <article>
-            <a class="project" href="/hashtag2action/">
-              <div class="art h2a" aria-hidden="true">
-                <div class="stills"><i></i><i></i><i></i></div>
-              </div>
-              <div class="project-title">
-                <h3>
-                  Hashtag2Action
-                  <svg class="icon forward" aria-hidden="true"><use href="#forward" /></svg>
-                </h3>
-                <p>Video pretraining on 283,582 TikTok clips.</p>
-              </div>
-            </a>
-          </article>
-          <article>
             <a class="project" href="/bin-picking/">
               <div class="art part" aria-hidden="true">
                 <img
-                  src="/assets/covers/tray.webp"
+                  src="/assets/covers/tray.webp?v=fcdef947"
                   loading="lazy"
                   width="1200"
                   height="750"
@@ -219,7 +218,7 @@
                   OpenCV Bin Picking
                   <svg class="icon forward" aria-hidden="true"><use href="#forward" /></svg>
                 </h3>
-                <p>6D pose estimation for the CVPR 2025 PIRA Workshop.</p>
+                <p>Locating industrial parts in 3D for the CVPR 2025 PIRA Workshop.</p>
               </div>
             </a>
           </article>
@@ -354,10 +353,10 @@
             in 2023–24.
           </p>
           <p>
-            I use <a href="/vlm-psychophysics/">visual psychophysics</a> to compare human and model
-            judgments of small changes in video. I also design
-            <a href="/robot-cues/">iPad tasks</a> to study how people respond to a humanoid robot’s
-            gestures.
+            I led <a href="/hashtag2action/">Hashtag2Action</a> to study how video models learn
+            actions. I now use <a href="/vlm-psychophysics/">visual psychophysics</a> to test which
+            details they notice. I’m especially interested in what makes movement look natural
+            to people.
           </p>
           <p>
             I expect to graduate in May 2027. I’m looking for research and engineering roles in
@@ -365,6 +364,9 @@
           </p>
           <div class="links">
             <a class="text-link" href="mailto:qianyang@hawaii.edu">qianyang@hawaii.edu</a>
+            <a class="text-link" href="https://www.linkedin.com/in/yang-qian-67a87722a/"
+              >LinkedIn <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
             <a class="text-link" href="/resume.html"
               >View CV <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg
             ></a>

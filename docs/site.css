@@ -482,20 +482,19 @@ section[id] {
   scroll-margin-top: 0;
   border-top: 1px solid var(--line);
 }
-/* Two main studies, then two smaller project links. */
+/* One lead story above a pair of interactive studies. */
 #research {
   padding-top: 0;
-  --column-gap: clamp(28px, 3.4vw, 48px);
+  --column-gap: clamp(24px, 2.7vw, 36px);
 }
-.featured,
-.projects {
+.featured {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: var(--column-gap);
 }
 .featured {
-  margin-top: 34px;
-  row-gap: 42px;
+  margin-top: var(--column-gap);
+  row-gap: 38px;
 }
 .featured .project,
 .featured .project-title {
@@ -518,13 +517,14 @@ section[id] {
   object-position: center 15%;
 }
 .projects {
-  margin-top: clamp(48px, 4.6vw, 65px);
-  row-gap: 28px;
+  margin-top: 38px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
 }
 .projects .project {
   display: grid;
-  grid-template-columns: 34% minmax(0, 1fr);
-  gap: 5%;
+  grid-template-columns: 148px minmax(0, 1fr);
+  gap: 24px;
   align-items: center;
 }
 .project:focus-visible {
@@ -655,38 +655,110 @@ section[id] {
 .part {
   background: #cfd4d9;
 }
-.h2a {
-  background: #f3eade;
+/* The three portraits are stills from the published paper, Figure 5. */
+.spotlight {
+  margin-top: clamp(24px, 3vw, 36px);
 }
-/* Three stills, all from the published figure. */
-.stills {
-  width: 100%;
-  aspect-ratio: 8/5;
+.spotlight .project {
+  --accent: #155fca;
+  display: grid;
+  grid-template-columns: 50% minmax(0, 1fr);
+  position: relative;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 22px;
+  background: radial-gradient(ellipse 58% 125% at 88% 92%, #f2d4ba, transparent 92%),
+              linear-gradient(108deg, #f5f5f7 35%, #f2e8e2 78%);
+}
+[data-theme="dark"] .spotlight .project {
+  --accent: #87bdff;
+  background: radial-gradient(ellipse 56% 135% at 88% 96%, #693c2c, transparent 92%),
+              linear-gradient(108deg, #1b1c23 35%, #30262d 78%);
+}
+.spotlight .project-title {
+  z-index: 1;
+  padding: clamp(32px, 4.2vw, 56px) 0 clamp(32px, 4vw, 48px) clamp(32px, 4.2vw, 56px);
+}
+.venue-line {
+  font-weight: 550;
+  color: var(--quiet);
+  font-size: clamp(13px, 1.2vw, 15px);
+  display: block;
+  letter-spacing: -0.01em;
+}
+.spotlight h3 {
+  display: block;
+  margin-top: 10px;
+  font-size: clamp(32px, 4.3vw, 52px);
+  line-height: 1.07;
+  letter-spacing: -0.05em;
+  font-weight: 650;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+}
+.spotlight h3 span {
+  color: var(--accent);
+}
+.spotlight p {
+  max-width: 36ch;
+  color: var(--body);
+  margin: 16px 0;
+  letter-spacing: -0.012em;
+  font-size: clamp(16px, 1.45vw, 19px);
+}
+.spotlight .explore {
+  color: var(--accent);
+}
+.reels {
+  width: 95%;
+  aspect-ratio: 1.59;
+  position: relative;
   display: grid;
   place-items: center;
-  position: relative;
 }
-.stills i {
-  background: url("assets/actions.webp") 50% 50%/300% 300% no-repeat;
-  aspect-ratio: 206/293;
-  height: 79%;
-  border-radius: 8%;
-  box-shadow:
-    0 6px 20px #36150026,
-    0 1px 2px #36150033;
+.reels i {
   position: absolute;
-  transition: transform 0.7s var(--ease);
+  width: 34%;
+  aspect-ratio: 206/293;
+  transform: translate(var(--dx),var(--dy)) rotate(var(--angle));
+  background: #d0c5be url("assets/actions.webp") var(--position) / 300% 300% no-repeat;
+  border-radius: 10% / 7%;
+  box-shadow: inset 0 0 0 1px #fff4, 0 1px 3px #291c192e, 0 16px 33px -8px #34180845;
+  transition: transform .68s var(--ease);
 }
-.stills i:first-child {
-  background-position: 50% 0;
-  transform: translate(-54%, 5%) rotate(-13deg);
+.reels .dance {
+  --dx:-71%; --dy:4%; --angle:-12deg; --position: 0 50%;
 }
-.stills i:nth-child(2) {
-  background-position: 100% 100%;
-  transform: translate(54%, 5%) rotate(13deg);
+.reels .run {
+  --dx:71%; --dy:4%; --angle:12deg; --position: 40% 0;
+  background-image: url("hashtag2action/scenes.webp");
+  background-size: 600% 400%;
 }
-.stills i:last-child {
-  transform: translateY(-3%);
+.reels .piano {
+  --dx:0%; --dy:-3%; --angle:0deg; --position: 50% 50%;
+}
+@media (max-width:760px) {
+  .spotlight .project {
+    grid-template-columns: 1fr;
+    border-radius: 18px;
+    background-position: center;
+    background-size: 100% 135%;
+  }
+  .spotlight .project-title {
+    padding: 0 7% 26px;
+  }
+  .spotlight h3 {
+    font-size: clamp(27px, 8.8vw, 43px);
+    margin-top: 6px;
+  }
+  .spotlight p {
+    max-width: 42ch;
+    margin: 10px 0 7px;
+  }
+  .reels {
+    grid-row: 1;
+    width: min(93%, 365px);
+    margin: 5% auto;
+  }
 }
 /* Publication titles stay visible. Additional summaries open in place. */
 .section-title {
@@ -911,14 +983,14 @@ summary:focus-visible {
   .project:focus-visible .art img {
     transform: scale(1.035);
   }
-  .project:hover .stills i:first-child {
-    transform: translate(-70%, 3%) rotate(-17deg);
+  .spotlight .project:is(:hover,:focus-visible) .dance {
+    --dx: -79%; --angle: -16deg;
   }
-  .project:hover .stills i:nth-child(2) {
-    transform: translate(70%, 3%) rotate(17deg);
+  .spotlight .project:is(:hover,:focus-visible) .run {
+    --dx: 79%; --angle: 16deg;
   }
-  .project:hover .stills i:last-child {
-    transform: translateY(-6%);
+  .spotlight .project:is(:hover,:focus-visible) .piano {
+    --dy: -7%;
   }
 }
 @media (max-width: 1100px) {
@@ -963,16 +1035,13 @@ summary:focus-visible {
     font-size: 16px;
   }
   .projects .project {
-    grid-template-columns: 30% minmax(0, 1fr);
+    grid-template-columns: 128px minmax(0, 1fr);
   }
   .projects p {
     font-size: 15px;
   }
   .projects .art {
     aspect-ratio: 1.2;
-  }
-  .projects .stills {
-    width: 115%;
   }
   .citation,
   .about {
@@ -1036,8 +1105,7 @@ summary:focus-visible {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
-  .featured,
-  .projects {
+  .featured {
     grid-template-columns: minmax(0, 1fr);
   }
   .featured {
@@ -1057,9 +1125,6 @@ summary:focus-visible {
   }
   .projects .art {
     aspect-ratio: 1.6;
-  }
-  .projects .stills {
-    width: 100%;
   }
   .projects h3 {
     font-size: 20px;
@@ -1130,9 +1195,6 @@ summary:focus-visible {
   .projects .art {
     aspect-ratio: 1.25;
     border-radius: 11px;
-  }
-  .projects .stills {
-    width: 114%;
   }
   .projects .project-title h3 {
     font-size: 18px;

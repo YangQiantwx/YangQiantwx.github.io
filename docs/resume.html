@@ -7,80 +7,82 @@
     <title>Yang Qian — Curriculum Vitae</title>
     <meta
       name="description"
-      content="Research experience and publications in computer vision, human–robot interaction, and digital health."
+      content="Research experience and publications in video understanding, multimodal evaluation, human–robot interaction and digital health."
     />
     <link rel="canonical" href="https://yangqiantwx.github.io/resume.html" />
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
-    <script src="theme.js"></script>
-    <link rel="stylesheet" href="site.css?v=8f904693" />
+    <script src="theme.js?v=78a17dbf"></script>
+    <link rel="stylesheet" href="site.css?v=6f72f7c1" />
     <link rel="stylesheet" href="resume.css?v=03124936" />
   </head>
   <body class="cv">
     <header class="mast">
       <a href="./" class="home"><span aria-hidden="true">←</span> Home</a>
-      <a class="button" href="assets/Yang-Qian-CV.pdf?v=d8f856cb" download
+      <a class="button" href="assets/Yang-Qian-CV.pdf?v=85a2c157" download
         >Download PDF <span aria-hidden="true">↓</span></a
       >
     </header>
     <main>
       <h1>Yang Qian</h1>
-      <p class="role">Computer vision, video understanding and human–robot interaction</p>
+      <p class="role">Video representation learning, multimodal evaluation and human–robot interaction</p>
       <div class="contact">
         <a href="mailto:qianyang@hawaii.edu">qianyang@hawaii.edu</a>
         <a href="https://yangqiantwx.github.io/">Website</a>
         <a href="https://github.com/YangQiantwx">GitHub</a>
+        <a href="https://www.linkedin.com/in/yang-qian-67a87722a/">LinkedIn</a>
         <a href="https://scholar.google.com/citations?user=-LCbueIAAAAJ">Google Scholar</a>
       </div>
       <section>
         <h2>Education</h2>
         <article>
-          <h3>PhD in Computer Science</h3>
-          <span>Expected May 2027</span>
-          <p>University of Hawaiʻi at Mānoa, Honolulu, Hawaiʻi</p>
-          <p>Hawaiʻi Data Science Institute Fellowship, 2023–2024</p>
+          <h3>University of Hawaiʻi at Mānoa</h3>
+          <span>Honolulu, HI</span>
+          <p>PhD in Computer Science, expected May 2027 · MS in Computer Science, May 2023</p>
+        </article>
+        <article>
+          <h3>Concordia College</h3>
+          <span>Moorhead, MN</span>
+          <p>BA in Computer Science, May 2021</p>
         </article>
       </section>
       <section>
         <h2>Research experience</h2>
         <article>
-          <h3>Graduate research assistant</h3>
-          <span>Aug 2024 – present</span>
-          <p>Computational Imaging and Robotic Perception Lab, University of Hawaiʻi at Mānoa</p>
+          <h3>Graduate Research Assistant, UH Mānoa</h3>
+          <span>Aug 2023 – present</span>
+          <p>Computational Imaging and Robotic Perception Lab · Hawaiʻi Digital Health Lab</p>
         </article>
         <article>
-          <h3>VLM Psychophysics</h3>
-          <a href="https://github.com/YangQiantwx/vlm-psychophysics">Code</a>
+          <h3>Hashtag2Action · Self-supervised video pretraining</h3>
+          <a href="https://yangqiantwx.github.io/hashtag2action/">Project</a>
           <p>
-            Built a benchmark of 25,440 videos to test vision-language models on five visual tasks.
-            Compared model responses with judgments from four study authors who each viewed the same
-            1,480 clips.
+            Led a study of how short videos can teach models to recognize actions. Pretrained
+            VideoMAE V2 from scratch on 283,582 TikTok clips curated using 386 hashtags.
+            After fine-tuning, ViT-G reached 85.5% top-1 accuracy on Kinetics-400.
           </p>
         </article>
         <article>
-          <h3>Robot Cues</h3>
-          <a href="https://robot-cues.pages.dev/">Study</a>
+          <h3>Visual psychophysics · Human and model perception</h3>
+          <a href="https://yangqiantwx.github.io/vlm-psychophysics/">Visual tests</a>
           <p>
-            Built an iPad app for seven activities and integrated a Booster K1 humanoid robot into
-            two of them. Ran a randomized study with 31 older adults at a community center and a
-            university lab.
+            Built a 25,440-video benchmark to test how closely AI matches human vision. Compared
+            models with four observers on 1,480 shared clips across five perception tasks.
           </p>
         </article>
         <article>
-          <h3>Hashtag2Action</h3>
-          <a href="https://huggingface.co/DrQY/VideoMAEv2_TikTok">Weights</a>
+          <h3>Robot Cues · Human–robot interaction</h3>
+          <a href="https://robot-cues.pages.dev/">iPad demo</a>
           <p>
-            Curated 283,582 short videos across 386 action categories. Pretrained VideoMAE V2 on
-            eight A100 GPUs. After fine-tuning, ViT-G achieved 85.5% top-1 accuracy on Kinetics-400
-            and 74.3% on Something-Something V2.
+            Built an iPad app and linked it to a Booster K1 robot. Recruited 31 older adults for a randomized
+            study at two sites to learn when a robot’s gestures leave people unsure how to respond.
           </p>
         </article>
         <article>
-          <h3>CVPR 2025 · PIRA Workshop</h3>
-          <a href="https://github.com/CIRP-Lab/bpc_baseline">Baseline</a>
+          <h3>Robotic bin picking · CVPR 2025 PIRA Workshop</h3>
+          <a href="https://yangqiantwx.github.io/bin-picking/">Project</a>
           <p>
-            Served on the workshop organizing team. Developed, documented and tested CIRP Lab’s
-            object detection and 6D pose estimation baseline for the OpenCV Perception Challenge for
-            Bin Picking.
+            Developed the detection and 6D pose estimation baseline for the OpenCV and Intrinsic
+            challenge. The system locates industrial parts in cluttered bins and estimates their orientation.
           </p>
         </article>
       </section>

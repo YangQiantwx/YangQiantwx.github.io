@@ -7,26 +7,30 @@
     <title>Hashtag2Action — Yang Qian</title>
     <meta
       name="description"
-      content="Explore sampled frames from Hashtag2Action and see how two video models performed after pre-training on 283,582 clips."
+      content="Browse frames from eight actions and see how VideoMAE V2 learned from 283,582 TikTok clips."
     />
     <meta property="og:title" content="Hashtag2Action — Yang Qian" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://yangqiantwx.github.io/hashtag2action/" />
     <meta
       property="og:description"
-      content="Explore sampled frames from Hashtag2Action and see how two video models performed after pre-training on 283,582 clips."
+      content="Browse frames from eight actions and see how VideoMAE V2 learned from 283,582 TikTok clips."
     />
-    <meta property="og:image" content="https://yangqiantwx.github.io/assets/cover.png" />
+    <meta property="og:image" content="https://yangqiantwx.github.io/hashtag2action/preview.jpg" />
     <meta
       property="og:image:alt"
-      content="Yang Qian. A runner drawn with thousands of blue points."
+      content="Hashtag2Action, with sampled frames from the published study."
     />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://yangqiantwx.github.io/hashtag2action/" />
     <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
-    <script src="/theme.js"></script>
-    <link rel="stylesheet" href="/site.css?v=8f904693" />
-    <link rel="stylesheet" href="/studies.css?v=8f4d623a" />
-    <script src="/studies.js?v=d3eebf1a" defer></script>
+    <script src="/theme.js?v=78a17dbf"></script>
+    <link rel="stylesheet" href="/site.css?v=6f72f7c1" />
+    <link rel="stylesheet" href="/studies.css?v=53a43ef0" />
+    <link rel="stylesheet" href="action.css?v=0f1841b4" />
+    <script src="action.js?v=ef525663" defer></script>
   </head>
   <body id="top" class="study hashtag2action">
     <a class="skip" href="#main">Skip to content</a
@@ -39,6 +43,9 @@
     >
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12" /></symbol>
 
+      <symbol id="chevron" viewBox="0 0 24 24">
+        <path d="m9.5 5.5 6.5 6.5-6.5 6.5" />
+      </symbol>
       <symbol id="sun" viewBox="0 0 24 24">
         <circle cx="12" cy="12" r="4.3" />
         <path
@@ -78,148 +85,189 @@
     </header>
 
     <main id="main">
-      <div class="project-hero">
-        <header class="wrap">
-          <div class="intro">
-            <p class="eyebrow">ICCV 2025 · SVU Workshop</p>
-            <h1>Hashtag2Action</h1>
-            <p class="dek">
-              We used TikTok hashtags to find videos of 386 actions. I pretrained VideoMAE V2 on
-              283,582 clips from those videos.
-            </p>
-            <div class="links">
-              <a
-                class="button"
-                href="https://openaccess.thecvf.com/content/ICCV2025W/SVU/papers/Qian_Hashtag2Action_Data_Engineering_and_Self-Supervised_Pre-Training_for_Action_Recognition_in_ICCVW_2025_paper.pdf"
-                >Read the paper
-                <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg></a
-              ><a class="text-link" href="https://huggingface.co/DrQY/VideoMAEv2_TikTok"
-                >Model weights <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg
-              ></a>
-            </div>
-          </div>
-          <div class="action-wall" aria-hidden="true">
-            <div class="stills"><i></i><i></i><i></i></div>
-          </div>
-        </header>
-      </div>
-      <section class="wrap chapter">
-        <div class="split lead">
-          <div>
-            <p class="eyebrow">From our dataset</p>
-            <h2>Sampling a continuous shot</h2>
-          </div>
-          <div class="prose">
-            <p>
-              A single post can cut from a person at the piano to an audience and back. We split
-              each video at scene changes, kept the longest shot, and checked ten frames for people.
-            </p>
-          </div>
+      <header class="wrap opening">
+        <p class="eyebrow">ICCV 2025 Workshop · Oral presentation</p>
+        <h1>Hashtag<span>2</span>Action</h1>
+        <p class="question">Can 283,582 TikTok clips teach AI to recognize actions?</p>
+        <div class="links">
+          <a class="button" href="#results">See results
+            <svg class="icon small" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 4v16m-7-7 7 7 7-7" />
+            </svg>
+          </a>
+          <a class="text-link" href="https://openaccess.thecvf.com/content/ICCV2025W/SVU/papers/Qian_Hashtag2Action_Data_Engineering_and_Self-Supervised_Pre-Training_for_Action_Recognition_in_ICCVW_2025_paper.pdf">
+            Paper <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg>
+          </a>
+          <a class="text-link" href="https://huggingface.co/DrQY/VideoMAEv2_TikTok">
+            Weights <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg>
+          </a>
         </div>
-        <figure class="frames" data-row="0">
-          <div class="segments" role="group" aria-label="Action examples" hidden>
-            <button type="button" aria-pressed="true">#piano</button
-            ><button type="button" aria-pressed="false">#boxing</button
-            ><button type="button" aria-pressed="false">#shoerepair</button
-            ><button type="button" aria-pressed="false">#handdance</button>
+      </header>
+
+      <figure class="reel" aria-label="Sampled actions">
+        <div class="gallery" role="group" aria-label="Choose an action">
+          <button type="button" class="still" data-action="running" data-slot="-2" disabled>#running</button>
+          <button type="button" class="still" data-action="piano" data-slot="-1" disabled>#piano</button>
+          <button type="button" class="still" data-action="handdance" data-slot="0" disabled>#handdance</button>
+          <button type="button" class="still" data-action="shoerepair" data-slot="1" disabled>#shoerepair</button>
+          <button type="button" class="still" data-action="basketball" data-slot="2" disabled>#basketball</button>
+          <button type="button" class="still" data-action="deadlift" data-slot="3" hidden>#deadlift</button>
+          <button type="button" class="still" data-action="boxing" data-slot="4" hidden>#boxing</button>
+          <button type="button" class="still" data-action="yoga" data-slot="-3" hidden>#yoga</button>
+        </div>
+        <div class="transport" hidden>
+          <button type="button" class="circle previous" aria-label="Previous action">
+            <svg class="icon" aria-hidden="true"><use href="#chevron" /></svg>
+          </button>
+          <button type="button" class="circle reel-toggle" aria-label="Play frames">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 5.7a1 1 0 0 1 1.5-.9l11 6.3a1 1 0 0 1 0 1.8l-11 6.3a1 1 0 0 1-1.5-.9z" />
+              <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+            </svg>
+          </button>
+          <div class="track">
+            <div aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <input type="range" min="1" max="6" value="2" aria-label="Sampled frame" />
           </div>
-          <div class="sequence">
-            <i class="preview" hidden aria-hidden="true"></i>
-            <div
-              class="filmstrip"
-              role="img"
-              aria-label="Six frames of a pianist playing the keyboard."
-            >
-              <i style="--x: 0%"></i><i style="--x: 20%"></i><i style="--x: 40%"></i
-              ><i style="--x: 60%"></i><i style="--x: 80%"></i><i style="--x: 100%"></i>
-            </div>
-          </div>
-          <div class="film-controls" hidden>
-            <button type="button" class="playback circle" aria-label="Pause animation" hidden>
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path class="play" d="m7.5 5 11 7-11 7Z" />
-                <path class="pause" d="M8.7 5.8v12.4m6.6-12.4v12.4" />
-              </svg></button
-            ><input type="range" min="1" max="6" value="1" aria-label="Highlighted frame" /><span
-              class="time"
-              >1 / 6</span
-            >
-          </div>
-          <figcaption class="caption">
-            <span class="sequence-text"
-              >The camera follows the pianist’s hands across the keyboard.</span
-            >
-            <a
-              href="https://openaccess.thecvf.com/content/ICCV2025W/SVU/papers/Qian_Hashtag2Action_Data_Engineering_and_Self-Supervised_Pre-Training_for_Action_Recognition_in_ICCVW_2025_paper.pdf#page=8"
-              >Figure 5</a
-            >
-            shows the sampled frames.
-          </figcaption>
-        </figure>
-      </section>
-      <section class="paper-results">
+          <span class="counter" aria-hidden="true">2 / 6</span>
+          <button type="button" class="circle following" aria-label="Next action">
+            <svg class="icon" aria-hidden="true"><use href="#chevron" /></svg>
+          </button>
+        </div>
+        <figcaption>
+          <span class="sr-only" role="status">A dancer moves both hands in front of the camera.</span>
+          Sampled frames from <a href="https://openaccess.thecvf.com/content/ICCV2025W/SVU/papers/Qian_Hashtag2Action_Data_Engineering_and_Self-Supervised_Pre-Training_for_Action_Recognition_in_ICCVW_2025_paper.pdf#page=8">Figure 5</a>
+        </figcaption>
+      </figure>
+
+      <section class="lab" id="pretraining">
         <div class="wrap chapter">
           <div class="split">
             <div>
-              <p class="eyebrow">VideoMAE V2</p>
-              <h2>283,582 clips<br />386 actions</h2>
+              <p class="eyebrow">Self-supervised learning</p>
+              <h2>386 hashtags.<br /><span>283,582 clips.</span></h2>
             </div>
             <div class="prose">
-              <p>
-                I pretrained VideoMAE V2 by masking parts of each clip and asking the model to
-                reconstruct them. This let us use clips even when the hashtags described the action
-                imprecisely.
-              </p>
-              <p>We then fine-tuned two model sizes on Kinetics-400 and Something-Something V2.</p>
+              <p>We used hashtags to find TikTok videos, kept the longest shot from each,
+                and checked ten frames for people.</p>
+              <p>I pretrained two sizes of VideoMAE V2 from scratch. Each learned to
+                predict the pixels hidden in a clip, so we didn’t have to label every action
+                by hand.</p>
             </div>
           </div>
-          <div class="tables">
-            <div class="table-top">
-              <h3>Accuracy after fine-tuning</h3>
-              <div class="segments" role="group" aria-label="Accuracy metric" hidden>
-                <button type="button" aria-pressed="true">Top 1</button
-                ><button type="button" aria-pressed="false">Top 5</button>
-              </div>
+          <figure class="mask-demo" data-action="handdance">
+            <div class="mask-bar" hidden>
+              <label class="selector">
+                <select aria-label="Action for the masking example"></select>
+                <svg class="icon" aria-hidden="true"><use href="#chevron" /></svg>
+              </label>
+              <label class="mask-control">
+                <span>Hide patches</span>
+                <input type="range" min="0" max="90" step="5" value="50" />
+                <output>50%</output>
+              </label>
             </div>
-            <table>
-              <caption class="sr-only">
-                VideoMAE V2 accuracy after fine-tuning
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col">Dataset</th>
-                  <th scope="col">ViT-B</th>
-                  <th scope="col">ViT-G</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Kinetics-400</th>
-                  <td data-other="94.9%">81.1%</td>
-                  <td data-other="96.7%">85.5%</td>
-                </tr>
-                <tr>
-                  <th scope="row">Something-Something V2</th>
-                  <td data-other="91.6%">69.2%</td>
-                  <td data-other="94.7%">74.3%</td>
-                </tr>
-              </tbody>
-            </table>
-            <p class="caption">
-              <span class="definition"
-                >Top 1 counts a prediction as correct when the model’s first choice matches the
-                label.</span
-              >
-              <a
-                href="https://openaccess.thecvf.com/content/ICCV2025W/SVU/papers/Qian_Hashtag2Action_Data_Engineering_and_Self-Supervised_Pre-Training_for_Action_Recognition_in_ICCVW_2025_paper.pdf"
-                >Tables 2 and 3</a
-              >
-            </p>
-          </div>
+            <div class="samples" role="group" aria-label="Six sampled frames">
+              <button type="button" class="still" style="--x: 0%" disabled aria-label="Frame 1"></button>
+              <button type="button" class="still" style="--x: 20%" disabled aria-label="Frame 2"></button>
+              <button type="button" class="still" style="--x: 40%" disabled aria-label="Frame 3"></button>
+              <button type="button" class="still" style="--x: 60%" disabled aria-label="Frame 4"></button>
+              <button type="button" class="still" style="--x: 80%" disabled aria-label="Frame 5"></button>
+              <button type="button" class="still" style="--x: 100%" disabled aria-label="Frame 6"></button>
+            </div>
+            <figcaption hidden>Tap a frame to reveal the original pixels. The mask illustrates the training task.</figcaption>
+          </figure>
         </div>
       </section>
-      <section class="wrap split resources">
-        <h2>The paper</h2>
+
+      <section class="wrap chapter" id="results">
+        <div class="split">
+          <div>
+            <p class="eyebrow">Action recognition</p>
+            <h2>How often did the model get it right?</h2>
+          </div>
+          <div class="prose">
+            <p>We fine-tuned both models on labeled videos. On Kinetics-400,
+              the larger model (ViT-G) picked the right action from 400 choices
+              on its first try <strong>85.5% of the time.</strong></p>
+          </div>
+        </div>
+        <div class="scores-head">
+          <h3>Accuracy after fine-tuning</h3>
+          <div class="segments" role="group" aria-label="Accuracy metric" hidden>
+            <button type="button" aria-pressed="true">Top 1</button>
+            <button type="button" aria-pressed="false">Top 5</button>
+          </div>
+        </div>
+        <table class="scoreboard">
+          <caption class="sr-only">VideoMAE V2 after pretraining on Hashtag2Action. Top 1 accuracy.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Benchmark</th>
+              <th scope="col">ViT-B</th>
+              <th scope="col">ViT-G</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Kinetics-400</th>
+              <td data-five="94.9%">81.1%</td>
+              <td data-five="96.7%">85.5%</td>
+            </tr>
+            <tr>
+              <th scope="row">Something-<wbr />Something V2</th>
+              <td data-five="91.6%">69.2%</td>
+              <td data-five="94.7%">74.3%</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="caption">
+          <span role="status">Top 1 counts a match on the first guess.</span>
+          <a href="https://openaccess.thecvf.com/content/ICCV2025W/SVU/papers/Qian_Hashtag2Action_Data_Engineering_and_Self-Supervised_Pre-Training_for_Action_Recognition_in_ICCVW_2025_paper.pdf#page=6">Tables 2 and 3</a>
+        </p>
+
+        <figure class="comparison">
+          <p class="eyebrow">VideoMAE V2 · ViT-B</p>
+          <h2>79% fewer pretraining clips.<br /><span>0.4 percentage points apart.</span></h2>
+          <div class="charts">
+            <div>
+              <h3>Pretraining data</h3>
+              <div class="stat">
+                <p>Hashtag2Action <strong>283,582 clips</strong></p>
+                <div aria-hidden="true"><i style="--share: 21.0061%"></i></div>
+              </div>
+              <div class="stat baseline">
+                <p>UnlabeledHybrid <strong>~1.35M videos</strong></p>
+                <div aria-hidden="true"><i style="--share: 100%"></i></div>
+              </div>
+            </div>
+            <div>
+              <h3>Kinetics-400 top 1</h3>
+              <div class="stat">
+                <p>Hashtag2Action <strong>81.1%</strong></p>
+                <div aria-hidden="true"><i style="--share: 81.1%"></i></div>
+              </div>
+              <div class="stat baseline">
+                <p>UnlabeledHybrid <strong>81.5%</strong></p>
+                <div aria-hidden="true"><i style="--share: 81.5%"></i></div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="caption">
+            We compared our ViT-B with the
+            <a href="https://arxiv.org/pdf/2303.16727#page=7">published VideoMAE V2 baseline</a>.
+            The studies used different data and training schedules.
+          </figcaption>
+        </figure>
+      </section>
+      <section class="wrap split resources" id="paper">
+        <div>
+          <p class="eyebrow">ICCV 2025 Workshop on<br />Short-Form Video Understanding</p>
+          <h2>The paper</h2>
+          <a class="text-link" href="https://short-form-video-understanding.github.io/#schedule">
+            Oral Session 1 <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg>
+          </a>
+        </div>
         <div class="prose">
           <p>
             <strong
@@ -228,26 +276,22 @@
             >
           </p>
           <p>
-            Yang Qian, Ali Kargarandehkordi, Yinan Sun, Parnian Azizian, Onur Cezmi Mutlu, Saimourya
-            Surabhi, Zain Jabbar, Dennis Paul Wall, Peter Washington and Huaijin Chen.
-          </p>
-          <p>
-            I presented this full paper in
-            <a href="https://short-form-video-understanding.github.io/#schedule">Oral Session 1</a>
-            of the Short-Form Video Understanding Workshop at ICCV 2025.
+            <a href="/"><strong>Yang Qian</strong></a>, Ali Kargarandehkordi, Yinan Sun, Parnian
+            Azizian, Onur Cezmi Mutlu, Saimourya Surabhi, Zain Jabbar, Dennis Paul Wall,
+            Peter Washington and Huaijin Chen.
           </p>
           <div class="links">
             <a
               class="button"
               href="https://openaccess.thecvf.com/content/ICCV2025W/SVU/html/Qian_Hashtag2Action_Data_Engineering_and_Self-Supervised_Pre-Training_for_Action_Recognition_in_ICCVW_2025_paper.html"
-              >CVF proceedings
+              >Proceedings
               <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg></a
             ><a
               class="text-link"
               href="https://openaccess.thecvf.com/content/ICCV2025W/SVU/papers/Qian_Hashtag2Action_Data_Engineering_and_Self-Supervised_Pre-Training_for_Action_Recognition_in_ICCVW_2025_paper.pdf"
               >PDF <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg></a
             ><a class="text-link" href="https://huggingface.co/DrQY/VideoMAEv2_TikTok"
-              >Weights <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg
+              >Models <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg
             ></a>
           </div>
         </div>

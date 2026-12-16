@@ -16,17 +16,22 @@
       property="og:description"
       content="Watch paired videos from five perception tasks and compare how a vision-language model reads a tilt in simple and natural scenes."
     />
-    <meta property="og:image" content="https://yangqiantwx.github.io/assets/cover.png" />
+    <meta property="og:image" content="https://yangqiantwx.github.io/vlm-psychophysics/preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Yang Qian. A runner drawn with thousands of blue points."
+      content="VLM Psychophysics by Yang Qian. A visual test against a forest scene."
     />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://yangqiantwx.github.io/vlm-psychophysics/" />
     <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
-    <script src="/theme.js"></script>
-    <link rel="stylesheet" href="/site.css?v=8f904693" />
-    <link rel="stylesheet" href="/studies.css?v=8f4d623a" />
-    <script src="/studies.js?v=d3eebf1a" defer></script>
+    <script src="/theme.js?v=78a17dbf"></script>
+    <link rel="stylesheet" href="/site.css?v=6f72f7c1" />
+    <link rel="stylesheet" href="/studies.css?v=53a43ef0" />
+    <link rel="stylesheet" href="/vlm-psychophysics/vision.css?v=9ddec02d" />
+    <script src="/studies.js?v=fd0ffa13" defer></script>
+    <script src="/vlm-psychophysics/vision.js?v=907640ae" defer></script>
   </head>
   <body id="top" class="study vlm-psychophysics">
     <a class="skip" href="#main">Skip to content</a
@@ -78,38 +83,81 @@
     </header>
 
     <main id="main">
-      <div class="night-lab">
+      <div class="theater">
         <div class="wrap">
           <header class="intro">
-            <h1>VLM Psychophysics</h1>
+            <h1>What does a model see?</h1>
+            <p>I built a benchmark of 25,440 videos to compare how people and AI perceive motion, contrast and tilt.</p>
           </header>
           <section class="video-lab" aria-label="Compare video examples" data-player="examples">
             <div class="segments tasks" role="group" aria-label="Visual task" hidden>
-              <button type="button" aria-pressed="true">Drift</button
-              ><button type="button" aria-pressed="false">Brightness</button
-              ><button type="button" aria-pressed="false">Tilt</button
-              ><button type="button" aria-pressed="false">Motion</button
-              ><button type="button" aria-pressed="false">Match</button>
+              <button type="button" aria-pressed="true">
+                <svg aria-hidden="true" viewBox="0 0 28 28">
+                  <path d="M4 11v6m5-11v16m5-19v22M19 6v16m5-11v6" stroke-width="3.5" />
+                </svg>
+                Drift
+              </button>
+              <button type="button" aria-pressed="false">
+                <svg aria-hidden="true" viewBox="0 0 28 28">
+                  <circle cx="14" cy="14" r="5.5" />
+                  <path d="M14 2v2m0 20v2M2 14h2m20 0h2M5.5 5.5 7 7m14 14 1.5 1.5M5.5 22.5 7 21M21 7l1.5-1.5" />
+                </svg>
+                Brightness
+              </button>
+              <button type="button" aria-pressed="false">
+                <svg aria-hidden="true" viewBox="0 0 28 28">
+                  <path d="M7 4v20M22 4l-6 20" stroke-width="3.5" />
+                </svg>
+                Tilt
+              </button>
+              <button type="button" aria-pressed="false">
+                <svg aria-hidden="true" viewBox="0 0 28 28">
+                  <circle cx="18" cy="14" r="7" />
+                  <path d="M2 14h5M5 8h3m-3 12h3" />
+                </svg>
+                Motion
+              </button>
+              <button type="button" aria-pressed="false">
+                <svg aria-hidden="true" viewBox="0 0 28 28">
+                  <path d="M5 11v12h12M11 5h12v12" stroke-width="3.5" />
+                </svg>
+                Match
+              </button>
             </div>
             <div class="prompt">
               <h2 id="question" aria-live="polite">Which way do the stripes move?</h2>
+              <div class="picks" role="group" aria-labelledby="question" hidden>
+                <button type="button">Left</button>
+                <button type="button">Right</button>
+              </div>
               <button
                 type="button"
                 class="reveal"
                 aria-expanded="false"
-                aria-controls="solution"
+                aria-controls="explanation"
                 hidden
               >
                 Show answer
               </button>
             </div>
-            <p id="solution" hidden>
-              Left in both scenes. The window stays still as the stripes move.
-            </p>
+            <div id="explanation">
+              <div role="status">
+                <strong class="verdict"></strong>
+                <span id="solution" hidden>
+                  Left in both scenes. The stripes move inside a circle that stays still.
+                </span>
+              </div>
+              <button class="advance" type="button" hidden>
+                <span>Next task</span>
+                <svg class="icon forward" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3.5 12H20m-7-7 7 7-7 7" />
+                </svg>
+              </button>
+            </div>
             <div class="screens">
               <figure class="scene">
                 <figcaption>
-                  <span>Classic</span
+                  <span>Plain background</span
                   ><span class="ref" hidden
                     >Reference
                     <span class="ref-crop"
@@ -129,14 +177,14 @@
                   width="768"
                   height="512"
                   data-scene="classic"
-                  poster="/assets/vision/classic-t1.webp"
-                  src="/assets/vision/classic-t1.mp4"
+                  poster="/assets/vision/classic-t1.webp?v=da51599e"
+                  src="/assets/vision/classic-t1.mp4?v=9f852fe0"
                   aria-label="Classic scene, drifting stripes"
                 ></video>
               </figure>
               <figure class="scene">
                 <figcaption>
-                  <span>Natural</span
+                  <span>Photograph</span
                   ><span class="ref" hidden
                     >Reference
                     <span class="ref-crop"
@@ -156,8 +204,8 @@
                   width="768"
                   height="512"
                   data-scene="natural"
-                  poster="/assets/vision/natural-t1.webp"
-                  src="/assets/vision/natural-t1.mp4"
+                  poster="/assets/vision/natural-t1.webp?v=9a61e5bb"
+                  src="/assets/vision/natural-t1.mp4?v=ea130c3f"
                   aria-label="Natural scene, drifting stripes"
                 ></video>
               </figure>
@@ -188,23 +236,19 @@
           </section>
         </div>
       </div>
-      <section class="wrap chapter angles" aria-labelledby="tilt-title">
+      <section class="wrap chapter angles" id="tilt" aria-labelledby="tilt-title">
         <div class="lead">
-          <p class="eyebrow">Orientation</p>
           <h2 id="tilt-title">How much tilt is enough?</h2>
           <p class="prose">
-            I tested 29 angles using pairs of bars on a plain background and pairs of objects in
-            photographs. Each pair appeared for half a second.
-          </p>
-          <p class="prose">
-            At 2°, Qwen identified the vertical bar in all 96 classic clips and the upright object
-            in 57 of 96 natural clips.
+            Each pair appeared for half a second. At 2° of tilt, Qwen picked the vertical bar
+            in <strong>all 96 clips</strong>. With objects in photos, it picked the upright one
+            in <strong>57 of 96</strong>.
           </p>
         </div>
         <div class="lab-split">
           <div class="tilt-demo" hidden>
             <h3>Which line is vertical?</h3>
-            <p class="caption">This example is untimed. Pick a line or adjust the tilt.</p>
+            <p class="caption">Take your time. Pick a line, then try a new angle on the slider or chart.</p>
             <div class="line-pair choices">
               <button class="line" type="button" aria-label="Left line"><span></span></button
               ><button class="line" type="button" aria-label="Right line"><span></span></button>
@@ -222,30 +266,29 @@
             </div>
           </div>
           <figure class="plot">
-            <h3>Model accuracy</h3>
-            <p class="caption">Qwen3.8 Flash Next · 60 fps</p>
+            <h3>Correct answers at <span id="score-angle">2°</span></h3>
+            <p class="caption">Qwen3.8 Flash Next · 60 frames per second</p>
             <div class="scores">
-              <div><span class="key">Classic</span><strong>96/96</strong></div>
-              <div><span class="key">Natural</span><strong>57/96</strong></div>
+              <div><span class="key">Bars</span><strong>96/96</strong></div>
+              <div><span class="key">Objects in photos</span><strong>57/96</strong></div>
             </div>
             <div id="plot"></div>
             <figcaption class="caption">
-              The model stayed at or above 75% from 0.8° onward in the classic task. In natural
-              scenes, it took 16°.
+              Across 29 angles, Qwen scored at least 75% at every tilt from <strong>0.8°</strong>
+              onward for bars and from <strong>16°</strong> for objects in photos.
             </figcaption>
           </figure>
         </div>
       </section>
       <section class="wrap split resources">
-        <h2>25,440 videos</h2>
+        <h2>Visual psychophysics</h2>
         <div class="prose">
           <p>
-            Each of the five tasks pairs a simple display with a natural scene. I varied the
-            strength of the visual signal to measure how much the models needed to make a reliable
-            judgment.
+            I varied cues like stripe contrast and tilt to find the smallest differences a model
+            could reliably detect.
           </p>
           <p>
-            Five vision-language models each saw all 25,440 videos. Four of the paper’s authors each
+            We tested five vision-language models on the full set of 25,440 videos. Four of us also
             judged the same
             <a href="https://github.com/YangQiantwx/vlm-psychophysics#reproduce-the-paper"
               >1,480-clip subset</a
@@ -253,7 +296,7 @@
           </p>
           <div class="links">
             <a class="button" href="https://vision-tasks.pages.dev/experiments/?task=T3#curves-t3"
-              >Model curves
+              >Results
               <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg></a
             ><a class="text-link" href="https://vision-tasks.pages.dev/library/"
               >Video library
