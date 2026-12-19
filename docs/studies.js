@@ -66,7 +66,7 @@ function setupPlayer(host) {
   const error = $(".movie-error", host);
   const poses = $(".poses", host);
   const poseButtons = poses && list("button", poses);
-  let wanted = !reduced.matches;
+  let wanted = !reduced.matches && !navigator.connection?.saveData;
   let visible = false;
   let epoch = 0;
   let raf = 0;
@@ -74,6 +74,20 @@ function setupPlayer(host) {
   let buffering = false;
   let currentFrame = 0;
   let selectedTask = 0;
+  let loadedTask = -1;
+
+  // The chart and the quiz share their tabs. Fetch only the pair the visitor
+  // actually opens, even after switching tasks several times on the chart.
+  function loadPair() {
+    loadedTask = selectedTask;
+    for (const video of videos) {
+      const base = `/assets/vision/${video.dataset.scene}-t${selectedTask + 1}`;
+      video.preload = "auto";
+      video.poster = base + ".webp";
+      video.src = base + ".mp4";
+      video.load();
+    }
+  }
 
   function showFrame(frame) {
     currentFrame = frame;
@@ -128,6 +142,7 @@ function setupPlayer(host) {
     cancelAnimationFrame(raf);
     toggle.classList.toggle("paused", !wanted);
     toggle.setAttribute("aria-label", `${wanted ? "Pause" : "Play"} ${label}`);
+    if (other && visible && loadedTask !== selectedTask && !host.closest("[hidden]")) loadPair();
     // A small classic clip may arrive well before the natural one. Start both
     // decoders on the same turn, including after a rapid change of task.
     buffering = Boolean(other && wanted && visible && !pairReady());
@@ -155,6 +170,7 @@ function setupPlayer(host) {
       wanted = false;
       refresh();
     }
+    if (!other && !first.readyState) first.preload = "auto";
     move(frame);
   }
   for (const video of videos) {
@@ -226,9 +242,10 @@ function setupPlayer(host) {
       solution.hidden = !on;
     };
     reveal.addEventListener("click", () => showAnswer(solution.hidden));
-    switcher($(".tasks"), (index) => {
+    function selectTask(index) {
       const { question, why, frame } = videoTasks[index];
       selectedTask = index;
+      loadedTask = -1;
       showAnswer(false);
       error.textContent = "";
       $("#question", host).textContent = question;
@@ -238,25 +255,22 @@ function setupPlayer(host) {
       });
       pendingFrame = wanted ? 0 : frame;
       showFrame(pendingFrame);
-      for (const video of videos) {
-        const base = `/assets/vision/${video.dataset.scene}-t${index + 1}`;
-        video.poster = base + ".webp";
-        video.src = base + ".mp4";
+      for (const video of videos)
         video.setAttribute("aria-label", `${video.dataset.scene} scene. ${question}`);
-        video.load();
-      }
       refresh();
-    });
+    }
+    const tasks = $(".tasks");
+    switcher(tasks, selectTask);
+    selectTask(list("button", tasks).findIndex((b) => b.getAttribute("aria-selected") === "true"));
     controller.hidden = reveal.hidden = false;
   }
   toggle.hidden = false;
-  showFrame(0);
+  if (!other) showFrame(0);
   reduced.addEventListener("change", () => {
     if (reduced.matches) pauseAt(other ? videoTasks[selectedTask].frame : currentFrame);
   });
   watchVisibility(host, (inside) => {
     visible = inside;
-    if (inside) for (const video of videos) video.preload = "auto";
     refresh();
   });
   refresh();

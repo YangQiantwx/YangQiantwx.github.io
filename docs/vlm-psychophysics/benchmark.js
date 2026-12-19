@@ -45,7 +45,7 @@
   const readings = document.getElementById("readings");
   const slider = document.getElementById("signal-level");
   const output = tools.querySelector("output");
-  let selected = 2;
+  let selected = tabs.findIndex((tab) => tab.getAttribute("aria-selected") === "true");
   let focus = null;
   let positions = [];
 
@@ -196,8 +196,8 @@
     chart.addEventListener("pointerdown", trace);
   }
   slider.addEventListener("input", () => inspect(slider.valueAsNumber));
-  tools.hidden = false;
-  tabs[2].click();
+  tools.inert = false;
+  select(selected);
   const mode = document.querySelector(".view-mode");
   const quiz = document.getElementById("examples");
   const plots = document.getElementById("model-view");
@@ -208,7 +208,7 @@
     if (!on) draw();
   }
   [...mode.children].forEach((button, i) => button.addEventListener("click", () => showQuiz(i === 1)));
-  mode.hidden = false;
+  mode.inert = false;
   if (location.hash === "#examples") showQuiz(true);
   window.addEventListener("hashchange", () => {
     if (location.hash === "#examples") showQuiz(true);

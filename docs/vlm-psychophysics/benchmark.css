@@ -49,6 +49,14 @@
 .view-mode button { min-height: 44px; padding-inline: 19px; border-radius: inherit; font-size: 16px; }
 .view-mode button[aria-pressed="true"] { background: var(--button); color: var(--on-button); }
 #curves { border: 0; padding-top: 0; }
+/* Keep the headline, task strip and first finding in place while plots load. */
+#curve-tools[inert] #model-view > :not(.finding) { visibility: hidden; }
+@media (scripting: enabled) {
+  #curve-tools[inert] { min-height: 100vh; }
+}
+@media (scripting: none) {
+  .view-mode[inert], #curve-tools[inert] #model-view > :not(.finding) { display: none; }
+}
 #curve-finding { margin: 20px 0 0; text-wrap: balance; }
 #examples .prompt { border: none; }
 .bench-heading strong, .finding strong { color: var(--ink); font-weight: 630; }

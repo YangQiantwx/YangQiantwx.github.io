@@ -25,10 +25,10 @@
     <link rel="canonical" href="https://yangqiantwx.github.io/" />
     <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
     <script src="/theme.js?v=78a17dbf"></script>
-    <link rel="stylesheet" href="/site.css?v=bf1af7fb" />
+    <link rel="stylesheet" href="/site.css?v=5ae108ff" />
 
+    <script src="/stride.js?v=9a98ffad" type="module"></script>
     <script src="/site.js?v=cd11b9f7" defer></script>
-    <script src="/stride.js?v=03b94464" type="module"></script>
   </head>
   <body id="top" class="home-page">
     <a class="skip" href="#main">Skip to content</a
@@ -119,8 +119,11 @@
         </div>
         <div class="motion" role="group" aria-label="Motion study">
           <picture>
+            <source media="(max-width: 540px)" srcset="assets/stride-small.webp?v=45439144" />
             <img
               src="assets/stride.webp?v=6ee8c385"
+              srcset="assets/stride-small.webp?v=45439144 640w, assets/stride.webp?v=6ee8c385 1100w"
+              sizes="(max-width: 760px) min(77vw, 374px), min(43vw, 580px)"
               width="1100"
               height="688"
               alt="A runner made of blue points leaves a trail of earlier poses."
@@ -188,7 +191,8 @@
           <article>
             <a class="project" href="https://robot-cues.pages.dev/">
               <div class="art robot" aria-hidden="true">
-                <img src="/assets/covers/k1.webp?v=35626a58" alt="" width="1200" height="750" />
+                <img src="/assets/covers/k1.webp?v=35626a58" alt="" width="1200" height="750"
+                  loading="lazy" fetchpriority="low" decoding="async" />
               </div>
               <div class="project-title">
                 <h3>Robot Cues</h3>
@@ -206,6 +210,8 @@
                 <img
                   src="/assets/covers/tray.webp?v=fcdef947"
                   loading="lazy"
+                  fetchpriority="low"
+                  decoding="async"
                   width="1200"
                   height="750"
                   alt=""

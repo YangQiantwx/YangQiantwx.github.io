@@ -27,9 +27,9 @@
     <link rel="canonical" href="https://yangqiantwx.github.io/robot-cues/" />
     <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
     <script src="/theme.js?v=78a17dbf"></script>
-    <link rel="stylesheet" href="/site.css?v=bf1af7fb" />
+    <link rel="stylesheet" href="/site.css?v=5ae108ff" />
     <link rel="stylesheet" href="/studies.css?v=ac1d153e" />
-    <script src="/studies.js?v=9868bd15" defer></script>
+    <script src="/studies.js?v=c42cd998" defer></script>
   </head>
   <body id="top" class="study robot-cues">
     <a class="skip" href="#main">Skip to content</a
@@ -107,10 +107,12 @@
               loop
               controls
               preload="none"
-              src="/assets/k1.mp4?v=d30c4477"
               poster="/assets/k1.webp?v=dc1f8631"
               aria-label="A rendering of the Booster K1 moving its right arm up and down. Its other arm stays level."
-            ></video>
+            >
+              <source media="(max-width: 820px), (max-resolution: 1.25dppx)" src="/assets/k1-small.mp4?v=49f2d233" type="video/mp4" />
+              <source src="/assets/k1.mp4?v=d30c4477" type="video/mp4" />
+            </video>
             <figcaption>
               <div class="poses" role="group" aria-label="Hold a robot cue" hidden>
                 <button type="button" aria-pressed="false">

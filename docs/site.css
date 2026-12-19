@@ -590,7 +590,7 @@ section[id] {
 /* The circle holds a second view through the same window. Only this
    illustrative layer rotates. The task videos live on a separate page. */
 .optics {
-  --photo: url("assets/covers/pines.webp");
+  --photo: url("assets/covers/pines-small.webp?v=3ef463e3");
   background: #0b243a;
 }
 .optics::before,
@@ -727,21 +727,19 @@ section[id] {
   width: 34%;
   aspect-ratio: 206/293;
   transform: translate(var(--dx),var(--dy)) rotate(var(--angle));
-  background: #d0c5be url("assets/actions.webp") var(--position) / 300% 300% no-repeat;
+  background: #d0c5be url("assets/covers/reels.webp?v=51c2a1c6") var(--position) center / 300% 100% no-repeat;
   border-radius: 10% / 7%;
   box-shadow: inset 0 0 0 1px #fff4, 0 1px 3px #291c192e, 0 16px 33px -8px #34180845;
   transition: transform .68s var(--ease);
 }
 .reels .dance {
-  --dx:-71%; --dy:4%; --angle:-12deg; --position: 0 50%;
+  --dx:-71%; --dy:4%; --angle:-12deg; --position: 0%;
 }
 .reels .run {
-  --dx:71%; --dy:4%; --angle:12deg; --position: 40% 0;
-  background-image: url("hashtag2action/scenes.webp");
-  background-size: 600% 400%;
+  --dx:71%; --dy:4%; --angle:12deg; --position: 50%;
 }
 .reels .piano {
-  --dx:0%; --dy:-3%; --angle:0deg; --position: 50% 50%;
+  --dx:0%; --dy:-3%; --angle:0deg; --position: 100%;
 }
 @media (max-width:760px) {
   .head-stats { margin: 14px 0 6px; gap: 6%; }

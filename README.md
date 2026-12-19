@@ -27,7 +27,8 @@ python -c 'import uvicorn; from starlette.staticfiles import StaticFiles; uvicor
 Open [localhost:8080](http://127.0.0.1:8080/). Serving the site at the web root keeps project URLs and legacy links working. No build step is required for deployment.
 
 - Edit the home page in `docs/index.html` and each research page in its own directory. `site.css` holds the shared typography and home layout. `studies.css` and `studies.js` cover shared components. Hashtag2Action uses its own `action.css` and `action.js`. The perception tests use `vision.css` and `vision.js` alongside the shared player. Edit the curves and comparison table in `benchmark.js` and `benchmark.css`.
-- For versioned styles, scripts, media and the downloadable CV, update the corresponding HTML `?v=` value after a change. Use the first eight hexadecimal digits of the file’s SHA-256 so a returning browser loads the matching asset.
+- After changing the original images, runner or illustrated videos, run `python scripts/delivery.py` with NumPy, FFmpeg and cwebp to rebuild the smaller files. It checks the packed runner against every original coordinate. The task player loads the original video pair only when the quiz is visible.
+- For versioned media, update the `?v=` references in CSS and JavaScript first, then update HTML links and `srcset` entries. Use the first eight hexadecimal digits of each file’s SHA-256.
 - The interactive pages pause motion off screen and respect reduced motion. The older hashes `#vision`, `#robot`, `#action` and `#cvpr2025` lead to their standalone pages.
 - Keep publications in the same order on the home page and in `docs/resume.html`. On macOS, run `python scripts/cv.py` with Beautiful Soup 4, ReportLab and Avenir Next. The script checks that publication titles and links agree before writing the two-page CV.
 

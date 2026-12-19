@@ -85,6 +85,24 @@
 [data-action="basketball"] { --y: 33.3333%; --x: 60%; }
 [data-action="deadlift"] { --y: 66.6667%; --x: 20%; }
 [data-action="yoga"] { --y: 100%; --x: 20%; }
+/* Load the second six-frame sheet only when one of its clips is selected.
+   Keep the corresponding still behind it while that request completes. */
+.gallery :is([data-action="running"], [data-action="basketball"],
+             [data-action="deadlift"], [data-action="yoga"]) {
+  --stills: url("stills.webp?v=1a9c4302");
+  --cell: 0%;
+  background-image: var(--stills);
+  background-position: var(--cell) center;
+  background-size: 400% 100%;
+}
+.gallery [data-action="basketball"] { --cell: 33.333333%; }
+.gallery [data-action="deadlift"] { --cell: 66.666667%; }
+.gallery [data-action="yoga"] { --cell: 100%; }
+.gallery [data-slot="0"].still {
+  background-image: var(--sheet), var(--stills, none);
+  background-position: var(--x) var(--y), var(--cell, 0%) center;
+  background-size: 600% 400%, 400% 100%;
+}
 .still {
   aspect-ratio: 206 / 293;
   background: var(--panel) var(--sheet) var(--x) var(--y) / 600% 400% no-repeat;
@@ -503,6 +521,9 @@
   .gallery { --width: clamp(152px, 29vw, 188px); }
   .gallery [data-slot="-2"],
   .gallery [data-slot="2"] { visibility: hidden; }
+  .gallery :is([data-slot="-2"], [data-slot="2"], [aria-hidden="true"]) {
+    background-image: none;
+  }
   .gallery [data-slot="-1"] { --dx: -91%; --angle: -6deg; }
   .gallery [data-slot="1"] { --dx: 91%; --angle: 6deg; }
   .question { max-width: 24em; margin-inline: auto; }

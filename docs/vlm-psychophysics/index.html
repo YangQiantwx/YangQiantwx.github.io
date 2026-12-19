@@ -27,14 +27,14 @@
     <link rel="canonical" href="https://yangqiantwx.github.io/vlm-psychophysics/" />
     <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
     <script src="/theme.js?v=78a17dbf"></script>
-    <link rel="stylesheet" href="/site.css?v=bf1af7fb" />
+    <link rel="stylesheet" href="/site.css?v=5ae108ff" />
     <link rel="stylesheet" href="/studies.css?v=ac1d153e" />
     <link rel="stylesheet" href="/vlm-psychophysics/vision.css?v=4db3741a" />
-    <link rel="stylesheet" href="/vlm-psychophysics/benchmark.css?v=cac65027" />
+    <link rel="stylesheet" href="/vlm-psychophysics/benchmark.css?v=e7306b3f" />
     <script src="/vlm-psychophysics/results.js?v=02d7c2a2" defer></script>
-    <script src="/studies.js?v=9868bd15" defer></script>
-    <script src="/vlm-psychophysics/vision.js?v=d7628685" defer></script>
-    <script src="/vlm-psychophysics/benchmark.js?v=4e73e269" defer></script>
+    <script src="/studies.js?v=c42cd998" defer></script>
+    <script src="/vlm-psychophysics/vision.js?v=7b13bf9b" defer></script>
+    <script src="/vlm-psychophysics/benchmark.js?v=520caff4" defer></script>
   </head>
   <body id="top" class="study vlm-psychophysics">
     <a class="skip" href="#main">Skip to content</a
@@ -91,31 +91,41 @@
           <h1>Video Psychophysics</h1>
           <p>25,440 videos · 5 open models · <a href="#comparison">Human vs. AI ↓</a></p>
         </div>
-        <div class="segments view-mode" role="group" aria-label="Benchmark view" hidden>
+        <div class="segments view-mode" role="group" aria-label="Benchmark view" inert>
           <button type="button" aria-pressed="true" aria-controls="model-view">Model curves</button>
           <button type="button" aria-pressed="false" aria-controls="examples">Try it yourself</button>
         </div>
       </header>
       <section class="wrap benchmark" id="curves" aria-label="Five tasks">
-        <div id="curve-tools" hidden>
+        <div id="curve-tools" inert>
           <div class="task-tabs tasks" role="tablist" aria-label="Visual task">
-            <button type="button" role="tab" id="drift" aria-controls="curve-panel" aria-selected="true">
-              <img src="/assets/vision/natural-t1.webp?v=9a61e5bb" width="768" height="512" alt="" />Drift
+            <button type="button" role="tab" id="drift" aria-controls="curve-panel" aria-selected="false" tabindex="-1">
+              <img src="/assets/vision/t1-432.webp?v=8747c671"
+                srcset="/assets/vision/t1-210.webp?v=9c24896f 210w, /assets/vision/t1-432.webp?v=8747c671 432w"
+                sizes="min(18vw, 214px)" width="432" height="288" decoding="async" alt="" />Drift
             </button>
             <button type="button" role="tab" id="brightness" aria-controls="curve-panel" aria-selected="false" tabindex="-1">
-              <img src="/assets/vision/natural-t2.webp?v=e6f20c2e" width="768" height="512" alt="" />Brightness
+              <img src="/assets/vision/t2-432.webp?v=f2c2cdbd"
+                srcset="/assets/vision/t2-210.webp?v=40328afb 210w, /assets/vision/t2-432.webp?v=f2c2cdbd 432w"
+                sizes="min(18vw, 214px)" width="432" height="288" decoding="async" alt="" />Brightness
             </button>
-            <button type="button" role="tab" id="orientation" aria-controls="curve-panel" aria-selected="false" tabindex="-1">
-              <img src="/assets/vision/natural-t3.webp?v=ae654470" width="768" height="512" alt="" />Tilt
+            <button type="button" role="tab" id="orientation" aria-controls="curve-panel" aria-selected="true">
+              <img src="/assets/vision/t3-432.webp?v=c022b2fe"
+                srcset="/assets/vision/t3-210.webp?v=ede6df0c 210w, /assets/vision/t3-432.webp?v=c022b2fe 432w"
+                sizes="min(18vw, 214px)" width="432" height="288" decoding="async" alt="" />Tilt
             </button>
             <button type="button" role="tab" id="motion" aria-controls="curve-panel" aria-selected="false" tabindex="-1">
-              <img src="/assets/vision/natural-t4.webp?v=09bb1d07" width="768" height="512" alt="" />Motion
+              <img src="/assets/vision/t4-432.webp?v=4c097b17"
+                srcset="/assets/vision/t4-210.webp?v=abe84f4b 210w, /assets/vision/t4-432.webp?v=4c097b17 432w"
+                sizes="min(18vw, 214px)" width="432" height="288" decoding="async" alt="" />Motion
             </button>
             <button type="button" role="tab" id="match" aria-controls="curve-panel" aria-selected="false" tabindex="-1">
-              <img src="/assets/vision/natural-t5.webp?v=633489a8" width="768" height="512" alt="" />Match
+              <img src="/assets/vision/t5-432.webp?v=ccc8a6e0"
+                srcset="/assets/vision/t5-210.webp?v=d624d99e 210w, /assets/vision/t5-432.webp?v=ccc8a6e0 432w"
+                sizes="min(18vw, 214px)" width="432" height="288" decoding="async" alt="" />Match
             </button>
           </div>
-          <div id="curve-panel" role="tabpanel" aria-labelledby="drift">
+          <div id="curve-panel" role="tabpanel" aria-labelledby="orientation">
             <div id="examples" class="theater" hidden>
               <section class="video-lab" aria-label="Compare video examples" data-player="examples">
                 <div class="prompt">
@@ -156,7 +166,7 @@
                         >Reference
                         <span class="ref-crop"
                           ><img
-                            src="/assets/vision/classic-t5-ref.png"
+                            src="/assets/vision/classic-t5-ref.png" loading="lazy"
                             alt="Classic target orientation"
                             width="768"
                             height="512" /></span
@@ -171,8 +181,6 @@
                       width="768"
                       height="512"
                       data-scene="classic"
-                      poster="/assets/vision/classic-t1.webp?v=da51599e"
-                      src="/assets/vision/classic-t1.mp4?v=9f852fe0"
                       aria-label="Classic scene, drifting stripes"
                     ></video>
                   </figure>
@@ -183,7 +191,7 @@
                         >Reference
                         <span class="ref-crop"
                           ><img
-                            src="/assets/vision/natural-t5-ref.png"
+                            src="/assets/vision/natural-t5-ref.png" loading="lazy"
                             alt="Natural target orientation"
                             width="768"
                             height="512" /></span
@@ -198,8 +206,6 @@
                       width="768"
                       height="512"
                       data-scene="natural"
-                      poster="/assets/vision/natural-t1.webp?v=9a61e5bb"
-                      src="/assets/vision/natural-t1.mp4?v=ea130c3f"
                       aria-label="Natural scene, drifting stripes"
                     ></video>
                   </figure>

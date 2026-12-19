@@ -1,6 +1,31 @@
 /* A moving point cloud. Each frame samples the same positions on the skin.
    The 19 signed-short XYZ frames in stride.bin are interleaved by point. */
 const FRAMES = 19;
+const POINTS = 7400;
+
+// Reverse scripts/delivery.py's lossless packing. Keep the original file for
+// browsers without gzip streams. Each decoded frame has the original XYZ order.
+async function motionData() {
+  const packed = "DecompressionStream" in window;
+  const res = await fetch(packed ? "assets/stride-delta.bin?v=e63b0d36" : "assets/stride.bin");
+  if (!res.ok) throw new Error("Motion data unavailable");
+  if (!packed) return res.arrayBuffer();
+  const stream = res.body.pipeThrough(new DecompressionStream("gzip"));
+  const data = new Uint8Array(await new Response(stream).arrayBuffer());
+  const stride = POINTS * 3;
+  const size = FRAMES * stride;
+  if (data.length !== size * 2) throw new Error("Incomplete motion data");
+  const frames = new Int16Array(size);
+  for (let coordinate = 0, i = 0; coordinate < stride; coordinate++) {
+    let value = 0;
+    for (let j = coordinate; j < size; j += stride, i++) {
+      value += data[i] | (data[i + size] << 8);
+      frames[j] = value;
+    }
+  }
+  return frames.buffer;
+}
+
 const VERTEX = `
   precision highp float;
   attribute vec3 before, start, end, after;
@@ -79,7 +104,7 @@ function makeRenderer(canvas, bytes) {
     return n;
   });
   const count = bytes.byteLength / (FRAMES * 3 * 2);
-  if (count !== 7400) throw new Error("Incomplete motion data");
+  if (count !== POINTS) throw new Error("Incomplete motion data");
   function upload(data) {
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
@@ -124,7 +149,7 @@ function makeRenderer(canvas, bytes) {
   };
 }
 
-async function initStride() {
+function initStride() {
   const host = document.querySelector(".motion");
   const canvas = host.querySelector("canvas");
   const control = host.querySelector(".motion-control");
@@ -133,7 +158,8 @@ async function initStride() {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const abort = new AbortController();
   const { signal } = abort;
-  let playing = !reduced.matches,
+  const saveData = navigator.connection?.saveData;
+  let playing = !reduced.matches && !saveData,
     visible = false;
   let phase = 0.855,
     yaw = -0.25,
@@ -154,22 +180,32 @@ async function initStride() {
     schedule();
   });
   const sizing = new ResizeObserver(resize);
-  let render;
-  try {
-    const res = await fetch("assets/stride.bin");
-    if (!res.ok) throw new Error("Motion data unavailable");
-    render = makeRenderer(canvas, await res.arrayBuffer());
-  } catch {
-    fallback();
-    return;
+  let render, loading = false;
+  async function start() {
+    loading = true;
+    try {
+      render = makeRenderer(canvas, await motionData());
+      resize();
+      sizing.observe(canvas);
+      host.classList.add("ready");
+      slider.parentElement.hidden = false;
+      control.hidden = false;
+      schedule();
+    } catch {
+      fallback();
+    }
   }
   function resize() {
     const dpr = Math.min(2.5, window.devicePixelRatio || 1);
-    canvas.width = Math.round(canvas.clientWidth * dpr);
-    canvas.height = Math.round(canvas.clientHeight * dpr);
-    refresh();
+    const w = Math.round(canvas.clientWidth * dpr);
+    const h = Math.round(canvas.clientHeight * dpr);
+    if (canvas.width === w && canvas.height === h) return;
+    canvas.width = w;
+    canvas.height = h;
+    if (host.classList.contains("ready")) refresh();
   }
   function refresh() {
+    if (!render) return;
     dark = document.documentElement.dataset.theme === "dark";
     render(phase, yaw, dark);
     slider.value = Math.round(phase * 1000);
@@ -189,8 +225,13 @@ async function initStride() {
     previous = 0;
     toggle.setAttribute("aria-label", playing ? "Pause runner" : "Play runner");
     toggle.classList.toggle("paused", !playing);
-    refresh();
-    if (visible && !document.hidden) raf = requestAnimationFrame(frame);
+    if (!visible || document.hidden) return;
+    if (!render) {
+      if (playing && !loading) start();
+      return;
+    }
+    if (playing || Math.abs(goal - yaw) > 0.001) raf = requestAnimationFrame(frame);
+    else refresh();
   }
   slider.addEventListener(
     "input",
@@ -236,17 +277,15 @@ async function initStride() {
   reduced.addEventListener(
     "change",
     () => {
-      playing = !reduced.matches;
+      playing = !reduced.matches && !saveData;
       goal = yaw = -0.25;
       schedule();
     },
     { signal },
   );
   observer.observe(host);
-  sizing.observe(canvas);
-  resize();
-  control.hidden = false;
-  host.classList.add("ready");
+  slider.parentElement.hidden = true;
+  control.hidden = playing;
   schedule();
 }
 initStride();

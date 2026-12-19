@@ -85,7 +85,7 @@ function tiltTicks(width) {
     }
   });
   picks.hidden = false;
-  prepare(0);
+  prepare(tabs.findIndex((tab) => tab.getAttribute("aria-selected") === "true"));
 
   // The shared keyboard-accessible toggle controls the pair, even on small screens.
   const playback = player.querySelector(".playback");
