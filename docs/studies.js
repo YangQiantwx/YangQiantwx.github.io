@@ -28,25 +28,29 @@ function watchVisibility(host, update) {
   document.addEventListener("visibilitychange", refresh);
 }
 
-// Keys correspond to the published preview filenames. Frame numbers are zero-based.
-const tasks = [
-  [
-    "Which way do the stripes move?",
-    "Left in both scenes. The window stays still as the stripes move.",
-    0,
-  ],
-  ["Which side gets brighter?", "The left object brightens in both clips for half a second.", 103],
-  [
-    "Which object is closer to vertical?",
-    "The left one is vertical. The object on the right tilts 32°.",
-    103,
-  ],
-  ["Which way does the group move?", "Left. Five of the eight elements move left together.", 0],
-  [
-    "Does either event match the reference orientation?",
-    "Yes. The first object, at the top, matches. The next one, on the left, is rotated 90°.",
-    75,
-  ],
+// Both scenes share one question and answer key. Frames are zero-based.
+const videoTasks = [
+  {
+    question: "Which way do the stripes move?", answer: "Left", frame: 0,
+    why: "The stripes move left inside a circle that stays still.",
+  },
+  {
+    question: "Which side gets brighter?", answer: "Left", frame: 103,
+    why: "The left object brightens for half a second in both clips.",
+  },
+  {
+    question: "Which object is closer to vertical?", answer: "Left", frame: 103,
+    why: "The left object is vertical in both clips. The one on the right tilts 32°.",
+  },
+  {
+    question: "Which way does the group move?", answer: "Left", frame: 0,
+    why: "Five of the eight objects move straight to the left in each clip.",
+  },
+  {
+    question: "Does either object match the reference orientation?", answer: "Yes", frame: 75,
+    options: ["Yes", "No"],
+    why: "The first object, at the top, matches. The one on the left is rotated 90°.",
+  },
 ];
 
 function setupPlayer(host) {
@@ -223,16 +227,16 @@ function setupPlayer(host) {
     };
     reveal.addEventListener("click", () => showAnswer(solution.hidden));
     switcher($(".tasks"), (index) => {
-      const [question, answer, sample] = tasks[index];
+      const { question, why, frame } = videoTasks[index];
       selectedTask = index;
       showAnswer(false);
       error.textContent = "";
       $("#question", host).textContent = question;
-      solution.textContent = answer;
+      solution.textContent = why;
       list(".ref", host).forEach((ref) => {
         ref.hidden = index !== 4;
       });
-      pendingFrame = wanted ? 0 : sample;
+      pendingFrame = wanted ? 0 : frame;
       showFrame(pendingFrame);
       for (const video of videos) {
         const base = `/assets/vision/${video.dataset.scene}-t${index + 1}`;
@@ -248,7 +252,7 @@ function setupPlayer(host) {
   toggle.hidden = false;
   showFrame(0);
   reduced.addEventListener("change", () => {
-    if (reduced.matches) pauseAt(other ? tasks[selectedTask][2] : currentFrame);
+    if (reduced.matches) pauseAt(other ? videoTasks[selectedTask].frame : currentFrame);
   });
   watchVisibility(host, (inside) => {
     visible = inside;

@@ -1,5 +1,17 @@
 "use strict";
 
+// Same continuous axis as the paper: linear to 2.5°, then logarithmic to 90°.
+function tiltPosition(degrees) {
+  return degrees <= 2.5 ? 0.57 * (degrees - 0.5) / 2
+    : 0.57 + 0.43 * Math.log(degrees / 2.5) / Math.log(90 / 2.5);
+}
+
+function tiltTicks(width) {
+  if (width < 285) return [0.5, 1.5, 2.5, 16, 90];
+  if (width < 435) return [0.5, 1, 1.5, 2, 2.5, 8, 32, 90];
+  return [0.5, 1, 1.5, 2, 2.5, 4, 8, 16, 32, 90];
+}
+
 (() => {
   const player = document.querySelector(".video-lab");
   const tasks = document.querySelector(".tasks");
@@ -11,42 +23,14 @@
   const picks = player.querySelector(".picks");
   const verdict = player.querySelector(".verdict");
   const advance = player.querySelector(".advance");
-  const question = player.querySelector("#question");
   const answers = [...picks.querySelectorAll("button")];
 
-  // Both published preview clips in a pair have the same answer.
-  const rounds = [
-    {
-      answer: "Left",
-      why: "The stripes move left inside a circle that stays still.",
-    },
-    {
-      answer: "Left",
-      why: "The left dot and the left apple brighten for half a second.",
-    },
-    {
-      answer: "Right",
-      ask: "Which object is tilted?",
-      why: "The bar and the pen on the right tilt 32°. The ones on the left are vertical.",
-    },
-    {
-      answer: "Left",
-      ask: "Which way do most objects move?",
-      why: "Five of the eight objects move straight to the left in each clip.",
-    },
-    {
-      answer: "Yes",
-      ask: "Does either match the reference orientation?",
-      why: "The first object, at the top, matches. The one on the left is rotated 90°.",
-      options: ["Yes", "No"],
-    },
-  ];
   let current = 0;
   let choice = null;
 
   function updateAnswers() {
     const shown = !solution.hidden;
-    const { answer } = rounds[current];
+    const { answer } = videoTasks[current];
     answers.forEach((button) => {
       button.setAttribute("aria-disabled", String(shown));
       delete button.dataset.result;
@@ -61,14 +45,7 @@
 
   function prepare(index) {
     current = index;
-    const { ask, why, options = ["Left", "Right"] } = rounds[index];
-    if (ask) {
-      question.textContent = ask;
-      player.querySelectorAll("video").forEach((movie) => {
-        movie.setAttribute("aria-label", movie.dataset.scene + " scene. " + ask);
-      });
-    }
-    solution.textContent = why;
+    const { options = ["Left", "Right"] } = videoTasks[index];
     advance.querySelector("span").textContent =
       index === tabs.length - 1 ? "Try the tilt test" : "Next task";
     answers.forEach((button, i) => {
@@ -144,14 +121,14 @@
         r = width - 18,
         t = 31,
         b = height - 54;
-      const x = (angle) => l + ((r - l) * Math.log(angle / 0.5)) / Math.log(180);
+      const x = (angle) => l + (r - l) * tiltPosition(angle);
       const y = (score) => b - (b - t) * score;
       const col = slide.valueAsNumber;
       const [deg, classic, natural, total] = tilts[col];
       const a = x(deg);
       const point = (name, i) =>
         `<polyline class="track ${name}" points="${tilts.map((row) => [x(row[0]), y(row[i] / row[3])].join(",")).join(" ")}"/>`;
-      const ticks = width < 400 ? [0.5, 2, 10, 90] : [0.5, 1, 2, 4, 8, 16, 32, 90];
+      const ticks = tiltTicks(r - l);
       const mark = Math.max(l + 2, Math.min(r - 3, a));
       const lines = [0, 0.25, 0.5, 0.75, 1]
         .map(
@@ -163,7 +140,7 @@
       plot.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" font-size="${width < 420 ? 12 : 14}" role="img" aria-label="${title}">
       ${lines}
       ${ticks.map((d) => `<text x="${x(d)}" y="${b + 21}" text-anchor="middle">${d}°</text>`).join("")}
-      <text x="${(l + r) / 2}" y="${height - 5}" text-anchor="middle">Tilt in degrees · log scale</text>
+      <text x="${(l + r) / 2}" y="${height - 5}" text-anchor="middle">Tilt · log scale above 2.5°</text>
       <line class="cursor" x1="${a}" x2="${a}" y1="${t - 4}" y2="${b}"/>
       <text class="on" x="${mark}" y="16" text-anchor="middle" font-size="16">${deg}°</text>
       ${point("natural", 2)}
@@ -187,22 +164,21 @@
   }
   orientation();
 
-  // Use the same 29 measured angles as the slider. The chart uses a logarithmic x-axis.
+  // Snap pointer input to the nearest measured angle on the displayed axis.
   const angle = document.querySelector("#angle");
   const label = document.querySelector("#score-angle");
   const plot = document.querySelector("#plot");
   angle.addEventListener("input", () => {
     label.textContent = document.querySelector(".adjust output").textContent;
   });
-  const logAngles = tilts.map(([degrees]) => Math.log(degrees));
+  const positions = tilts.map(([degrees]) => tiltPosition(degrees));
   function pickAngle(event) {
     if (!plot.hasPointerCapture(event.pointerId)) return;
     const axis = plot.querySelector(".axis").getBoundingClientRect();
     const position = (event.clientX - axis.left) / axis.width;
-    const target = logAngles[0] + position * (logAngles.at(-1) - logAngles[0]);
-    const nearest = logAngles.reduce(
+    const nearest = positions.reduce(
       (closest, value, i) =>
-        Math.abs(value - target) < Math.abs(logAngles[closest] - target) ? i : closest,
+        Math.abs(value - position) < Math.abs(positions[closest] - position) ? i : closest,
       0,
     );
     if (angle.valueAsNumber === nearest) return;

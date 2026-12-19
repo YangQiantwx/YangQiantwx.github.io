@@ -30,11 +30,11 @@
     <link rel="stylesheet" href="/site.css?v=bf1af7fb" />
     <link rel="stylesheet" href="/studies.css?v=ac1d153e" />
     <link rel="stylesheet" href="/vlm-psychophysics/vision.css?v=4db3741a" />
-    <link rel="stylesheet" href="/vlm-psychophysics/benchmark.css?v=61a220bc" />
+    <link rel="stylesheet" href="/vlm-psychophysics/benchmark.css?v=cac65027" />
     <script src="/vlm-psychophysics/results.js?v=02d7c2a2" defer></script>
-    <script src="/studies.js?v=aef20a06" defer></script>
-    <script src="/vlm-psychophysics/vision.js?v=fe3ee05f" defer></script>
-    <script src="/vlm-psychophysics/benchmark.js?v=be66cdc3" defer></script>
+    <script src="/studies.js?v=9868bd15" defer></script>
+    <script src="/vlm-psychophysics/vision.js?v=d7628685" defer></script>
+    <script src="/vlm-psychophysics/benchmark.js?v=4e73e269" defer></script>
   </head>
   <body id="top" class="study vlm-psychophysics">
     <a class="skip" href="#main">Skip to content</a
@@ -89,7 +89,7 @@
       <header class="wrap bench-heading">
         <div>
           <h1>Video Psychophysics</h1>
-          <p>25,440 videos · 5 tasks · <a href="#comparison">Human vs. AI ↓</a></p>
+          <p>25,440 videos · 5 open models · <a href="#comparison">Human vs. AI ↓</a></p>
         </div>
         <div class="segments view-mode" role="group" aria-label="Benchmark view" hidden>
           <button type="button" aria-pressed="true" aria-controls="model-view">Model curves</button>
@@ -151,7 +151,7 @@
                 <div class="screens">
                   <figure class="scene">
                     <figcaption>
-                      <span>Plain background</span
+                      <span>Classic</span
                       ><span class="ref" hidden
                         >Reference
                         <span class="ref-crop"
@@ -178,7 +178,7 @@
                   </figure>
                   <figure class="scene">
                     <figcaption>
-                      <span>Photograph</span
+                      <span>Natural scene</span
                       ><span class="ref" hidden
                         >Reference
                         <span class="ref-crop"
@@ -230,7 +230,7 @@
               </section>
             </div>
             <div id="model-view">
-              <p class="finding" id="curve-finding" aria-live="polite">Four models hit 75% accuracy at 0.7°&#8288;–&#8288;2° for bars and 16°&#8288;–&#8288;32° for objects in scenes.</p>
+              <p class="finding" id="curve-finding" aria-live="polite">Four models reached the 75% threshold at 0.7°&#8288;–&#8288;2° for bars and 16°&#8288;–&#8288;32° for objects in scenes.</p>
               <div class="series-key" role="group" aria-label="Highlight a model. Press again to show all five."></div>
               <div class="paired-charts">
                 <figure>
@@ -258,7 +258,7 @@
         <noscript><a class="text-link" href="https://vision-tasks.pages.dev/experiments/">Explore the published results</a></noscript>
       </section>
       <section class="wrap benchmark" id="comparison" aria-labelledby="comparison-title">
-        <h2 id="comparison-title">10 models, 4 people, 1,480 shared clips</h2>
+        <h2 id="comparison-title">10 models and 4 people on 1,480 shared clips</h2>
         <p class="finding">Astra trailed people by <strong>0.8 points</strong> overall and <strong>21.3 points</strong> on stripe direction.</p>
         <div class="heat-controls" hidden>
           <div class="segments" role="group" aria-label="Comparison measure">
@@ -282,7 +282,7 @@
             180 ordered PNGs with reasoning set to Low. Gemini received MP4 with Low reasoning.
             The other runs used full-frame video with direct answers or reasoning off.
             The match task also supplied a reference image.</p>
-          <p>All scores use the planned number of trials, including two unanswered trials in the Qwen frames run.
+          <p>Each clip counts equally. All scores use the planned number of trials, including two unanswered trials in the Qwen frames run.
             F = frames, V = video. The full-set curves use video. <a href="https://github.com/YangQiantwx/vlm-psychophysics/tree/ce6950e92045c86d124435b651e8a0a2ba6c48ff/paper_core">Reproduce the results ↗</a></p>
         </details>
       </section>
@@ -315,7 +315,7 @@
             <p class="caption">Qwen3.8 Flash Next · 60 frames per second</p>
             <div class="scores">
               <div><span class="key">Bars</span><strong>96/96</strong></div>
-              <div><span class="key">Objects in photos</span><strong>57/96</strong></div>
+              <div><span class="key">Objects in scenes</span><strong>57/96</strong></div>
             </div>
             <div id="plot"></div>
             <figcaption class="caption">

@@ -177,6 +177,7 @@
 .heatmap td.light-ink, [data-theme="dark"] .heatmap td { color: white; }
 .heatmap tbody tr:first-child :is(th,td), .heatmap td:nth-child(2) { font-weight: 670; }
 .heatmap tbody tr:first-child :is(th,td) { border-bottom: 4px solid var(--page); }
+.heatmap tr > :nth-child(2) { border-right: 4px solid var(--page); }
 .heatmap tbody tr:hover th { color: var(--blue); }
 .heatmap .short { display: none; }
 .protocols { margin-top: 6px; max-width: 86ch; }
@@ -213,6 +214,7 @@
   #readings > div:first-child { text-align: center; justify-items: center; border-bottom: 1px solid var(--line); }
   #readings b { justify-self: start; gap: 8px; margin-bottom: 0; }
   .heat-controls .segments button { font-size: 14px; padding: 6px 11px; }
+  .heatmap tr > :nth-child(2) { border-right-width: 1px; }
   .heatmap .unit { display: none; }
   .heatmap small { font-size: 11px; }
   .heatmap { min-width: 335px; font-size: clamp(12px, 2.9vw, 14px); }

@@ -13,17 +13,17 @@
   const percent = (n) => (100 * n).toFixed(1) + "%";
   const tasks = [
     {
-      axis: "Stripe contrast", example: 0.5, ticks: [0.05, 0.2, 0.4, 0.6, 0.8, 1],
+      axis: "Stripe contrast (log scale)", example: 0.5, ticks: [0.05, 0.2, 0.5, 1], scale: Math.log,
       finding: "Across 11 contrast levels, all five models stayed below 54% on stripe direction.",
       note: "Each point pools eight stripe spacings. The dashed line marks chance (50%).",
     },
     {
-      axis: "Luminance increase (ΔY)", example: 0.05, ticks: [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4],
+      axis: "Luminance ΔY (log scale)", example: 0.05, ticks: [0.05, 0.1, 0.2, 0.4], scale: Math.log,
       finding: "At the smallest brightness change in natural scenes, Cosmos scored 88.5% and Qwen 86.5%.",
       note: "Four models reached the 75% threshold in both scenes. Muse reached it in natural scenes only.",
     },
     {
-      axis: "Tilt (log scale)", example: 2, ticks: [0.5, 1, 2, 4, 8, 16, 32, 90],
+      axis: "Tilt · log scale above 2.5°", example: 2, scale: tiltPosition,
       finding: document.getElementById("curve-finding").textContent,
       note: "The ranges above are the 75% thresholds for Qwen, Cosmos, Nemotron and Gemma. Muse reached 45° for bars only.",
     },
@@ -106,7 +106,7 @@
     const top = 13, bottom = height - 50;
     const task = tasks[selected];
     const { x, n, correct } = full[selected];
-    const transform = selected === 2 ? Math.log : (v) => v;
+    const transform = task.scale || ((v) => v);
     const scaleX = (v) => left + (right - left) * (transform(v) - transform(x[0])) /
       (transform(x.at(-1)) - transform(x[0]));
     const scaleY = (v) => top + (bottom - top) * (100 - v) / 75;
@@ -114,7 +114,7 @@
     positions = x.map(scaleX);
     // Leave room for the longer percentage labels on narrow screens.
     const tickGap = selected === 3 ? 46 : 35;
-    const ticks = task.ticks.filter((value, i) => {
+    const ticks = selected === 2 ? tiltTicks(right - left) : task.ticks.filter((value, i) => {
       if (i === 0 || i === task.ticks.length - 1) return true;
       if (scaleX(value) > right - tickGap) return false;
       return i % 2 === 0 || scaleX(value) - scaleX(task.ticks[i - 1]) >= tickGap;
@@ -234,7 +234,7 @@
   const totals = (values) => [values.reduce((a, b) => a + b), ...values];
   const clips = totals(panel.clips);
   const people = totals(panel.correct.human);
-  const heads = ["All", ...tabs.map((t) => t.textContent.trim())];
+  const heads = ["Overall", ...tabs.map((t) => t.textContent.trim())];
   const shortHeads = ["All", "Drift", "Light", "Tilt", "Move", "Match"];
   const responsive = (long, short) => '<span class="long">' + long +
     '</span><span class="short" aria-hidden="true">' + short + "</span>";
@@ -242,7 +242,7 @@
     heads.map((name, i) => '<th scope="col">' + responsive(name, shortHeads[i]) +
       '<small>' + clips[i].toLocaleString("en-US") + "</small></th>").join("") + "</tr>";
   const modes = [
-    ["Accuracy (%)", "45%", "100%", "Four people judged all 1,480 clips each. The human row pools 5,920 judgments."],
+    ["Accuracy (%)", "45%", "100%", "Each of four study authors judged all 1,480 clips. The human row pools 5,920 judgments."],
     ["Model minus human accuracy (percentage points)", "−60", "+20", "Percentage points above or below the human mean. Gaps use unrounded scores."],
     ["Correct answers", "45%", "100%", "Correct / total. Shading shows accuracy."],
   ];
