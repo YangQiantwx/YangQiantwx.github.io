@@ -116,9 +116,9 @@ try render(root.appendingPathComponent("vlm-psychophysics/preview.jpg")) {
         tick.lineWidth = i % 2 == 0 ? 3 : 1.4
         tick.stroke()
     }
-    label("VLM Psychophysics", 121, 31, 0xb9dcff)
-    label("What does", 189, 84, 0xffffff, weight: .bold)
-    label("a model see?", 278, 84, 0xffffff, weight: .bold)
+    label("Video Psychophysics", 121, 31, 0xb9dcff)
+    label("25,440 videos.", 189, 78, 0xffffff, weight: .bold)
+    label("Five tests.", 278, 78, 0xffffff, weight: .bold)
     signature(0xf6f7fb)
 }
 func robot(_ demo: URL?) {

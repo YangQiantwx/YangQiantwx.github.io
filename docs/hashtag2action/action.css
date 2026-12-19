@@ -549,3 +549,7 @@
   .samples button:enabled:hover, .transport button:hover { transform: none; }
   .study main *, .study main *::after { transition: none; }
 }
+
+.question strong { color: var(--highlight); font-weight: 620; white-space: nowrap; }
+#results .scores-head { margin-top: 26px; }
+#results > h2 { font-size: clamp(28px, 3vw, 40px); }

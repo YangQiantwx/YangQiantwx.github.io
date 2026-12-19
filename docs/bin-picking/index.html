@@ -7,14 +7,14 @@
     <title>OpenCV Bin Picking — Yang Qian</title>
     <meta
       name="description"
-      content="CVPR 2025 PIRA Workshop. Explore a multi-view baseline for the OpenCV Perception Challenge for Bin Picking."
+      content="A three-camera 6D pose baseline for OpenCV and Intrinsic’s bin-picking challenge, which drew over 450 teams."
     />
     <meta property="og:title" content="OpenCV Bin Picking — Yang Qian" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://yangqiantwx.github.io/bin-picking/" />
     <meta
       property="og:description"
-      content="CVPR 2025 PIRA Workshop. Explore a multi-view baseline for the OpenCV Perception Challenge for Bin Picking."
+      content="A three-camera 6D pose baseline for OpenCV and Intrinsic’s bin-picking challenge, which drew over 450 teams."
     />
     <meta property="og:image" content="https://yangqiantwx.github.io/bin-picking/preview.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -27,9 +27,9 @@
     <link rel="canonical" href="https://yangqiantwx.github.io/bin-picking/" />
     <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
     <script src="/theme.js?v=78a17dbf"></script>
-    <link rel="stylesheet" href="/site.css?v=6f72f7c1" />
-    <link rel="stylesheet" href="/studies.css?v=53a43ef0" />
-    <script src="/studies.js?v=fd0ffa13" defer></script>
+    <link rel="stylesheet" href="/site.css?v=bf1af7fb" />
+    <link rel="stylesheet" href="/studies.css?v=ac1d153e" />
+    <script src="/studies.js?v=aef20a06" defer></script>
   </head>
   <body id="top" class="study bin-picking">
     <a class="skip" href="#main">Skip to content</a
@@ -87,8 +87,8 @@
             <p class="eyebrow">CVPR 2025 · PIRA Workshop</p>
             <h1>OpenCV <br />Bin Picking</h1>
             <p class="dek">
-              Our baseline uses multiple camera views to estimate the position and orientation of
-              industrial parts in a bin.
+              I built the 6D pose baseline for OpenCV and Intrinsic’s challenge, which drew
+              <a class="challenge" href="https://opencv.org/blog/announcing-the-winners-of-the-first-perception-challenge-for-bin-picking-bpc/">over 450 teams</a>.
             </p>
             <a class="hero-link" href="#views"
               >Compare camera views <span aria-hidden="true">↓</span></a
@@ -128,24 +128,22 @@
         </header>
       </div>
       <section class="wrap chapter" id="views">
-        <div class="split lead">
-          <div>
-            <p class="eyebrow">Pose estimation</p>
-            <h2>Checking the pose estimate</h2>
-          </div>
-          <div class="prose">
-            <p>
-              Each dark overlay shows a 3D model at its estimated pose. Switch cameras to see how
-              well it lines up with the part from each angle.
-            </p>
-          </div>
+        <div class="cue-intro">
+          <h2>One bin, three cameras</h2>
+          <p class="prose">Compare the dark 3D overlays with the parts beneath them.</p>
         </div>
         <figure class="view-demo">
           <div class="camera-tools">
             <div class="segments" role="group" aria-label="Camera viewpoint" hidden>
-              <button type="button" aria-pressed="true">Camera 1</button
-              ><button type="button" aria-pressed="false">Camera 2</button
-              ><button type="button" aria-pressed="false">Camera 3</button>
+              <button type="button" aria-pressed="true">
+                <img src="/assets/bpc/view-1.webp?v=fa2bf43f" width="1158" height="648" alt="" />Camera 1
+              </button>
+              <button type="button" aria-pressed="false">
+                <img src="/assets/bpc/view-2.webp?v=6029da58" width="1158" height="648" alt="" />Camera 2
+              </button>
+              <button type="button" aria-pressed="false">
+                <img src="/assets/bpc/view-3.webp?v=36eb257d" width="1158" height="648" alt="" />Camera 3
+              </button>
             </div>
             <button type="button" class="zoom" aria-pressed="false" hidden>
               <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
@@ -165,8 +163,7 @@
           </div>
           <figcaption>
             <span aria-live="polite"
-              >The first view shows errors in depth and rotation. A third part near the lower right
-              has no overlay.</span
+              >View 1 reveals a depth and rotation offset. The lower-right part has no overlay.</span
             ><a
               class="text-link"
               href="https://github.com/CIRP-Lab/bpc_baseline/blob/main/blog/documentation.md"
@@ -178,12 +175,7 @@
       <section class="method">
         <div class="wrap chapter">
           <div class="lead">
-            <p class="eyebrow">CIRP Lab baseline</p>
-            <h2>From pixels to a pose</h2>
-            <p class="prose">
-              I built and tested a reference implementation that takes multiple camera views and
-              estimates a part’s 3D position and rotation.
-            </p>
+            <h2>From RGB to 6D pose</h2>
           </div>
           <div class="methods">
             <figure>
@@ -197,8 +189,7 @@
               <figcaption>
                 <h3>Train with renders</h3>
                 <p>
-                  In a synthetic scene, we know each part’s pose. We use those labels to train the
-                  models.
+                  Rendered parts supply exact pose labels.
                 </p>
               </figcaption>
             </figure>
@@ -213,8 +204,7 @@
               <figcaption>
                 <h3>Detect the part</h3>
                 <p>
-                  YOLO finds candidate parts in each camera. A missed detection can leave a part out
-                  of the final overlay.
+                  YOLO locates each candidate in three RGB views.
                 </p>
               </figcaption>
             </figure>
@@ -229,8 +219,7 @@
               <figcaption>
                 <h3>Combine the views</h3>
                 <p>
-                  We match detections across cameras to triangulate position. A second model
-                  estimates rotation from image crops.
+                  Triangulation gives position. A ResNet estimates rotation.
                 </p>
               </figcaption>
             </figure>
@@ -241,13 +230,11 @@
         <h2>CVPR 2025</h2>
         <div class="prose">
           <p>
-            I was on the organizing team for the
+            I helped organize the
             <a href="https://pira-workshop.github.io/"
               >Perception for Industrial Robotics Automation (PIRA) Workshop</a
-            >. On June 12, we hosted the results and awards session for the OpenCV Perception
-            Challenge for Bin Picking.
+            > and released the baseline with CIRP Lab.
           </p>
-          <p>Our lab provided the baseline and a guide to training and evaluating it.</p>
           <div class="links">
             <a class="button" href="https://github.com/CIRP-Lab/bpc_baseline"
               >Code <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg></a
@@ -263,7 +250,7 @@
     <nav class="wrap next" aria-label="More projects">
       <a class="all-projects" href="/#research"><span aria-hidden="true">←</span> All research</a
       ><a href="/vlm-psychophysics/"
-        ><span>Next project</span> VLM Psychophysics
+        ><span>Next project</span> Video Psychophysics
         <svg class="icon forward" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M3.5 12H20m-7-7 7 7-7 7" /></svg
       ></a>

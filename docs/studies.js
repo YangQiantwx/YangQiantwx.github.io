@@ -7,10 +7,11 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 // Native buttons stay tabbable, and only enhanced controls appear when JS loads.
 function switcher(group, select) {
   const buttons = list("button", group);
+  const state = group.role === "tablist" ? "aria-selected" : "aria-pressed";
   buttons.forEach((button, index) => {
     button.addEventListener("click", () => {
-      if (button.getAttribute("aria-pressed") === "true") return;
-      buttons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+      if (button.getAttribute(state) === "true") return;
+      buttons.forEach((item) => item.setAttribute(state, String(item === button)));
       select(index);
     });
   });
@@ -221,7 +222,7 @@ function setupPlayer(host) {
       solution.hidden = !on;
     };
     reveal.addEventListener("click", () => showAnswer(solution.hidden));
-    switcher($(".tasks", host), (index) => {
+    switcher($(".tasks"), (index) => {
       const [question, answer, sample] = tasks[index];
       selectedTask = index;
       showAnswer(false);
@@ -258,39 +259,6 @@ function setupPlayer(host) {
 }
 document.querySelectorAll("[data-player]").forEach(setupPlayer);
 
-// Orientation trials, grouped by tilt from the public x-results-cells.csv.
-// Degrees, correct classic, correct natural, and sample size per scene.
-const tilts = [
-  [0.5, 45, 41, 96],
-  [0.6, 49, 47, 96],
-  [0.7, 55, 48, 96],
-  [0.8, 83, 51, 96],
-  [0.9, 87, 42, 96],
-  [1, 93, 52, 96],
-  [1.1, 94, 50, 96],
-  [1.2, 93, 48, 96],
-  [1.3, 93, 44, 96],
-  [1.4, 96, 52, 96],
-  [1.5, 96, 47, 96],
-  [1.6, 96, 39, 96],
-  [1.7, 96, 46, 96],
-  [1.8, 96, 49, 96],
-  [1.9, 96, 46, 96],
-  [2, 96, 57, 96],
-  [2.1, 96, 51, 96],
-  [2.2, 96, 48, 96],
-  [2.3, 96, 48, 96],
-  [2.4, 96, 54, 96],
-  [2.5, 96, 44, 96],
-  [3, 96, 52, 96],
-  [3.5, 96, 50, 96],
-  [4, 96, 49, 96],
-  [8, 96, 71, 96],
-  [16, 96, 91, 96],
-  [32, 96, 92, 96],
-  [45, 96, 95, 96],
-  [90, 48, 47, 48],
-];
 function quiz(container, makeRound, advance) {
   const choices = list(".choices button", container);
   const message = $("[role=status]", container);
@@ -319,72 +287,6 @@ function quiz(container, makeRound, advance) {
   });
   return reset;
 }
-function orientation() {
-  const container = $(".tilt-demo");
-  const slide = $(".angle", container);
-  const readout = $("output", container);
-  const plot = $("#plot");
-  const counts = list(".scores strong", document);
-  container.hidden = false;
-  slide.max = tilts.length - 1;
-  const newRound = quiz(container, (buttons) => {
-    const degree = tilts[slide.valueAsNumber][0];
-    const straight = Math.random() < 0.5 ? 0 : 1,
-      sign = Math.random() < 0.5 ? 1 : -1;
-    buttons[straight].style.setProperty("--tilt", "0deg");
-    buttons[1 - straight].style.setProperty("--tilt", degree * sign + "deg");
-    return { correct: straight, reason: `The ${straight ? "right" : "left"} line is vertical.` };
-  });
-  function draw() {
-    const width = Math.max(255, plot.clientWidth);
-    const height = Math.round(Math.max(238, Math.min(325, width * 0.53)));
-    const l = width < 420 ? 39 : 49,
-      r = width - 18,
-      t = 31,
-      b = height - 54;
-    const x = (angle) => l + ((r - l) * Math.log(angle / 0.5)) / Math.log(180);
-    const y = (score) => b - (b - t) * score;
-    const col = slide.valueAsNumber;
-    const [deg, classic, natural, total] = tilts[col];
-    const a = x(deg);
-    const point = (name, i) =>
-      `<polyline class="track ${name}" points="${tilts.map((row) => [x(row[0]), y(row[i] / row[3])].join(",")).join(" ")}"/>`;
-    const ticks = width < 400 ? [0.5, 2, 10, 90] : [0.5, 1, 2, 4, 8, 16, 32, 90];
-    const mark = Math.max(l + 2, Math.min(r - 3, a));
-    const lines = [0, 0.25, 0.5, 0.75, 1]
-      .map(
-        (score) =>
-          `<line class="${score === 0.75 ? "threshold" : "axis"}" x1="${l}" x2="${r}" y1="${y(score)}" y2="${y(score)}"/><text x="${l - 7}" y="${y(score) + 4}" text-anchor="end">${score * 100}%</text>`,
-      )
-      .join("");
-    const title = `Accuracy at ${deg} degrees. Classic, ${classic} out of ${total}. Natural, ${natural} out of ${total}.`;
-    plot.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" font-size="${width < 420 ? 12 : 14}" role="img" aria-label="${title}">
-    ${lines}
-    ${ticks.map((d) => `<text x="${x(d)}" y="${b + 21}" text-anchor="middle">${d}°</text>`).join("")}
-    <text x="${(l + r) / 2}" y="${height - 5}" text-anchor="middle">Tilt in degrees · log scale</text>
-    <line class="cursor" x1="${a}" x2="${a}" y1="${t - 4}" y2="${b}"/>
-    <text class="on" x="${mark}" y="16" text-anchor="middle" font-size="16">${deg}°</text>
-    ${point("natural", 2)}
-    ${point("classic", 1)}
-    <rect x="${a - 6}" y="${y(natural / total) - 6}" width="12" height="12" rx="1" class="natural point"/>
-    <circle cx="${a}" cy="${y(classic / total)}" r="5.4" class="classic point"/>
-    </svg>`;
-  }
-  function change() {
-    const [degrees, classic, natural, n] = tilts[slide.valueAsNumber];
-    slide.setAttribute("aria-valuetext", degrees + " degrees");
-    readout.textContent = degrees + "°";
-    counts[0].textContent = `${classic}/${n}`;
-    counts[1].textContent = `${natural}/${n}`;
-    newRound();
-    draw();
-  }
-  slide.addEventListener("input", change);
-  new ResizeObserver(draw).observe(plot);
-  change();
-}
-if ($(".angles")) orientation();
-
 async function handTask() {
   const task = $(".cue-quiz"),
     display = $(".cue-pair"),
@@ -459,12 +361,12 @@ function views() {
     zoom.setAttribute("aria-pressed", String(on));
     $("span", zoom).textContent = on ? "Full view" : "Zoom in";
   });
-  const img = $("img", host),
+  const img = $("img", area),
     caption = $("figcaption span", host);
   const descriptions = [
     caption.textContent,
-    "In the second view, the two detected parts sit to the left of center. The mesh partly obscures another part.",
-    "The overlays follow the outlines of the two parts more closely from this angle.",
+    "View 2 separates the two detections from a partly hidden third part.",
+    "View 3 shows the closest alignment along both outlines.",
   ];
   const alts = [
     img.alt,
@@ -474,7 +376,7 @@ function views() {
   switcher($(".segments", host), (i) => {
     area.style.setProperty("--focus-x", views[i][0]);
     area.style.setProperty("--focus-y", views[i][1]);
-    img.src = `/assets/bpc/view-${i + 1}.webp`;
+    img.src = list(".segments img", host)[i].src;
     img.alt = alts[i];
     caption.textContent = descriptions[i];
   });

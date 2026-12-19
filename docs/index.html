@@ -25,7 +25,7 @@
     <link rel="canonical" href="https://yangqiantwx.github.io/" />
     <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
     <script src="/theme.js?v=78a17dbf"></script>
-    <link rel="stylesheet" href="/site.css?v=6f72f7c1" />
+    <link rel="stylesheet" href="/site.css?v=bf1af7fb" />
 
     <script src="/site.js?v=cd11b9f7" defer></script>
     <script src="/stride.js?v=03b94464" type="module"></script>
@@ -101,7 +101,7 @@
           <h1 id="name">Yang Qian</h1>
           <p class="affiliation">PhD student <span>·</span> University of Hawaiʻi at Mānoa</p>
           <p class="focus">
-            I study how people and AI interpret motion, from recognizing actions in video to reading a robot’s gestures.
+            I train video models, test how they see motion and study how people read robot gestures.
           </p>
           <div class="connect">
             <a href="mailto:qianyang@hawaii.edu"
@@ -155,8 +155,12 @@
             <div class="project-title">
               <span class="venue-line">ICCV 2025 Workshop · Oral presentation</span>
               <h3>Hashtag<span>2</span>Action</h3>
-              <p>Can short videos teach AI to recognize actions? I pretrained video models from scratch on 283,582 TikTok clips.</p>
-              <span class="explore">Explore the study
+              <p>I pretrained VideoMAE V2 on TikTok clips.</p>
+              <div class="head-stats">
+                <span><b>283,582</b>pretraining clips</span>
+                <span><b>85.5%</b>Kinetics-400 top-1</span>
+              </div>
+              <span class="explore">See the results
                 <svg class="icon forward" aria-hidden="true"><use href="#forward" /></svg>
               </span>
             </div>
@@ -172,12 +176,10 @@
                 <span class="aperture"></span>
               </div>
               <div class="project-title">
-                <h3>VLM Psychophysics</h3>
-                <p>
-                  Can a model spot the same subtle tilt you can? I built a benchmark of 25,440 videos to compare human and machine vision.
-                </p>
+                <h3>Video Psychophysics</h3>
+                <p><strong>25,440 videos.</strong> Humans and ten models on 1,480 shared clips.</p>
                 <span class="explore"
-                  >Try the visual tests
+                  >Compare the curves
                   <svg class="icon forward" aria-hidden="true"><use href="#forward" /></svg
                 ></span>
               </div>
@@ -190,18 +192,14 @@
               </div>
               <div class="project-title">
                 <h3>Robot Cues</h3>
-                <p>
-                  When is it your turn to respond? In a study with 31 older adults, we compared a robot’s gestures with cues from an iPad app I built.
-                </p>
+                <p><strong>31 older adults.</strong> A 10.5-point lead for K1 on direction matching.</p>
                 <span class="explore"
-                  >Explore the iPad app
+                  >Try the seven tasks
                   <svg class="icon forward" aria-hidden="true"><use href="#forward" /></svg
                 ></span>
               </div>
             </a>
           </article>
-        </div>
-        <div class="projects">
           <article>
             <a class="project" href="/bin-picking/">
               <div class="art part" aria-hidden="true">
@@ -214,11 +212,11 @@
                 />
               </div>
               <div class="project-title">
-                <h3>
-                  OpenCV Bin Picking
+                <h3>OpenCV Bin Picking</h3>
+                <p><strong>450+ teams.</strong> I built the 6D pose baseline for the OpenCV challenge.</p>
+                <span class="explore">Switch cameras
                   <svg class="icon forward" aria-hidden="true"><use href="#forward" /></svg>
-                </h3>
-                <p>Locating industrial parts in 3D for the CVPR 2025 PIRA Workshop.</p>
+                </span>
               </div>
             </a>
           </article>
@@ -258,8 +256,7 @@
             <details>
               <summary>Summary</summary>
               <p>
-                We used hashtags to collect videos of 386 actions, then pretrained VideoMAE V2 to
-                reconstruct hidden regions in each clip.
+                With 79% fewer pretraining clips, our ViT-B came within 0.4 percentage points of the published VideoMAE V2 baseline on Kinetics-400.
                 <a href="/hashtag2action/">Explore the examples</a>
               </p>
             </details>
@@ -351,12 +348,6 @@
               >Hawaiʻi Data Science Institute Fellow</a
             >
             in 2023–24.
-          </p>
-          <p>
-            I led <a href="/hashtag2action/">Hashtag2Action</a> to study how video models learn
-            actions. I now use <a href="/vlm-psychophysics/">visual psychophysics</a> to test which
-            details they notice. I’m especially interested in what makes movement look natural
-            to people.
           </p>
           <p>
             I expect to graduate in May 2027. I’m looking for research and engineering roles in

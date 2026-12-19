@@ -7,14 +7,14 @@
     <title>Robot Cues — Yang Qian</title>
     <meta
       name="description"
-      content="Try the hand task with an iPad cue and a Booster K1 gesture, then explore two outcomes from a randomized study with 31 older adults."
+      content="All 31 older adults finished the field study. Direction matching reached 82.5% with K1 versus 72.0% with iPad alone."
     />
     <meta property="og:title" content="Robot Cues — Yang Qian" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://yangqiantwx.github.io/robot-cues/" />
     <meta
       property="og:description"
-      content="Try the hand task with an iPad cue and a Booster K1 gesture, then explore two outcomes from a randomized study with 31 older adults."
+      content="All 31 older adults finished the field study. Direction matching reached 82.5% with K1 versus 72.0% with iPad alone."
     />
     <meta property="og:image" content="https://yangqiantwx.github.io/robot-cues/preview.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -27,9 +27,9 @@
     <link rel="canonical" href="https://yangqiantwx.github.io/robot-cues/" />
     <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
     <script src="/theme.js?v=78a17dbf"></script>
-    <link rel="stylesheet" href="/site.css?v=6f72f7c1" />
-    <link rel="stylesheet" href="/studies.css?v=53a43ef0" />
-    <script src="/studies.js?v=fd0ffa13" defer></script>
+    <link rel="stylesheet" href="/site.css?v=bf1af7fb" />
+    <link rel="stylesheet" href="/studies.css?v=ac1d153e" />
+    <script src="/studies.js?v=aef20a06" defer></script>
   </head>
   <body id="top" class="study robot-cues">
     <a class="skip" href="#main">Skip to content</a
@@ -87,9 +87,12 @@
             <p class="eyebrow">Human–robot interaction</p>
             <h1>Robot Cues</h1>
             <p class="dek">
-              We tested whether replacing on-screen cues with a Booster K1’s gestures changed how 31
-              older adults performed two iPad tasks.
+              All 31 older adults finished the study. The K1 group led by 10.5 points on direction matching.
             </p>
+            <a class="cue-result" href="#results" aria-label="Compare direction matching results">
+              <span><b>72.0%</b>iPad only</span>
+              <span><b>82.5%</b>iPad + K1</span>
+            </a>
             <div class="cue-links">
               <a class="hero-link" href="#hand">Try the hand task <span aria-hidden="true">↓</span></a>
               <a class="hero-link all-tasks" href="https://robot-cues.pages.dev/">All 7 tasks <span aria-hidden="true">↗</span></a>
@@ -128,18 +131,9 @@
         </header>
       </div>
       <section id="hand" class="wrap chapter">
-        <div class="split lead">
-          <div>
-            <p class="eyebrow">The hand task</p>
-            <h2>Responding to a cue</h2>
-          </div>
-          <div class="prose">
-            <p>
-              On the iPad, a dot lights up. With the robot, an arm moves. In the first block, a high
-              cue means make a fist and a low cue means open your palm. Halfway through, the rule
-              flips.
-            </p>
-          </div>
+        <div class="cue-intro">
+          <h2>Fist or open palm?</h2>
+          <p class="prose">Same rule, two cues. Switch the rule to try the second block.</p>
         </div>
         <div class="cue-pair" data-level="high">
           <figure>
@@ -181,37 +175,16 @@
           </div>
         </div>
       </section>
-      <section class="outcomes">
+      <section class="outcomes" id="results">
         <div class="wrap chapter">
-          <div class="lead">
-            <p class="eyebrow">Field study</p>
-            <h2>What changed with the robot?</h2>
-            <p class="prose">
-              I built seven iPad activities inspired by the Montreal Cognitive Assessment (MoCA). We
-              changed the visual cue in two of them, hand shape and direction matching.
-            </p>
-            <p class="prose">
-              We randomly assigned 31 older adults to the iPad alone (15) or the iPad with K1 (16).
-            </p>
+          <div class="cue-intro">
+            <h2>When waiting was the right answer</h2>
+            <p class="prose">I built seven iPad activities. We randomized 31 older adults to iPad alone (15) or iPad + K1 (16).</p>
           </div>
           <div class="measures">
             <figure class="measure">
-              <h3>Hand shape</h3>
-              <figcaption class="caption">Trials where we saw the requested hand shape</figcaption>
-              <div class="measure-row">
-                <span>iPad</span>
-                <div class="meter" aria-hidden="true"><i style="width: 84.7%"></i></div>
-                <strong>84.7%</strong><span class="fraction">127/150</span>
-              </div>
-              <div class="measure-row">
-                <span>iPad + K1</span>
-                <div class="meter" aria-hidden="true"><i style="width: 80.6%"></i></div>
-                <strong>80.6%</strong><span class="fraction">125/155</span>
-              </div>
-            </figure>
-            <figure class="measure">
               <h3>Direction matching</h3>
-              <figcaption class="caption">Trials with a correct response</figcaption>
+              <figcaption class="caption">All correct taps and waits</figcaption>
               <div class="measure-row">
                 <span>iPad</span>
                 <div class="meter" aria-hidden="true"><i style="width: 72%"></i></div>
@@ -223,18 +196,37 @@
                 <strong>82.5%</strong><span class="fraction">66/80</span>
               </div>
             </figure>
+            <figure class="measure">
+              <h3>Correct waits</h3>
+              <figcaption class="caption">Conflicting cues or no direction</figcaption>
+              <div class="measure-row">
+                <span>iPad</span>
+                <div class="meter" aria-hidden="true"><i style="width: 60%"></i></div>
+                <strong>60.0%</strong><span class="fraction">27/45</span>
+              </div>
+              <div class="measure-row">
+                <span>iPad + K1</span>
+                <div class="meter" aria-hidden="true"><i style="width: 81.25%"></i></div>
+                <strong>81.3%</strong><span class="fraction">39/48</span>
+              </div>
+            </figure>
           </div>
-          <p class="caption note">
-            Each bar pools eligible trials across the group. Each person contributed several
-            responses.
-          </p>
-          <p class="prose reflection">
-            The hand task counts whether the requested gesture appeared. A wrong gesture and no
-            response both count as a miss, so these totals alone cannot distinguish the two.
-          </p>
+          <p class="caption note">Each person contributed multiple trials. A correct wait means no tap was accepted in the response window.</p>
+          <details class="rule-results">
+            <summary>Hand shape by rule</summary>
+            <p class="caption">Trials where the requested shape appeared within five seconds.</p>
+            <table>
+              <thead><tr><th scope="col">Cue</th><th scope="col">iPad</th><th scope="col">iPad + K1</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">All cues</th><td>84.7% <small>127/150</small></td><td>80.6% <small>125/155</small></td></tr>
+                <tr><th scope="row">Low → palm</th><td>80.6% <small>25/31</small></td><td>58.1% <small>18/31</small></td></tr>
+                <tr><th scope="row">Low → fist</th><td>79.3% <small>23/29</small></td><td>87.5% <small>28/32</small></td></tr>
+              </tbody>
+            </table>
+          </details>
           <div class="links">
-            <a class="button" href="https://robot-cues.pages.dev/"
-              >See the study
+            <a class="button" href="https://robot-cues.pages.dev/#findings"
+              >Compare all seven tasks
               <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg></a
             ><a class="text-link" href="https://robot-cues.pages.dev/outcomes.csv"
               >Outcome table <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg

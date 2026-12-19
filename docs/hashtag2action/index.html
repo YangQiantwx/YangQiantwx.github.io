@@ -7,14 +7,14 @@
     <title>Hashtag2Action — Yang Qian</title>
     <meta
       name="description"
-      content="Browse frames from eight actions and see how VideoMAE V2 learned from 283,582 TikTok clips."
+      content="VideoMAE V2 pretrained on 283,582 TikTok clips reached 85.5% top-1 on Kinetics-400 after fine-tuning."
     />
     <meta property="og:title" content="Hashtag2Action — Yang Qian" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://yangqiantwx.github.io/hashtag2action/" />
     <meta
       property="og:description"
-      content="Browse frames from eight actions and see how VideoMAE V2 learned from 283,582 TikTok clips."
+      content="VideoMAE V2 pretrained on 283,582 TikTok clips reached 85.5% top-1 on Kinetics-400 after fine-tuning."
     />
     <meta property="og:image" content="https://yangqiantwx.github.io/hashtag2action/preview.jpg" />
     <meta
@@ -27,9 +27,9 @@
     <link rel="canonical" href="https://yangqiantwx.github.io/hashtag2action/" />
     <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
     <script src="/theme.js?v=78a17dbf"></script>
-    <link rel="stylesheet" href="/site.css?v=6f72f7c1" />
-    <link rel="stylesheet" href="/studies.css?v=53a43ef0" />
-    <link rel="stylesheet" href="action.css?v=0f1841b4" />
+    <link rel="stylesheet" href="/site.css?v=bf1af7fb" />
+    <link rel="stylesheet" href="/studies.css?v=ac1d153e" />
+    <link rel="stylesheet" href="action.css?v=78594bfb" />
     <script src="action.js?v=ef525663" defer></script>
   </head>
   <body id="top" class="study hashtag2action">
@@ -88,7 +88,7 @@
       <header class="wrap opening">
         <p class="eyebrow">ICCV 2025 Workshop · Oral presentation</p>
         <h1>Hashtag<span>2</span>Action</h1>
-        <p class="question">Can 283,582 TikTok clips teach AI to recognize actions?</p>
+        <p class="question">283,582 TikTok clips. <strong>85.5% top-1</strong> on Kinetics-400.</p>
         <div class="links">
           <a class="button" href="#results">See results
             <svg class="icon small" viewBox="0 0 24 24" aria-hidden="true">
@@ -148,11 +148,7 @@
               <h2>386 hashtags.<br /><span>283,582 clips.</span></h2>
             </div>
             <div class="prose">
-              <p>We used hashtags to find TikTok videos, kept the longest shot from each,
-                and checked ten frames for people.</p>
-              <p>I pretrained two sizes of VideoMAE V2 from scratch. Each learned to
-                predict the pixels hidden in a clip, so we didn’t have to label every action
-                by hand.</p>
+              <p>I pretrained two VideoMAE V2 models from scratch. They learned actions by reconstructing hidden pixels without manual action labels.</p>
             </div>
           </div>
           <figure class="mask-demo" data-action="handdance">
@@ -175,25 +171,15 @@
               <button type="button" class="still" style="--x: 80%" disabled aria-label="Frame 5"></button>
               <button type="button" class="still" style="--x: 100%" disabled aria-label="Frame 6"></button>
             </div>
-            <figcaption hidden>Tap a frame to reveal the original pixels. The mask illustrates the training task.</figcaption>
+            <figcaption hidden>Tap a frame to reveal the hidden pixels. Illustrative mask.</figcaption>
           </figure>
         </div>
       </section>
 
       <section class="wrap chapter" id="results">
-        <div class="split">
-          <div>
-            <p class="eyebrow">Action recognition</p>
-            <h2>How often did the model get it right?</h2>
-          </div>
-          <div class="prose">
-            <p>We fine-tuned both models on labeled videos. On Kinetics-400,
-              the larger model (ViT-G) picked the right action from 400 choices
-              on its first try <strong>85.5% of the time.</strong></p>
-          </div>
-        </div>
+        <h2>One dataset, two benchmarks</h2>
         <div class="scores-head">
-          <h3>Accuracy after fine-tuning</h3>
+          <h3>After fine-tuning</h3>
           <div class="segments" role="group" aria-label="Accuracy metric" hidden>
             <button type="button" aria-pressed="true">Top 1</button>
             <button type="button" aria-pressed="false">Top 5</button>
@@ -228,7 +214,7 @@
 
         <figure class="comparison">
           <p class="eyebrow">VideoMAE V2 · ViT-B</p>
-          <h2>79% fewer pretraining clips.<br /><span>0.4 percentage points apart.</span></h2>
+          <h2>79% fewer clips.<br /><span>Within 0.4 points.</span></h2>
           <div class="charts">
             <div>
               <h3>Pretraining data</h3>
@@ -254,9 +240,7 @@
             </div>
           </div>
           <figcaption class="caption">
-            We compared our ViT-B with the
-            <a href="https://arxiv.org/pdf/2303.16727#page=7">published VideoMAE V2 baseline</a>.
-            The studies used different data and training schedules.
+            Compared with the <a href="https://arxiv.org/pdf/2303.16727#page=7">published ViT-B baseline</a>. Training schedules differed.
           </figcaption>
         </figure>
       </section>

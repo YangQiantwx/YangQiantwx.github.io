@@ -482,14 +482,14 @@ section[id] {
   scroll-margin-top: 0;
   border-top: 1px solid var(--line);
 }
-/* One lead story above a pair of interactive studies. */
+/* The three visual project links share a baseline under the lead study. */
 #research {
   padding-top: 0;
   --column-gap: clamp(24px, 2.7vw, 36px);
 }
 .featured {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   column-gap: var(--column-gap);
 }
 .featured {
@@ -503,7 +503,7 @@ section[id] {
 }
 .featured .project {
   height: 100%;
-  gap: clamp(18px, 2vw, 26px);
+  gap: clamp(15px, 1.6vw, 20px);
 }
 .featured .project-title {
   flex: 1;
@@ -515,17 +515,6 @@ section[id] {
 }
 .robot img {
   object-position: center 15%;
-}
-.projects {
-  margin-top: 38px;
-  padding-top: 28px;
-  border-top: 1px solid var(--line);
-}
-.projects .project {
-  display: grid;
-  grid-template-columns: 148px minmax(0, 1fr);
-  gap: 24px;
-  align-items: center;
 }
 .project:focus-visible {
   outline-offset: 8px;
@@ -578,11 +567,11 @@ section[id] {
   color: var(--quiet);
 }
 .featured h3 {
-  font-size: clamp(25px, 2.2vw, 30px);
+  font-size: clamp(20px, 1.93vw, 26px);
   letter-spacing: -0.03em;
 }
 .featured p {
-  font-size: clamp(17px, 1.32vw, 18px);
+  font-size: clamp(16px, 1.32vw, 17px);
   line-height: 1.54;
   color: var(--body);
   margin: 10px 0 8px;
@@ -699,12 +688,30 @@ section[id] {
   color: var(--accent);
 }
 .spotlight p {
-  max-width: 36ch;
+  max-width: 40ch;
   color: var(--body);
   margin: 16px 0;
   letter-spacing: -0.012em;
   font-size: clamp(16px, 1.45vw, 19px);
 }
+.head-stats {
+  display: flex;
+  gap: 9%;
+  margin: 20px 0;
+  color: var(--body);
+  font-size: clamp(13px, 1.1vw, 15px);
+  letter-spacing: -.015em;
+}
+.head-stats b {
+  display: block;
+  font-size: clamp(27px, 2.65vw, 36px);
+  line-height: 1.17;
+  font-weight: 630;
+  letter-spacing: -.04em;
+  color: var(--ink);
+}
+.head-stats span + span b { color: var(--accent); }
+.featured p strong { color: var(--ink); font-weight: 600; }
 .spotlight .explore {
   color: var(--accent);
 }
@@ -737,6 +744,7 @@ section[id] {
   --dx:0%; --dy:-3%; --angle:0deg; --position: 50% 50%;
 }
 @media (max-width:760px) {
+  .head-stats { margin: 14px 0 6px; gap: 6%; }
   .spotlight .project {
     grid-template-columns: 1fr;
     border-radius: 18px;
@@ -1034,15 +1042,6 @@ summary:focus-visible {
     padding: 11px 18px;
     font-size: 16px;
   }
-  .projects .project {
-    grid-template-columns: 128px minmax(0, 1fr);
-  }
-  .projects p {
-    font-size: 15px;
-  }
-  .projects .art {
-    aspect-ratio: 1.2;
-  }
   .citation,
   .about {
     grid-template-columns: 24% minmax(0, 1fr);
@@ -1114,23 +1113,9 @@ summary:focus-visible {
   .featured .art {
     border-radius: 13px;
   }
+  .featured h3 { font-size: 24px; }
   .featured p {
     margin-bottom: 5px;
-  }
-  .projects {
-    margin-top: 46px;
-  }
-  .projects .project {
-    grid-template-columns: 34% minmax(0, 1fr);
-  }
-  .projects .art {
-    aspect-ratio: 1.6;
-  }
-  .projects h3 {
-    font-size: 20px;
-  }
-  .projects p {
-    font-size: 16px;
   }
   .citation {
     padding-block: 24px;
@@ -1187,24 +1172,6 @@ summary:focus-visible {
   }
   .links {
     gap: 6px 20px;
-  }
-  .projects .project {
-    grid-template-columns: 33% minmax(0, 1fr);
-    gap: 5%;
-  }
-  .projects .art {
-    aspect-ratio: 1.25;
-    border-radius: 11px;
-  }
-  .projects .project-title h3 {
-    font-size: 18px;
-  }
-  .projects .project-title h3 .forward {
-    display: none;
-  }
-  .projects p {
-    font-size: 15px;
-    line-height: 1.45;
   }
   .section-title {
     align-items: baseline;
@@ -1270,9 +1237,6 @@ summary:focus-visible {
   .section-title .text-link {
     gap: 2px;
   }
-  .projects .project {
-    gap: 4%;
-  }
 }
 @media (max-width: 389px) {
   .mast nav a .icon {
@@ -1320,9 +1284,6 @@ summary:focus-visible {
   .paper-groups {
     margin-top: 16px;
     margin-bottom: -12px;
-  }
-  .projects .project-title h3 {
-    font-size: 17px;
   }
   .place .icon {
     display: none;

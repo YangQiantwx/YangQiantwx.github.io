@@ -4,34 +4,37 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <title>VLM Psychophysics — Yang Qian</title>
+    <title>Video Psychophysics — Yang Qian</title>
     <meta
       name="description"
-      content="Watch paired videos from five perception tasks and compare how a vision-language model reads a tilt in simple and natural scenes."
+      content="Explore 25,440 videos across five perception tasks. Compare ten models with four human observers on the same 1,480 clips."
     />
-    <meta property="og:title" content="VLM Psychophysics — Yang Qian" />
+    <meta property="og:title" content="Video Psychophysics — Yang Qian" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://yangqiantwx.github.io/vlm-psychophysics/" />
     <meta
       property="og:description"
-      content="Watch paired videos from five perception tasks and compare how a vision-language model reads a tilt in simple and natural scenes."
+      content="Explore 25,440 videos across five perception tasks. Compare ten models with four human observers on the same 1,480 clips."
     />
-    <meta property="og:image" content="https://yangqiantwx.github.io/vlm-psychophysics/preview.jpg" />
+    <meta property="og:image" content="https://yangqiantwx.github.io/vlm-psychophysics/preview.jpg?v=385bb7c1" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="VLM Psychophysics by Yang Qian. A visual test against a forest scene."
+      content="Video Psychophysics by Yang Qian. A visual test against a forest scene."
     />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://yangqiantwx.github.io/vlm-psychophysics/" />
     <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
     <script src="/theme.js?v=78a17dbf"></script>
-    <link rel="stylesheet" href="/site.css?v=6f72f7c1" />
-    <link rel="stylesheet" href="/studies.css?v=53a43ef0" />
-    <link rel="stylesheet" href="/vlm-psychophysics/vision.css?v=9ddec02d" />
-    <script src="/studies.js?v=fd0ffa13" defer></script>
-    <script src="/vlm-psychophysics/vision.js?v=907640ae" defer></script>
+    <link rel="stylesheet" href="/site.css?v=bf1af7fb" />
+    <link rel="stylesheet" href="/studies.css?v=ac1d153e" />
+    <link rel="stylesheet" href="/vlm-psychophysics/vision.css?v=4db3741a" />
+    <link rel="stylesheet" href="/vlm-psychophysics/benchmark.css?v=61a220bc" />
+    <script src="/vlm-psychophysics/results.js?v=02d7c2a2" defer></script>
+    <script src="/studies.js?v=aef20a06" defer></script>
+    <script src="/vlm-psychophysics/vision.js?v=fe3ee05f" defer></script>
+    <script src="/vlm-psychophysics/benchmark.js?v=be66cdc3" defer></script>
   </head>
   <body id="top" class="study vlm-psychophysics">
     <a class="skip" href="#main">Skip to content</a
@@ -83,172 +86,214 @@
     </header>
 
     <main id="main">
-      <div class="theater">
-        <div class="wrap">
-          <header class="intro">
-            <h1>What does a model see?</h1>
-            <p>I built a benchmark of 25,440 videos to compare how people and AI perceive motion, contrast and tilt.</p>
-          </header>
-          <section class="video-lab" aria-label="Compare video examples" data-player="examples">
-            <div class="segments tasks" role="group" aria-label="Visual task" hidden>
-              <button type="button" aria-pressed="true">
-                <svg aria-hidden="true" viewBox="0 0 28 28">
-                  <path d="M4 11v6m5-11v16m5-19v22M19 6v16m5-11v6" stroke-width="3.5" />
-                </svg>
-                Drift
-              </button>
-              <button type="button" aria-pressed="false">
-                <svg aria-hidden="true" viewBox="0 0 28 28">
-                  <circle cx="14" cy="14" r="5.5" />
-                  <path d="M14 2v2m0 20v2M2 14h2m20 0h2M5.5 5.5 7 7m14 14 1.5 1.5M5.5 22.5 7 21M21 7l1.5-1.5" />
-                </svg>
-                Brightness
-              </button>
-              <button type="button" aria-pressed="false">
-                <svg aria-hidden="true" viewBox="0 0 28 28">
-                  <path d="M7 4v20M22 4l-6 20" stroke-width="3.5" />
-                </svg>
-                Tilt
-              </button>
-              <button type="button" aria-pressed="false">
-                <svg aria-hidden="true" viewBox="0 0 28 28">
-                  <circle cx="18" cy="14" r="7" />
-                  <path d="M2 14h5M5 8h3m-3 12h3" />
-                </svg>
-                Motion
-              </button>
-              <button type="button" aria-pressed="false">
-                <svg aria-hidden="true" viewBox="0 0 28 28">
-                  <path d="M5 11v12h12M11 5h12v12" stroke-width="3.5" />
-                </svg>
-                Match
-              </button>
-            </div>
-            <div class="prompt">
-              <h2 id="question" aria-live="polite">Which way do the stripes move?</h2>
-              <div class="picks" role="group" aria-labelledby="question" hidden>
-                <button type="button">Left</button>
-                <button type="button">Right</button>
-              </div>
-              <button
-                type="button"
-                class="reveal"
-                aria-expanded="false"
-                aria-controls="explanation"
-                hidden
-              >
-                Show answer
-              </button>
-            </div>
-            <div id="explanation">
-              <div role="status">
-                <strong class="verdict"></strong>
-                <span id="solution" hidden>
-                  Left in both scenes. The stripes move inside a circle that stays still.
-                </span>
-              </div>
-              <button class="advance" type="button" hidden>
-                <span>Next task</span>
-                <svg class="icon forward" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M3.5 12H20m-7-7 7 7-7 7" />
-                </svg>
-              </button>
-            </div>
-            <div class="screens">
-              <figure class="scene">
-                <figcaption>
-                  <span>Plain background</span
-                  ><span class="ref" hidden
-                    >Reference
-                    <span class="ref-crop"
-                      ><img
-                        src="/assets/vision/classic-t5-ref.png"
-                        alt="Classic target orientation"
-                        width="768"
-                        height="512" /></span
-                  ></span>
-                </figcaption>
-                <video
-                  muted
-                  playsinline
-                  loop
-                  controls
-                  preload="none"
-                  width="768"
-                  height="512"
-                  data-scene="classic"
-                  poster="/assets/vision/classic-t1.webp?v=da51599e"
-                  src="/assets/vision/classic-t1.mp4?v=9f852fe0"
-                  aria-label="Classic scene, drifting stripes"
-                ></video>
-              </figure>
-              <figure class="scene">
-                <figcaption>
-                  <span>Photograph</span
-                  ><span class="ref" hidden
-                    >Reference
-                    <span class="ref-crop"
-                      ><img
-                        src="/assets/vision/natural-t5-ref.png"
-                        alt="Natural target orientation"
-                        width="768"
-                        height="512" /></span
-                  ></span>
-                </figcaption>
-                <video
-                  muted
-                  playsinline
-                  loop
-                  controls
-                  preload="none"
-                  width="768"
-                  height="512"
-                  data-scene="natural"
-                  poster="/assets/vision/natural-t1.webp?v=9a61e5bb"
-                  src="/assets/vision/natural-t1.mp4?v=ea130c3f"
-                  aria-label="Natural scene, drifting stripes"
-                ></video>
-              </figure>
-            </div>
-            <div class="controller" hidden>
-              <button type="button" class="playback circle" aria-label="Pause animation" hidden>
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path class="play" d="m7.5 5 11 7-11 7Z" />
-                  <path class="pause" d="M8.7 5.8v12.4m6.6-12.4v12.4" />
-                </svg></button
-              ><input
-                type="range"
-                class="seek"
-                min="0"
-                max="179"
-                step="1"
-                value="0"
-                aria-label="Video frame"
-              /><span class="time">0.00 / 3 s</span>
-            </div>
-            <p class="movie-error" role="status"></p>
-            <noscript
-              ><p>
-                The stripes move left in both clips.
-                <a href="https://vision-tasks.pages.dev/library/">Explore the video library</a>
-              </p></noscript
-            >
-          </section>
+      <header class="wrap bench-heading">
+        <div>
+          <h1>Video Psychophysics</h1>
+          <p>25,440 videos · 5 tasks · <a href="#comparison">Human vs. AI ↓</a></p>
         </div>
-      </div>
+        <div class="segments view-mode" role="group" aria-label="Benchmark view" hidden>
+          <button type="button" aria-pressed="true" aria-controls="model-view">Model curves</button>
+          <button type="button" aria-pressed="false" aria-controls="examples">Try it yourself</button>
+        </div>
+      </header>
+      <section class="wrap benchmark" id="curves" aria-label="Five tasks">
+        <div id="curve-tools" hidden>
+          <div class="task-tabs tasks" role="tablist" aria-label="Visual task">
+            <button type="button" role="tab" id="drift" aria-controls="curve-panel" aria-selected="true">
+              <img src="/assets/vision/natural-t1.webp?v=9a61e5bb" width="768" height="512" alt="" />Drift
+            </button>
+            <button type="button" role="tab" id="brightness" aria-controls="curve-panel" aria-selected="false" tabindex="-1">
+              <img src="/assets/vision/natural-t2.webp?v=e6f20c2e" width="768" height="512" alt="" />Brightness
+            </button>
+            <button type="button" role="tab" id="orientation" aria-controls="curve-panel" aria-selected="false" tabindex="-1">
+              <img src="/assets/vision/natural-t3.webp?v=ae654470" width="768" height="512" alt="" />Tilt
+            </button>
+            <button type="button" role="tab" id="motion" aria-controls="curve-panel" aria-selected="false" tabindex="-1">
+              <img src="/assets/vision/natural-t4.webp?v=09bb1d07" width="768" height="512" alt="" />Motion
+            </button>
+            <button type="button" role="tab" id="match" aria-controls="curve-panel" aria-selected="false" tabindex="-1">
+              <img src="/assets/vision/natural-t5.webp?v=633489a8" width="768" height="512" alt="" />Match
+            </button>
+          </div>
+          <div id="curve-panel" role="tabpanel" aria-labelledby="drift">
+            <div id="examples" class="theater" hidden>
+              <section class="video-lab" aria-label="Compare video examples" data-player="examples">
+                <div class="prompt">
+                  <h2 id="question" aria-live="polite">Which way do the stripes move?</h2>
+                  <div class="picks" role="group" aria-labelledby="question" hidden>
+                    <button type="button">Left</button>
+                    <button type="button">Right</button>
+                  </div>
+                  <button
+                    type="button"
+                    class="reveal"
+                    aria-expanded="false"
+                    aria-controls="explanation"
+                    hidden
+                  >
+                    Show answer
+                  </button>
+                </div>
+                <div id="explanation">
+                  <div role="status">
+                    <strong class="verdict"></strong>
+                    <span id="solution" hidden>
+                      Left in both scenes. The stripes move inside a circle that stays still.
+                    </span>
+                  </div>
+                  <button class="advance" type="button" hidden>
+                    <span>Next task</span>
+                    <svg class="icon forward" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M3.5 12H20m-7-7 7 7-7 7" />
+                    </svg>
+                  </button>
+                </div>
+                <div class="screens">
+                  <figure class="scene">
+                    <figcaption>
+                      <span>Plain background</span
+                      ><span class="ref" hidden
+                        >Reference
+                        <span class="ref-crop"
+                          ><img
+                            src="/assets/vision/classic-t5-ref.png"
+                            alt="Classic target orientation"
+                            width="768"
+                            height="512" /></span
+                      ></span>
+                    </figcaption>
+                    <video
+                      muted
+                      playsinline
+                      loop
+                      controls
+                      preload="none"
+                      width="768"
+                      height="512"
+                      data-scene="classic"
+                      poster="/assets/vision/classic-t1.webp?v=da51599e"
+                      src="/assets/vision/classic-t1.mp4?v=9f852fe0"
+                      aria-label="Classic scene, drifting stripes"
+                    ></video>
+                  </figure>
+                  <figure class="scene">
+                    <figcaption>
+                      <span>Photograph</span
+                      ><span class="ref" hidden
+                        >Reference
+                        <span class="ref-crop"
+                          ><img
+                            src="/assets/vision/natural-t5-ref.png"
+                            alt="Natural target orientation"
+                            width="768"
+                            height="512" /></span
+                      ></span>
+                    </figcaption>
+                    <video
+                      muted
+                      playsinline
+                      loop
+                      controls
+                      preload="none"
+                      width="768"
+                      height="512"
+                      data-scene="natural"
+                      poster="/assets/vision/natural-t1.webp?v=9a61e5bb"
+                      src="/assets/vision/natural-t1.mp4?v=ea130c3f"
+                      aria-label="Natural scene, drifting stripes"
+                    ></video>
+                  </figure>
+                </div>
+                <div class="controller" hidden>
+                  <button type="button" class="playback circle" aria-label="Pause animation" hidden>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path class="play" d="m7.5 5 11 7-11 7Z" />
+                      <path class="pause" d="M8.7 5.8v12.4m6.6-12.4v12.4" />
+                    </svg></button
+                  ><input
+                    type="range"
+                    class="seek"
+                    min="0"
+                    max="179"
+                    step="1"
+                    value="0"
+                    aria-label="Video frame"
+                  /><span class="time">0.00 / 3 s</span>
+                </div>
+                <p class="movie-error" role="status"></p>
+                <noscript
+                  ><p>
+                    The stripes move left in both clips.
+                    <a href="https://vision-tasks.pages.dev/library/">Explore the video library</a>
+                  </p></noscript
+                >
+              </section>
+            </div>
+            <div id="model-view">
+              <p class="finding" id="curve-finding" aria-live="polite">Four models hit 75% accuracy at 0.7°&#8288;–&#8288;2° for bars and 16°&#8288;–&#8288;32° for objects in scenes.</p>
+              <div class="series-key" role="group" aria-label="Highlight a model. Press again to show all five."></div>
+              <div class="paired-charts">
+                <figure>
+                  <figcaption>Classic <span></span></figcaption>
+                  <div class="line-chart"></div>
+                </figure>
+                <figure>
+                  <figcaption>Natural <span></span></figcaption>
+                  <div class="line-chart"></div>
+                </figure>
+              </div>
+              <div class="probe">
+                <label for="signal-level">Inspect <output for="signal-level"></output></label>
+                <input id="signal-level" type="range" min="0" max="28" step="1" value="15" aria-describedby="readings" />
+              </div>
+              <div id="readings"></div>
+              <details class="protocols">
+                <summary>How to read the curves</summary>
+                <p id="curve-note"></p>
+                <p>Each of the five open-weight models saw all 25,440 videos. Each point pools clips at one level in one scene. Select a model to highlight it. Move the slider for exact scores.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+        <noscript><a class="text-link" href="https://vision-tasks.pages.dev/experiments/">Explore the published results</a></noscript>
+      </section>
+      <section class="wrap benchmark" id="comparison" aria-labelledby="comparison-title">
+        <h2 id="comparison-title">10 models, 4 people, 1,480 shared clips</h2>
+        <p class="finding">Astra trailed people by <strong>0.8 points</strong> overall and <strong>21.3 points</strong> on stripe direction.</p>
+        <div class="heat-controls" hidden>
+          <div class="segments" role="group" aria-label="Comparison measure">
+            <button type="button" aria-pressed="true">Accuracy</button>
+            <button type="button" aria-pressed="false">Gap vs. humans</button>
+            <button type="button" aria-pressed="false">Counts</button>
+          </div>
+          <span class="scale" aria-hidden="true"></span>
+        </div>
+        <div class="heat-wrap">
+          <table class="heatmap" hidden>
+            <caption class="sr-only"></caption>
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="chart-note" id="table-note">Four observers each judged all 1,480 clips. The human row pools 5,920 judgments.</p>
+        <details class="protocols">
+          <summary>Inputs and scoring</summary>
+          <p>Each clip lasted three seconds at 60 fps. Astra, Opus, Kimi and the Qwen frames run received
+            180 ordered PNGs with reasoning set to Low. Gemini received MP4 with Low reasoning.
+            The other runs used full-frame video with direct answers or reasoning off.
+            The match task also supplied a reference image.</p>
+          <p>All scores use the planned number of trials, including two unanswered trials in the Qwen frames run.
+            F = frames, V = video. The full-set curves use video. <a href="https://github.com/YangQiantwx/vlm-psychophysics/tree/ce6950e92045c86d124435b651e8a0a2ba6c48ff/paper_core">Reproduce the results ↗</a></p>
+        </details>
+      </section>
       <section class="wrap chapter angles" id="tilt" aria-labelledby="tilt-title">
         <div class="lead">
-          <h2 id="tilt-title">How much tilt is enough?</h2>
-          <p class="prose">
-            Each pair appeared for half a second. At 2° of tilt, Qwen picked the vertical bar
-            in <strong>all 96 clips</strong>. With objects in photos, it picked the upright one
-            in <strong>57 of 96</strong>.
-          </p>
+          <h2 id="tilt-title">Can you spot a 2° tilt?</h2>
         </div>
         <div class="lab-split">
           <div class="tilt-demo" hidden>
             <h3>Which line is vertical?</h3>
-            <p class="caption">Take your time. Pick a line, then try a new angle on the slider or chart.</p>
+            <p class="caption">Pick a line, then change the angle.</p>
             <div class="line-pair choices">
               <button class="line" type="button" aria-label="Left line"><span></span></button
               ><button class="line" type="button" aria-label="Right line"><span></span></button>
@@ -274,29 +319,17 @@
             </div>
             <div id="plot"></div>
             <figcaption class="caption">
-              Across 29 angles, Qwen scored at least 75% at every tilt from <strong>0.8°</strong>
-              onward for bars and from <strong>16°</strong> for objects in photos.
+              75% threshold · <strong>0.8°</strong> for bars · <strong>16°</strong> for objects in scenes
             </figcaption>
           </figure>
         </div>
       </section>
       <section class="wrap split resources">
-        <h2>Visual psychophysics</h2>
+        <h2>Open resources</h2>
         <div class="prose">
-          <p>
-            I varied cues like stripe contrast and tilt to find the smallest differences a model
-            could reliably detect.
-          </p>
-          <p>
-            We tested five vision-language models on the full set of 25,440 videos. Four of us also
-            judged the same
-            <a href="https://github.com/YangQiantwx/vlm-psychophysics#reproduce-the-paper"
-              >1,480-clip subset</a
-            >.
-          </p>
           <div class="links">
-            <a class="button" href="https://vision-tasks.pages.dev/experiments/?task=T3#curves-t3"
-              >Results
+            <a class="button" href="https://vision-tasks.pages.dev/experiments/"
+              >Full results
               <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg></a
             ><a class="text-link" href="https://vision-tasks.pages.dev/library/"
               >Video library

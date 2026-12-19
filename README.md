@@ -1,14 +1,18 @@
 # Yang Qian
 
-I study how people and AI interpret motion, from recognizing actions in video to reading a robot’s gestures.
+I train video models, measure how they see motion and study how people read robot gestures.
 
 [Portfolio](https://yangqiantwx.github.io/) · [Publications](https://yangqiantwx.github.io/#papers) · [CV](https://yangqiantwx.github.io/resume.html)
 
 <p>
-  <a href="https://yangqiantwx.github.io/hashtag2action/"><img src="docs/hashtag2action/preview.jpg" alt="Hashtag2Action" width="32%"></a>
-  <a href="https://yangqiantwx.github.io/vlm-psychophysics/"><img src="docs/vlm-psychophysics/preview.jpg" alt="Try the perception tests" width="32%"></a>
-  <a href="https://robot-cues.pages.dev/"><img src="docs/robot-cues/preview.jpg" alt="Explore the seven iPad tasks" width="32%"></a>
+  <a href="https://yangqiantwx.github.io/hashtag2action/"><img src="docs/hashtag2action/preview.jpg" alt="Hashtag2Action" width="24%"></a>
+  <a href="https://yangqiantwx.github.io/vlm-psychophysics/"><img src="docs/vlm-psychophysics/preview.jpg" alt="Video Psychophysics" width="24%"></a>
+  <a href="https://robot-cues.pages.dev/"><img src="docs/robot-cues/preview.jpg" alt="Explore the seven iPad tasks" width="24%"></a>
+  <a href="https://yangqiantwx.github.io/bin-picking/"><img src="docs/bin-picking/preview.jpg" alt="OpenCV Bin Picking" width="24%"></a>
 </p>
+
+<details>
+<summary>How the site works</summary>
 
 GitHub Pages serves `docs/` on `main`. All pages are static. The examples run locally in the browser, and answers stay on the device. The only saved preference is the light or dark appearance.
 
@@ -22,14 +26,16 @@ python -c 'import uvicorn; from starlette.staticfiles import StaticFiles; uvicor
 
 Open [localhost:8080](http://127.0.0.1:8080/). Serving the site at the web root keeps project URLs and legacy links working. No build step is required for deployment.
 
-- Edit the home page in `docs/index.html` and each research page in its own directory. `site.css` holds the shared typography and home layout. `studies.css` and `studies.js` cover shared components. Hashtag2Action uses its own `action.css` and `action.js`. The perception tests use `vision.css` and `vision.js` alongside the shared player.
+- Edit the home page in `docs/index.html` and each research page in its own directory. `site.css` holds the shared typography and home layout. `studies.css` and `studies.js` cover shared components. Hashtag2Action uses its own `action.css` and `action.js`. The perception tests use `vision.css` and `vision.js` alongside the shared player. Edit the curves and comparison table in `benchmark.js` and `benchmark.css`.
 - For versioned styles, scripts, media and the downloadable CV, update the corresponding HTML `?v=` value after a change. Use the first eight hexadecimal digits of the file’s SHA-256 so a returning browser loads the matching asset.
 - The interactive pages pause motion off screen and respect reduced motion. The older hashes `#vision`, `#robot`, `#action` and `#cvpr2025` lead to their standalone pages.
 - Keep publications in the same order on the home page and in `docs/resume.html`. On macOS, run `python scripts/cv.py` with Beautiful Soup 4, ReportLab and Avenir Next. The script checks that publication titles and links agree before writing the two-page CV.
 
 ## Research examples
 
-**[VLM Psychophysics](https://yangqiantwx.github.io/vlm-psychophysics/)** uses the [published preview clips](https://vision-tasks.pages.dev/experiments/study-media/samples.json) for five tasks in two scenes. They run for three seconds at 60 fps. The match task shows the central part of each reference at higher magnification. The orientation exercise is an untimed illustration. The chart uses the [published trial counts](https://vision-tasks.pages.dev/experiments/x-results-cells.csv) for Qwen3.8 Flash Next. For each T3 tilt and domain, sum correct answers and sample sizes across groups before dividing. The threshold is the smallest sampled tilt with at least 75% accuracy there and at every larger tilt.
+**[Video Psychophysics](https://yangqiantwx.github.io/vlm-psychophysics/)** pairs [preview clips](https://vision-tasks.pages.dev/experiments/study-media/samples.json) with accuracy curves for five open-weight models on 25,440 videos. The 700 points pool correct answers and trial counts within each model, task, scene and signal level. The 75% threshold is the first level with at least 75% accuracy there and at every higher level. Match uses magnified reference crops. The tilt exercise is untimed.
+
+The [comparison table](https://yangqiantwx.github.io/vlm-psychophysics/#comparison) uses 1,480 shared clips and four observers. Ten models produce eleven rows because Qwen was tested with both frames and video. See the [evaluation code and counts](https://github.com/YangQiantwx/vlm-psychophysics/tree/ce6950e92045c86d124435b651e8a0a2ba6c48ff/paper_core). The site ships aggregate counts in [results.js](docs/vlm-psychophysics/results.js). To verify them against the original paper exports, run `python scripts/benchmark.py /path/to/paper --check`. Omit `--check` to regenerate the file.
 
 **[Robot Cues](https://yangqiantwx.github.io/robot-cues/)** uses [published results](https://robot-cues.pages.dev/outcomes.csv) and cue poses from [the study](https://robot-cues.pages.dev/). The bars show eligible trials pooled within each condition. Choose **High cue** or **Low cue** to hold that pose in the K1 animation and start the hand task with the matching cue. Play resumes the loop without changing the practice task. The illustrations use the [Booster K1 mesh](https://robot-cues.pages.dev/assets/booster-k1.glb), derived from [Booster Robotics assets](https://github.com/BoosterRobotics/booster_assets) under the [BSD 3-Clause License](docs/assets/booster-license.txt).
 
@@ -41,7 +47,7 @@ Open [localhost:8080](http://127.0.0.1:8080/). Serving the site at the web root 
 
 On macOS, run `swift scripts/previews.swift` from the repository root to render the four 1200 × 630 sharing cards. Pass the optional path to a local Robot Cues checkout to also render its iPad preview from the public task artwork. Update the image version in that project if it changes.
 
-The VLM cover pairs two views of Greg Zaal’s [Misty Pines](https://polyhaven.com/a/misty_pines) (CC0), a [background in the benchmark](https://vision-tasks.pages.dev/attributions.html). CSS turns the center crop into alignment on hover or keyboard focus when motion is enabled. This is an illustration. The task player uses the original published clips. The Hashtag2Action cover reuses the published figure stills.
+The Video Psychophysics cover pairs two views of Greg Zaal’s [Misty Pines](https://polyhaven.com/a/misty_pines) (CC0), a [background in the benchmark](https://vision-tasks.pages.dev/attributions.html). CSS turns the center crop into alignment on hover or keyboard focus when motion is enabled. This is an illustration. The task player uses the original published clips. The Hashtag2Action cover reuses the published figure stills.
 
 The K1 portrait and the tray of brackets are separate camera setups in the animation scripts. To recreate them with Blender and the WebP command-line tools, place the linked K1 mesh in the working directory and run
 
@@ -64,5 +70,7 @@ blender -b --factory-startup --python-exit-code 1 -P scripts/bracket.py -- rende
 ```
 
 Use `--draft` after the output folder to sample a few poses. The full renders are RGBA PNGs. Composite the K1 over `#e2edff` and the bracket over `#092830` before encoding H.264 MP4 with BT.709, 4:2:0 chroma, fast start and no audio. The bracket uses a 10-frame keyframe interval for responsive dragging.
+
+</details>
 
 The original TechFolios template license is preserved in [LICENSE.md](LICENSE.md). Research figures, models and publications retain their respective rights and credits.

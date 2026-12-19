@@ -1520,3 +1520,55 @@ td:last-child {
     font-size: 15px;
   }
 }
+
+/* The illustrated controls double as a preview of the available views. */
+.cue-intro { margin-bottom: clamp(24px, 3vw, 42px); }
+.cue-intro .prose { margin-top: 12px; max-width: 76ch; }
+.cue-result {
+  display: flex;
+  width: fit-content;
+  gap: 40px;
+  margin: 23px 0 0;
+  font-size: 15px;
+  color: var(--body);
+  letter-spacing: -.015em;
+}
+.cue-result b {
+  display: block;
+  font-size: clamp(30px, 3vw, 42px);
+  line-height: 1.05;
+  color: #1254bb;
+  font-weight: 640;
+  letter-spacing: -.04em;
+}
+.cue-result span + span b { color: #006e62; }
+.cue-result:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.robot-cues .measure .meter i { background: var(--blue); }
+.robot-cues .measure-row + .measure-row .meter i { background: #038477; }
+.rule-results { border-block: 1px solid var(--line); margin-top: 24px; }
+.rule-results summary { color: var(--blue); padding-block: 15px; font-weight: 540; }
+.rule-results table { margin-block: 12px 24px; }
+.rule-results :is(td, th) { font-size: clamp(15px, 1.5vw, 18px); padding: 12px 2px; width: 32%; }
+.rule-results td { color: var(--blue); font-weight: 610; }
+.rule-results td:last-child { color: var(--green); }
+.rule-results small { display: block; font-size: 14px; color: var(--quiet); font-weight: 440; }
+.challenge { color: var(--quiet); font-weight: 600; }
+.challenge:hover { text-decoration: underline; }
+.camera-tools .segments { background: transparent; gap: 12px; padding: 0; }
+.camera-tools .segments button {
+  width: clamp(110px, 14vw, 162px);
+  padding: 0 0 10px;
+  font-size: 16px;
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+  box-shadow: none;
+}
+.camera-tools .segments img { border-radius: 9px; width: 100%; height: auto; margin-bottom: 10px; }
+.camera-tools .segments button[aria-pressed="true"] { color: var(--blue); border-color: currentColor; }
+.camera-tools .segments button[aria-pressed="false"]:not(:hover) img { opacity: .72; }
+@media (max-width: 610px) {
+  .camera-tools .segments { display: flex; width: 100%; gap: 8px; }
+  .camera-tools .segments button { flex: 1; min-width: 0; font-size: 14px; }
+  .camera-tools { gap: 3px; margin-bottom: 5px; }
+  .camera-tools .zoom { margin-left: auto; }
+}
