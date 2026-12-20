@@ -134,6 +134,21 @@
     flex-direction: column-reverse;
   }
 }
+@media screen {
+  .cv h1 {
+    margin-block: clamp(52px, 8svh, 96px) 20px;
+    font-size: clamp(46px, 5.4vw, 64px);
+  }
+  .cv .contact { margin-top: 20px; }
+  .cv section {
+    margin-top: clamp(48px, 5.4vw, 68px);
+    padding-top: clamp(40px, 4.6vw, 60px);
+  }
+  .cv h2 { margin-bottom: 36px; }
+  .cv article { row-gap: 10px; }
+  .cv article + article,
+  .cv #publications article + article { margin-top: 40px; }
+}
 @page {
   size: letter;
   margin: 0.55in;

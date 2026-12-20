@@ -24,8 +24,8 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://yangqiantwx.github.io/" />
     <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
-    <script src="/theme.js?v=78a17dbf"></script>
-    <link rel="stylesheet" href="/site.css?v=5ae108ff" />
+    <script src="/theme.js?v=a61e371b"></script>
+    <link rel="stylesheet" href="/site.css?v=9cc3fd70" />
 
     <script src="/stride.js?v=9a98ffad" type="module"></script>
     <script src="/site.js?v=cd11b9f7" defer></script>
@@ -80,9 +80,11 @@
         </svg>
       </a>
       <nav aria-label="Main">
-        <a href="#research">Research</a>
-        <a href="#papers">Papers</a>
-        <a href="#about">About</a>
+        <div id="section-links">
+          <a href="#research">Research</a>
+          <a href="#papers">Papers</a>
+          <a href="#about">About</a>
+        </div>
         <a href="/resume.html" aria-label="CV (curriculum vitae)"
           >CV <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg
         ></a>
@@ -91,6 +93,9 @@
             <use href="#moon" class="day" />
             <use href="#sun" class="night" />
           </svg>
+        </button>
+        <button class="menu-toggle circle" type="button" aria-label="Navigation menu" popovertarget="section-links">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18" /></svg>
         </button>
       </nav>
     </header>
@@ -101,7 +106,7 @@
           <h1 id="name">Yang Qian</h1>
           <p class="affiliation">PhD student <span>·</span> University of Hawaiʻi at Mānoa</p>
           <p class="focus">
-            I train video models, test how they see motion and study how people read robot gestures.
+            I train and test video models and study how people read robot gestures.
           </p>
           <div class="connect">
             <a href="mailto:qianyang@hawaii.edu"
@@ -151,21 +156,18 @@
       </section>
 
       <section id="research" class="home-panel" aria-labelledby="work-title">
-        <h2 id="work-title">Selected research</h2>
+        <h2 id="work-title">
+          <a href="#research">Selected research
+            <svg class="icon" aria-hidden="true"><use href="#forward" /></svg>
+          </a>
+        </h2>
 
         <article class="spotlight">
           <a class="project" href="/hashtag2action/">
             <div class="project-title">
               <span class="venue-line">ICCV 2025 Workshop · Oral presentation</span>
-              <h3>Hashtag<span>2</span>Action</h3>
-              <p>I pretrained VideoMAE V2 on TikTok clips.</p>
-              <div class="head-stats">
-                <span><b>283,582</b>pretraining clips</span>
-                <span><b>85.5%</b>Kinetics-400 top-1</span>
-              </div>
-              <span class="explore">See the results
-                <svg class="icon forward" aria-hidden="true"><use href="#forward" /></svg>
-              </span>
+              <h3>Hashtag<span>2</span>Action <svg class="icon forward" aria-hidden="true"><use href="#forward" /></svg></h3>
+              <p>I pretrained VideoMAE V2 on <strong>283,582</strong> TikTok clips. It reached <strong>85.5% top-1</strong> on Kinetics-400.</p>
             </div>
             <div class="reels" aria-hidden="true">
               <i class="dance"></i><i class="run"></i><i class="piano"></i>
@@ -179,12 +181,8 @@
                 <span class="aperture"></span>
               </div>
               <div class="project-title">
-                <h3>Video Psychophysics</h3>
+                <h3>Video Psychophysics <svg class="icon forward" aria-hidden="true"><use href="#forward" /></svg></h3>
                 <p><strong>25,440 videos.</strong> Humans and ten models on 1,480 shared clips.</p>
-                <span class="explore"
-                  >Compare the curves
-                  <svg class="icon forward" aria-hidden="true"><use href="#forward" /></svg
-                ></span>
               </div>
             </a>
           </article>
@@ -195,12 +193,8 @@
                   loading="lazy" fetchpriority="low" decoding="async" />
               </div>
               <div class="project-title">
-                <h3>Robot Cues</h3>
+                <h3>Robot Cues <svg class="icon forward" aria-hidden="true"><use href="#forward" /></svg></h3>
                 <p><strong>31 older adults.</strong> Direction accuracy was 10.5 points higher with K1.</p>
-                <span class="explore"
-                  >Try the seven tasks
-                  <svg class="icon forward" aria-hidden="true"><use href="#forward" /></svg
-                ></span>
               </div>
             </a>
           </article>
@@ -218,11 +212,8 @@
                 />
               </div>
               <div class="project-title">
-                <h3>OpenCV Bin Picking</h3>
+                <h3>OpenCV Bin Picking <svg class="icon forward" aria-hidden="true"><use href="#forward" /></svg></h3>
                 <p><strong>450+ teams.</strong> I built the 6D pose baseline for the OpenCV challenge.</p>
-                <span class="explore">Switch cameras
-                  <svg class="icon forward" aria-hidden="true"><use href="#forward" /></svg>
-                </span>
               </div>
             </a>
           </article>

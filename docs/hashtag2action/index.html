@@ -26,10 +26,10 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://yangqiantwx.github.io/hashtag2action/" />
     <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
-    <script src="/theme.js?v=78a17dbf"></script>
-    <link rel="stylesheet" href="/site.css?v=5ae108ff" />
-    <link rel="stylesheet" href="/studies.css?v=ac1d153e" />
-    <link rel="stylesheet" href="action.css?v=e891c7e1" />
+    <script src="/theme.js?v=a61e371b"></script>
+    <link rel="stylesheet" href="/site.css?v=9cc3fd70" />
+    <link rel="stylesheet" href="/studies.css?v=c3eaa5a4" />
+    <link rel="stylesheet" href="action.css?v=90776393" />
     <link rel="preload" as="image" href="/assets/sequences.webp?v=404db74a" />
     <script src="action.js?v=ef525663" defer></script>
   </head>
@@ -70,9 +70,11 @@
         </svg>
       </a>
       <nav aria-label="Main">
-        <a href="/#research">Research</a>
-        <a href="/#papers">Papers</a>
-        <a href="/#about">About</a>
+        <div id="section-links">
+          <a href="/#research">Research</a>
+          <a href="/#papers">Papers</a>
+          <a href="/#about">About</a>
+        </div>
         <a href="/resume.html" aria-label="CV (curriculum vitae)"
           >CV <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg
         ></a>
@@ -81,6 +83,9 @@
             <use href="#moon" class="day" />
             <use href="#sun" class="night" />
           </svg>
+        </button>
+        <button class="menu-toggle circle" type="button" aria-label="Navigation menu" popovertarget="section-links">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18" /></svg>
         </button>
       </nav>
     </header>
