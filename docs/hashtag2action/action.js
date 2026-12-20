@@ -7,12 +7,6 @@
   const timeline = transport.querySelector("input");
   const ticks = transport.querySelectorAll("i");
   const announcement = document.querySelector(".reel [role=status]");
-  const demo = document.querySelector(".mask-demo");
-  const picker = demo.querySelector("select");
-  const samples = demo.querySelectorAll(".still");
-  const amount = demo.querySelector("input");
-  const caption = demo.querySelector("figcaption");
-  const instructions = caption.textContent;
   const descriptions = {
     running: "A runner approaches the camera on a tree-lined path.",
     piano: "A pianist moves both hands across the keyboard.",
@@ -68,61 +62,110 @@
     });
     const current = actions[active];
     const action = current.dataset.action;
-    picker.value = demo.dataset.action = action;
     announcement.textContent = current.textContent + ". " + descriptions[action];
     showFrame(action === "piano" || action === "running" ? 3 : action === "handdance" ? 2 : 1);
     syncPlayback();
-    updateMask();
     if (moveFocus) current.focus({ preventScroll: true });
   }
 
-  // The same illustrative pattern covers all six frames, keeping motion visible.
-  // Each fifth percentile uses a separate path, so the slider changes only opacity.
-  const svgNS = "http://www.w3.org/2000/svg";
-  const grid = document.createElementNS(svgNS, "svg");
-  grid.setAttribute("viewBox", "0 0 100 100");
-  grid.setAttribute("preserveAspectRatio", "none");
-  grid.setAttribute("aria-hidden", "true");
-  const order = Array.from({ length: 100 }, (_, i) => i);
-  for (let i = order.length - 1; i > 0; --i) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [order[i], order[j]] = [order[j], order[i]];
+  // One 30 fps #running post, with exclusive cut boundaries from PySceneDetect.
+  // The six Figure 5 stills are located within this shot, not the detector's 10 samples.
+  const extraction = document.querySelector(".extraction");
+  const strip = extraction.querySelector(".run-strip");
+  const toggle = extraction.querySelector(".clip-play");
+  const cuts = extraction.querySelector(".cuts");
+  const edges = [0, 115, 209, 315, 440, 537, 739, 874, 947, 1085, 1178, 1285, 1375, 1474, 1561, 1644];
+  const lengths = edges.slice(1).map((end, i) => end - edges[i]);
+  const longest = lengths.indexOf(Math.max(...lengths));
+  const fps = 30;
+  const scale = (frame) => 1000 * frame / edges.at(-1);
+  const left = scale(edges[longest]), right = scale(edges[longest + 1]);
+  const start = `M${left} 0 C${left} 49 1 27 1 90`;
+  const end = `C999 27 ${right} 49 ${right} 0`;
+  extraction.querySelector(".zoom-fill").setAttribute("d", start + "H999 " + end + "Z");
+  extraction.querySelector(".zoom-lines").setAttribute("d", start + "M999 90 " + end);
+  extraction.style.setProperty("--duration", lengths[longest] / fps + "s");
+  for (const [i, frames] of lengths.entries()) {
+    const shot = document.createElement("i");
+    shot.style.flexGrow = frames;
+    shot.style.setProperty("--delay", i * 34 + "ms");
+    shot.title = "Shot " + (i + 1) + " · " + (frames / fps).toFixed(2) + " s";
+    if (i === longest) shot.className = "retained";
+    cuts.append(shot);
   }
-  for (let i = 0; i < 90; i += 5) {
-    const path = document.createElementNS(svgNS, "path");
-    const cells = order.slice(i, i + 5).map((k) => {
-      const x = (k % 10) * 10;
-      const y = Math.floor(k / 10) * 10;
-      return "M" + x + " " + y + "h10v10h-10Z";
-    });
-    path.setAttribute("d", cells.join(""));
-    grid.append(path);
+  for (const cell of strip.children) {
+    cell.style.setProperty("--offset", (Number(cell.dataset.frame) - edges[longest]) / fps + "s");
   }
+  cuts.hidden = false;
 
-  function updateMask() {
-    const percent = amount.valueAsNumber;
-    demo.querySelector("output").value = percent + "%";
-    caption.textContent = percent ? instructions : "All six original frames are visible. Drag the slider to hide patches.";
-    amount.setAttribute("aria-valuetext", percent + "% hidden");
-    samples.forEach((sample, i) => {
-      sample.disabled = percent === 0;
-      sample.setAttribute("aria-label", (percent ? "Reveal original frame " : "Original frame ") + (i + 1));
-      sample.setAttribute("aria-pressed", "false");
-      sample.querySelectorAll("path").forEach((path, j) => {
-        path.setAttribute("opacity", j * 5 < percent ? "1" : "0");
-      });
-    });
+  let inView = false;
+  let pending = true;
+  let paused = false;
+  function syncExtraction() {
+    const running = extraction.classList.contains("animating");
+    const label = running ? (paused ? "Play" : "Pause") : "Replay";
+    toggle.querySelector("span").textContent = label;
+    toggle.setAttribute("aria-label", label + " clip extraction");
+    toggle.dataset.state = label.toLowerCase();
+    extraction.classList.toggle("paused", paused || !inView || document.hidden);
   }
-
-  samples.forEach((sample) => {
-    sample.append(grid.cloneNode(true));
-    sample.addEventListener("click", () => {
-      sample.setAttribute("aria-pressed", String(sample.getAttribute("aria-pressed") !== "true"));
-    });
+  function startExtraction() {
+    pending = false;
+    paused = false;
+    extraction.classList.add("animating");
+    syncExtraction();
+  }
+  function completeExtraction() {
+    extraction.classList.remove("animating");
+    syncExtraction();
+  }
+  toggle.addEventListener("click", () => {
+    if (!extraction.classList.contains("animating")) return startExtraction();
+    paused = !paused;
+    syncExtraction();
   });
-  amount.addEventListener("input", updateMask);
-  picker.addEventListener("change", () => choose(picker.selectedIndex));
-  demo.querySelector(".mask-bar").hidden = caption.hidden = false;
+  extraction.addEventListener("animationend", (event) => {
+    if (event.animationName === "shotClock") completeExtraction();
+  });
+  document.addEventListener("visibilitychange", syncExtraction);
+  motion.addEventListener("change", () => {
+    if (motion.matches) completeExtraction();
+  });
+
+  // Reuse the gallery sheet. Start the clock only once the pictures are ready.
+  let ready = false;
+  function enterExtraction() {
+    if (pending && ready && inView && !motion.matches) startExtraction();
+    else syncExtraction();
+  }
+  function loadStrip() {
+    extraction.classList.add("loaded");
+    const sheet = new Image();
+    sheet.src = "/hashtag2action/scenes.webp?v=2bbe795b";
+    sheet.decode().then(() => {
+      ready = true;
+      toggle.hidden = false;
+      enterExtraction();
+    }).catch(() => {
+      strip.hidden = true;
+      extraction.querySelector("figcaption span").firstChild.textContent = "View six examples in ";
+    });
+  }
+  if ("IntersectionObserver" in window) {
+    const preload = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      preload.disconnect();
+      loadStrip();
+    }, { rootMargin: "260px 0px" });
+    preload.observe(extraction);
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting && entry.intersectionRatio >= 0.3;
+      enterExtraction();
+    }, { threshold: 0.3 }).observe(extraction);
+  } else {
+    inView = true;
+    loadStrip();
+  }
 
   // A horizontal swipe changes the example. A vertical gesture still scrolls the page.
   let swipe;
@@ -143,7 +186,6 @@
     choose(active - Math.sign(dx));
   });
   actions.forEach((button, i) => {
-    picker.add(new Option(button.textContent, button.dataset.action));
     button.hidden = button.disabled = false;
     button.addEventListener("click", (event) => {
       if (swiped && event.detail) return;

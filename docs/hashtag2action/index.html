@@ -29,9 +29,9 @@
     <script src="/theme.js?v=a61e371b"></script>
     <link rel="stylesheet" href="/site.css?v=a517633d" />
     <link rel="stylesheet" href="/studies.css?v=c3eaa5a4" />
-    <link rel="stylesheet" href="action.css?v=90776393" />
+    <link rel="stylesheet" href="action.css?v=33261bdd" />
     <link rel="preload" as="image" href="/assets/sequences.webp?v=404db74a" />
-    <script src="action.js?v=ef525663" defer></script>
+    <script src="action.js?v=5e9f7608" defer></script>
   </head>
   <body id="top" class="study hashtag2action">
     <a class="skip" href="#main">Skip to content</a
@@ -96,7 +96,7 @@
         <h1>Hashtag<span>2</span>Action</h1>
         <p class="question">283,582 TikTok clips. <strong>85.5% top-1</strong> on Kinetics-400.</p>
         <div class="links">
-          <a class="button" href="#results">See results
+          <a class="button" href="#pretraining">Our method
             <svg class="icon small" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 4v16m-7-7 7 7 7-7" />
             </svg>
@@ -150,34 +150,46 @@
         <div class="wrap chapter">
           <div class="split">
             <div>
-              <p class="eyebrow">Self-supervised learning</p>
+              <p class="eyebrow">Clip extraction</p>
               <h2>386 hashtags.<br /><span>283,582 clips.</span></h2>
             </div>
             <div class="prose">
-              <p>I pretrained two VideoMAE V2 models from scratch. They learned actions by reconstructing hidden pixels without manual action labels.</p>
+              <p>We split each post at camera cuts and kept the longest shot. We checked 10 frames for people and masked detected faces.</p>
             </div>
           </div>
-          <figure class="mask-demo" data-action="handdance">
-            <div class="mask-bar" hidden>
-              <label class="selector">
-                <select aria-label="Action for the masking example"></select>
-                <svg class="icon" aria-hidden="true"><use href="#chevron" /></svg>
-              </label>
-              <label class="mask-control">
-                <span>Hide patches</span>
-                <input type="range" min="0" max="90" step="5" value="50" />
-                <output>50%</output>
-              </label>
+
+          <figure class="extraction" aria-label="How we extracted the running clip">
+            <div class="clip-head">
+              <p><strong>#running</strong> <span>54.8 s post · 15 shots</span></p>
+              <button class="clip-play" type="button" hidden>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 5v14l12-7Z" />
+                  <path d="M8 5v14M16 5v14" />
+                  <path d="M5 9a8 8 0 1 1 0 6M5 3v6h6" />
+                </svg>
+                <span>Replay</span>
+              </button>
             </div>
-            <div class="samples" role="group" aria-label="Six sampled frames">
-              <button type="button" class="still" style="--x: 0%" disabled aria-label="Frame 1"></button>
-              <button type="button" class="still" style="--x: 20%" disabled aria-label="Frame 2"></button>
-              <button type="button" class="still" style="--x: 40%" disabled aria-label="Frame 3"></button>
-              <button type="button" class="still" style="--x: 60%" disabled aria-label="Frame 4"></button>
-              <button type="button" class="still" style="--x: 80%" disabled aria-label="Frame 5"></button>
-              <button type="button" class="still" style="--x: 100%" disabled aria-label="Frame 6"></button>
+            <div class="cuts" role="img" aria-label="Shot 6 is the longest of 15 shots. It begins at 17.90 seconds and lasts 6.73 seconds." hidden></div>
+            <div class="zoom-shot">
+              <svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 90">
+                <path class="zoom-fill" />
+                <path class="zoom-lines" />
+              </svg>
+              <strong>Longest shot · 6.73 s</strong>
             </div>
-            <figcaption hidden>Tap a frame to reveal the hidden pixels. Illustrative mask.</figcaption>
+            <div class="run-strip" data-action="running" role="img" aria-label="Six published frames from shot 6, in order. A runner approaches along a tree-lined path.">
+              <div data-frame="537"><div class="still" style="--x: 0%"></div><span>17.90 s</span></div>
+              <div data-frame="575"><div class="still" style="--x: 20%"></div><span>19.17 s</span></div>
+              <div data-frame="615"><div class="still" style="--x: 40%"></div><span>20.50 s</span></div>
+              <div data-frame="655"><div class="still" style="--x: 60%"></div><span>21.83 s</span></div>
+              <div data-frame="695"><div class="still" style="--x: 80%"></div><span>23.17 s</span></div>
+              <div data-frame="736"><div class="still" style="--x: 100%"></div><span>24.53 s</span></div>
+            </div>
+            <figcaption>
+              <span>Six frames from <a href="https://openaccess.thecvf.com/content/ICCV2025W/SVU/papers/Qian_Hashtag2Action_Data_Engineering_and_Self-Supervised_Pre-Training_for_Action_Recognition_in_ICCVW_2025_paper.pdf#page=8">Figure 5</a></span>
+              <a href="https://openaccess.thecvf.com/content/ICCV2025W/SVU/papers/Qian_Hashtag2Action_Data_Engineering_and_Self-Supervised_Pre-Training_for_Action_Recognition_in_ICCVW_2025_paper.pdf#page=7">Method in Figure 4 <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg></a>
+            </figcaption>
           </figure>
         </div>
       </section>
@@ -185,7 +197,7 @@
       <section class="wrap chapter" id="results">
         <h2>One dataset, two benchmarks</h2>
         <div class="scores-head">
-          <h3>After fine-tuning</h3>
+          <h3>After fine-tuning VideoMAE V2</h3>
           <div class="segments" role="group" aria-label="Accuracy metric" hidden>
             <button type="button" aria-pressed="true">Top 1</button>
             <button type="button" aria-pressed="false">Top 5</button>
@@ -282,6 +294,9 @@
               >PDF <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg></a
             ><a class="text-link" href="https://huggingface.co/DrQY/VideoMAEv2_TikTok"
               >Models <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg
+            ></a
+            ><a class="text-link" href="https://github.com/YangQiantwx/Tiktok_VideoMAE"
+              >Training code <svg class="icon small" aria-hidden="true"><use href="#arrow" /></svg
             ></a>
           </div>
         </div>

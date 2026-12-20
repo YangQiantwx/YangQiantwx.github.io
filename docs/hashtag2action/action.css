@@ -266,33 +266,24 @@
   color: var(--body);
 }
 .reel figcaption,
-.mask-demo figcaption {
+.extraction figcaption {
   margin-top: 16px;
   color: var(--quiet);
   font-size: 14px;
   line-height: 1.45;
   text-wrap: pretty;
 }
-.reel figcaption a {
+figcaption a {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.reel figcaption a:hover {
-  color: var(--blue);
-}
+figcaption a:hover { color: var(--blue); }
 
-.lab {
-  background: var(--panel);
-}
-.lab h2 span {
-  white-space: nowrap;
-}
-.mask-demo,
-.scores-head {
-  margin-top: clamp(32px, 4vw, 56px);
-}
-.mask-bar,
-.mask-control,
+.lab { background: var(--panel); }
+.lab h2 span { white-space: nowrap; }
+.extraction, .scores-head { margin-top: clamp(32px, 4vw, 56px); }
+.clip-head,
+.extraction figcaption,
 .scores-head,
 .stat p {
   display: flex;
@@ -300,74 +291,112 @@
   justify-content: space-between;
   gap: 16px;
 }
-.mask-bar {
-  margin-bottom: 16px;
+.extraction {
+  --cue: 1.3s;
+  --idle: color-mix(in srgb, var(--quiet) 20%, var(--panel));
+  font-variant-numeric: tabular-nums;
 }
-.selector {
-  position: relative;
-}
-.selector select {
-  appearance: none;
-  -webkit-appearance: none;
-  font: inherit;
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: -0.014em;
-  cursor: pointer;
-  background: var(--page);
-  border: 1px solid var(--line);
-  color: var(--ink);
-  padding: 9px 36px 9px 16px;
+.clip-head { min-height: 44px; margin-bottom: 14px; }
+.clip-head p { display: flex; align-items: baseline; gap: 16px; }
+.clip-head strong { color: var(--ink); font-size: 22px; letter-spacing: -.025em; }
+.clip-head p span { font-size: 16px; color: var(--quiet); }
+.clip-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 108px;
   min-height: 44px;
   border-radius: 24px;
+  background: var(--page);
+  color: var(--highlight);
+  font-size: 15px;
+  font-weight: 550;
 }
-.selector select:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
+.clip-play:hover { background: var(--accent); color: white; }
+.clip-play path { display: none; }
+.clip-play[data-state="play"] path:first-child { display: block; fill: currentColor; }
+.clip-play[data-state="pause"] path:nth-child(2) { display: block; stroke-width: 4; }
+.clip-play[data-state="replay"] path:last-child { display: block; }
+.cuts { display: flex; }
+.cuts i {
+  flex-basis: 0;
+  position: relative;
+  height: clamp(18px, 2.2vw, 26px);
+  background: var(--idle);
+  clip-path: inset(0 2px round 4px);
+  overflow: hidden;
 }
-.selector .icon {
-  position: absolute;
-  width: 17px;
-  right: 13px;
-  top: 50%;
-  transform: translateY(-50%) rotate(90deg);
-  pointer-events: none;
-}
-.mask-control {
-  font-size: 16px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  width: min(400px, 48%);
-}
-.mask-control output {
-  font-variant-numeric: tabular-nums;
-  width: 4ch;
-  text-align: right;
-  color: var(--blue);
-}
-.samples {
+.cuts .retained { background: var(--highlight); }
+.zoom-shot {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(5px, 0.8vw, 12px);
+  place-items: end center;
+  padding-bottom: 13px;
+  margin: 4px 0 10px;
+  height: clamp(72px, 7vw, 90px);
+  color: var(--highlight);
+  font-size: clamp(17px, 1.55vw, 21px);
+  letter-spacing: -.02em;
 }
-.samples .still {
-  width: 100%;
-  border-radius: clamp(8px, 1.2vw, 16px);
+.zoom-shot svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.zoom-fill { fill: currentColor; opacity: .055; }
+.zoom-lines { stroke: currentColor; opacity: .53; stroke-width: 1.5px; fill: none; vector-effect: non-scaling-stroke; }
+.run-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(6px, 1vw, 14px); }
+/* Match the bottom-aligned crop in the proposal. Preserve the paper's face masks. */
+.run-strip .still {
+  aspect-ratio: 1 / 1.08;
+  border-radius: clamp(8px, 1vw, 13px);
+  background: var(--idle);
 }
-.samples svg {
-  width: 100%;
-  height: 100%;
-  fill: #192336;
+.run-strip .still::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  aspect-ratio: 206 / 293;
+  background: var(--sheet) var(--x) 0 / 600% 400% no-repeat;
+}
+.run-strip span {
+  display: block;
+  margin-top: 10px;
+  color: var(--quiet);
+  text-align: center;
+  font-size: 14px;
+  letter-spacing: -.01em;
+}
+.extraction figcaption { margin-top: clamp(24px, 2.6vw, 36px); flex-wrap: wrap; gap: 6px 18px; }
+.extraction figcaption > a { display: inline-flex; align-items: center; gap: 4px; }
+@media (scripting: enabled) {
+  .extraction:not(.loaded) .run-strip .still::before { background-image: none; }
+}
+.animating .cuts i { animation: findCuts .38s var(--delay) both; }
+.animating .retained::after {
+  content: "";
   position: absolute;
   inset: 0;
-  opacity: 1;
-  transition: opacity 0.32s;
+  background: var(--accent);
+  border-right: 3px solid white;
+  transform-origin: left;
+  animation: shotClock var(--duration) linear var(--cue) both;
 }
-.samples [aria-pressed="true"] svg {
-  opacity: 0;
-}
-.samples button:enabled:hover {
-  transform: translateY(-3px);
+.animating .retained { background: color-mix(in srgb, var(--highlight) 38%, var(--panel)); }
+.animating .zoom-shot { transform-origin: 39% 0; animation: expandShot .65s .6s both; }
+.animating .run-strip > div { animation: showSample .28s calc(var(--cue) + var(--offset) - .18s) both; }
+.extraction.paused *, .extraction.paused .retained::after { animation-play-state: paused; }
+@keyframes findCuts { from { opacity: .15; transform: scaleY(.4); } }
+@keyframes expandShot { from { opacity: 0; transform: scale(.18, .1); } }
+@keyframes showSample { from { opacity: .38; transform: translateY(6px); } }
+@keyframes shotClock { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (max-width: 640px) {
+  .clip-head p { display: grid; gap: 2px; }
+  .clip-head strong { font-size: 19px; }
+  .clip-head p span { font-size: 14px; }
+  .clip-play { min-width: 94px; gap: 5px; }
+  .cuts i { clip-path: inset(0 1px round 2px); }
+  .run-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px 8px; }
+  .run-strip span { font-size: 13px; margin-top: 6px; }
+  .zoom-shot { font-size: 16px; padding-bottom: 8px; }
+  .extraction figcaption { font-size: 13px; }
 }
 
 .scores-head {
@@ -533,8 +562,6 @@
   .gallery [data-slot="-1"] { --dx: -91%; --angle: -6deg; }
   .gallery [data-slot="1"] { --dx: 91%; --angle: 6deg; }
   .question { max-width: 24em; margin-inline: auto; }
-  .mask-control { width: 60%; gap: 10px; }
-  .samples { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .study .chapter h2 { font-size: clamp(32px, 6.5vw, 40px); }
   .study .comparison h2 { font-size: clamp(24px, 5.5vw, 32px); }
 }
@@ -550,8 +577,6 @@
   .transport { gap: 8px; }
   .track { width: min(30vw, 150px); }
   .reel figcaption { margin-top: 14px; }
-  .mask-bar { flex-wrap: wrap; gap: 8px; }
-  .mask-control { width: 100%; }
   .scores-head { align-items: start; flex-direction: column; gap: 14px; margin-bottom: 0; }
   .scores-head .segments { width: 100%; }
   .scores-head .segments button { flex: 1; }
@@ -567,15 +592,27 @@
 @media (max-width: 365px) {
   .study .opening .links { gap: 10px; }
   .opening .links a { font-size: 14px; }
+  .opening .links .text-link .icon { display: none; }
   .opening .links .button { padding-inline: 11px; }
   .transport { gap: 5px; }
   .track { width: 27vw; }
 }
 @media (prefers-reduced-motion: reduce) {
   .gallery .still:enabled:hover { --lift: 0px; }
-  .samples button:enabled:hover, .transport button:hover { transform: none; }
+  .transport button:hover { transform: none; }
   .study main *, .study main *::after { transition: none; }
+  /* On explicit replay, reveal frames in place without the zoom or slide. */
+  .animating .run-strip > div {
+    animation: revealSample .15s calc(var(--cue) + var(--offset) - .1s) both !important;
+  }
+  .animating .retained::after {
+    animation: shotClock var(--duration) steps(6) var(--cue) both !important;
+  }
+  .extraction.paused .run-strip > div, .extraction.paused .retained::after {
+    animation-play-state: paused !important;
+  }
 }
+@keyframes revealSample { from { opacity: .38; } }
 
 .question strong { color: var(--highlight); font-weight: 620; white-space: nowrap; }
 #results .scores-head { margin-top: 40px; }
