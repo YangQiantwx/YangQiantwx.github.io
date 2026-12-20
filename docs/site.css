@@ -246,15 +246,20 @@ nav a {
   display: inline;
 }
 
+/* Keep the homepage header compact, including its inline navigation. */
+:where(.home-page) .mast {
+  padding-block: 18px;
+}
+:where(.home-page) nav {
+  gap: 32px;
+}
+
 /* Introduction and motion study */
 .hero {
   display: grid;
-  grid-template-columns: 45% 49%;
-  justify-content: space-between;
+  grid-template-columns: 49% 51%;
   align-items: center;
-  /* Leave a glimpse of the section heading below the introduction. */
-  min-height: clamp(490px, 100svh - 192px, 852px);
-  padding-block: 76px 126px;
+  padding: clamp(58px, 6.2vw, 100px) 0 clamp(100px, 9.5vw, 155px);
 }
 .bio {
   position: relative;
@@ -305,6 +310,10 @@ h1 {
   word-spacing: 0.05em;
   margin: 0 0 18px -0.04em;
 }
+:where(.home-page) h1 {
+  font-size: clamp(54px, 5.4vw, 72px);
+  margin-bottom: 14px;
+}
 .bio p {
   line-height: 1.55;
   letter-spacing: -0.01em;
@@ -318,14 +327,14 @@ h1 {
   padding: 0 0.16em;
 }
 .focus {
-  margin-top: 28px;
-  max-width: 22em;
+  margin-top: 22px;
+  max-width: 24.4em;
   color: var(--body);
   font-size: clamp(18px, 1.5vw, 20px);
 }
 .connect {
-  margin-top: 26px;
-  gap: 30px;
+  margin-top: 21px;
+  gap: 27px;
   font-size: 16px;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -358,7 +367,7 @@ h1 {
 .motion {
   position: relative;
   width: 97%;
-  margin: -3% 0 0 auto;
+  margin: -5% 0 0 auto;
   aspect-ratio: 1.6;
   align-self: center;
 }
@@ -520,7 +529,7 @@ section[id] {
   color: var(--quiet);
 }
 .home-panel {
-  padding-block: clamp(88px, 9vw, 136px);
+  padding-block: clamp(68px, 7.5vw, 104px);
 }
 .home-panel + .home-panel {
   scroll-margin-top: 0;
@@ -529,28 +538,16 @@ section[id] {
 /* The three visual project links share a baseline under the lead study. */
 #research {
   padding-top: 0;
-  scroll-margin-top: clamp(44px, 7svh, 80px);
-  --column-gap: clamp(28px, 3.2vw, 48px);
-}
-#work-title a {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  min-height: 44px;
-}
-#work-title .icon {
-  color: var(--quiet);
-  transform: rotate(90deg);
-}
-#work-title a:hover {
-  color: var(--blue);
+  --column-gap: clamp(24px, 2.7vw, 36px);
 }
 .featured {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   column-gap: var(--column-gap);
-  margin-top: clamp(56px, 6vw, 80px);
-  row-gap: 64px;
+}
+.featured {
+  margin-top: var(--column-gap);
+  row-gap: 38px;
 }
 .featured .project,
 .featured .project-title {
@@ -559,7 +556,7 @@ section[id] {
 }
 .featured .project {
   height: 100%;
-  gap: clamp(20px, 1.9vw, 26px);
+  gap: clamp(15px, 1.6vw, 20px);
 }
 .featured .project-title {
   flex: 1;
@@ -623,14 +620,25 @@ section[id] {
   color: var(--quiet);
 }
 .featured h3 {
-  font-size: clamp(19px, 1.82vw, 24px);
+  font-size: clamp(20px, 1.93vw, 26px);
   letter-spacing: -0.03em;
 }
 .featured p {
-  font-size: 16px;
-  line-height: 1.62;
-  margin: 12px 0 0;
+  font-size: clamp(16px, 1.32vw, 17px);
+  line-height: 1.54;
+  color: var(--body);
+  margin: 10px 0 8px;
   max-width: 47ch;
+}
+.explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--blue);
+  font-weight: 500;
+  font-size: 16px;
+  min-height: 44px;
+  margin: auto 0 -9px;
 }
 /* The circle holds a second view through the same window. Only this
    illustrative layer rotates. The task videos live on a separate page. */
@@ -691,7 +699,7 @@ section[id] {
 }
 /* The three portraits are stills from the published paper, Figure 5. */
 .spotlight {
-  margin-top: clamp(44px, 4.6vw, 64px);
+  margin-top: clamp(24px, 3vw, 36px);
 }
 .spotlight .project {
   --accent: #155fca;
@@ -711,7 +719,7 @@ section[id] {
 }
 .spotlight .project-title {
   z-index: 1;
-  padding: clamp(40px, 5.4vw, 76px) 0 clamp(40px, 5.4vw, 76px) clamp(32px, 4.4vw, 64px);
+  padding: clamp(32px, 4.2vw, 56px) 0 clamp(32px, 4vw, 48px) clamp(32px, 4.2vw, 56px);
 }
 .venue-line {
   font-weight: 550;
@@ -722,8 +730,8 @@ section[id] {
 }
 .spotlight h3 {
   display: block;
-  margin-top: 16px;
-  font-size: clamp(32px, 3.7vw, 46px);
+  margin-top: 10px;
+  font-size: clamp(32px, 4.3vw, 52px);
   line-height: 1.07;
   letter-spacing: -0.05em;
   font-weight: 650;
@@ -733,23 +741,35 @@ section[id] {
   color: var(--accent);
 }
 .spotlight p {
-  max-width: 35ch;
+  max-width: 40ch;
   color: var(--body);
-  margin: 20px 0 0;
+  margin: 16px 0;
   letter-spacing: -0.012em;
-  font-size: clamp(16px, 1.35vw, 18px);
-  line-height: 1.65;
+  font-size: clamp(16px, 1.45vw, 19px);
 }
-.project-title p strong { color: var(--ink); font-weight: 550; }
-.spotlight h3 .forward {
-  display: inline;
-  width: .56em;
-  height: .56em;
-  vertical-align: .06em;
+.head-stats {
+  display: flex;
+  gap: 9%;
+  margin: 20px 0;
+  color: var(--body);
+  font-size: clamp(13px, 1.1vw, 15px);
+  letter-spacing: -.015em;
+}
+.head-stats b {
+  display: block;
+  font-size: clamp(27px, 2.65vw, 36px);
+  line-height: 1.17;
+  font-weight: 630;
+  letter-spacing: -.04em;
+  color: var(--ink);
+}
+.head-stats span + span b { color: var(--accent); }
+.featured p strong { color: var(--ink); font-weight: 600; }
+.spotlight .explore {
+  color: var(--accent);
 }
 .reels {
-  width: 87%;
-  justify-self: center;
+  width: 95%;
   aspect-ratio: 1.59;
   position: relative;
   display: grid;
@@ -775,7 +795,7 @@ section[id] {
   --dx:0%; --dy:-3%; --angle:0deg; --position: 100%;
 }
 @media (max-width:760px) {
-  .spotlight { margin-top: 36px; }
+  .head-stats { margin: 14px 0 6px; gap: 6%; }
   .spotlight .project {
     grid-template-columns: 1fr;
     border-radius: 18px;
@@ -783,20 +803,20 @@ section[id] {
     background-size: 100% 135%;
   }
   .spotlight .project-title {
-    padding: 0 8% 32px;
+    padding: 0 7% 26px;
   }
   .spotlight h3 {
-    font-size: clamp(25px, 8vw, 40px);
-    margin-top: 10px;
+    font-size: clamp(27px, 8.8vw, 43px);
+    margin-top: 6px;
   }
   .spotlight p {
     max-width: 42ch;
-    margin: 14px 0 0;
+    margin: 10px 0 7px;
   }
   .reels {
     grid-row: 1;
-    width: min(85%, 365px);
-    margin: 8% auto;
+    width: min(93%, 365px);
+    margin: 5% auto;
   }
 }
 /* Publication titles stay visible. Additional summaries open in place. */
@@ -812,7 +832,7 @@ section[id] {
   display: grid;
   grid-template-columns: 22% minmax(0, 1fr);
   gap: 5%;
-  padding: 38px 0;
+  padding: 29px 0;
 }
 .citation + .citation {
   border-top: 1px solid var(--line);
@@ -1048,8 +1068,8 @@ summary:focus-visible {
     width: 88%;
   }
   .hero {
-    grid-template-columns: 49% 46%;
-    padding-block: 64px 104px;
+    grid-template-columns: 52% 48%;
+    padding-block: 62px 96px;
   }
   .motion {
     width: 105%;
@@ -1086,6 +1106,9 @@ summary:focus-visible {
   .mast {
     padding: 17px 0;
   }
+  :where(.home-page) .mast {
+    padding-block: 14px;
+  }
   .signature {
     width: 48px;
   }
@@ -1098,29 +1121,26 @@ summary:focus-visible {
   }
   .hero {
     grid-template-columns: 1fr;
-    min-height: min(100svh - 150px, 880px);
-    padding: 56px 0 100px;
-    align-content: center;
-    row-gap: clamp(32px, 5svh, 56px);
+    padding: 42px 0 85px;
   }
   h1 {
     font-size: clamp(48px, 10vw, 62px);
     margin-bottom: 11px;
   }
   .focus {
-    margin-top: 24px;
+    margin-top: 18px;
     max-width: 25em;
   }
   .affiliation {
     font-size: 16px;
   }
   .connect {
-    margin-top: 20px;
+    margin-top: 14px;
     gap: 24px;
   }
   .motion {
     width: min(88%, 374px);
-    margin: 0 auto;
+    margin: 18px auto 0;
   }
   .motion-control {
     bottom: -12%;
@@ -1131,7 +1151,7 @@ summary:focus-visible {
     width: 68px;
   }
   .home-panel {
-    padding-block: 80px;
+    padding-block: 60px;
   }
   .about,
   .citation {
@@ -1142,7 +1162,7 @@ summary:focus-visible {
     grid-template-columns: minmax(0, 1fr);
   }
   .featured {
-    margin-top: 60px;
+    margin-top: 24px;
   }
   .featured .art {
     border-radius: 13px;
@@ -1152,7 +1172,7 @@ summary:focus-visible {
     margin-bottom: 5px;
   }
   .citation {
-    padding-block: 32px;
+    padding-block: 24px;
     gap: 10px;
   }
   .citation .venue {
@@ -1196,6 +1216,9 @@ summary:focus-visible {
 @media (max-width: 540px) {
   .mast nav {
     gap: 19px;
+  }
+  .hero {
+    padding: 32px 0 76px;
   }
   .place time,
   .place {
@@ -1319,14 +1342,6 @@ summary:focus-visible {
   .place .icon {
     display: none;
   }
-}
-@media (max-width: 540px) and (max-height: 660px) {
-  .hero {
-    padding-block: 24px 76px;
-    row-gap: 24px;
-  }
-  .hero .focus { margin-top: 18px; }
-  .hero .connect { margin-top: 14px; }
 }
 
 @media (max-width: 310px) {
